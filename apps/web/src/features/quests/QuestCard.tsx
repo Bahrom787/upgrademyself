@@ -4,7 +4,7 @@ import type { DragEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useActions } from '@/data/actions';
 import { formatDateTime } from '@/data/format';
-import { useSettings } from '@/data/queries';
+import { useSettings, useSkills } from '@/data/queries';
 import { useUi } from '@/data/ui-store';
 import { cn } from '@/ui/cn';
 import { Chip } from '@/ui/Field';
@@ -35,6 +35,10 @@ export function QuestCard({
   const { t, i18n } = useTranslation();
   const actions = useActions();
   const settings = useSettings();
+  const skills = useSkills();
+  const linkedSkills = (quest.skillIds ?? []).flatMap(
+    (id) => skills.find((skill) => skill.id === id) ?? [],
+  );
   const openQuestEditor = useUi((state) => state.openQuestEditor);
   const done = completion !== undefined;
   const progress = subtaskProgress(quest);
@@ -146,6 +150,12 @@ export function QuestCard({
               {formatDateTime(quest.deadline, i18n.language as Language, settings.timeZone)}
             </Chip>
           )}
+          {!compact &&
+            linkedSkills.map((skill) => (
+              <Chip key={skill.id} tone="accent">
+                {skill.name}
+              </Chip>
+            ))}
           {!compact && quest.category && <Chip>{quest.category}</Chip>}
           {!compact && quest.creditReward > 0 && <Chip>+{quest.creditReward} SC</Chip>}
           {!compact && quest.tags.map((tag) => <Chip key={tag}>#{tag}</Chip>)}

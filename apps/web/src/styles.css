@@ -309,3 +309,82 @@
 [data-motion='reduced'] .anim-pop {
   animation: fade-in 200ms ease-out both;
 }
+
+/* ── Skill map (React Flow) ───────────────────────────────────────────────── */
+.skill-map .react-flow {
+  --xy-background-color: transparent;
+  --xy-edge-stroke: var(--sys-line);
+  --xy-edge-stroke-selected: var(--sys-warn);
+  --xy-connectionline-stroke: var(--sys-primary);
+  --xy-handle-background-color: var(--sys-panel-solid);
+  --xy-handle-border-color: var(--sys-primary);
+  --xy-controls-button-background-color: var(--sys-panel-solid);
+  --xy-controls-button-background-color-hover: var(--sys-bg);
+  --xy-controls-button-color: var(--sys-fg);
+  --xy-controls-button-color-hover: var(--sys-primary);
+  --xy-controls-button-border-color: var(--sys-line);
+  --xy-attribution-background-color: transparent;
+  --xy-minimap-background-color: var(--sys-panel-solid);
+}
+.skill-map .react-flow__attribution a {
+  color: var(--sys-muted);
+}
+.skill-map .react-flow__handle {
+  width: 9px;
+  height: 9px;
+}
+.skill-node {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 200px;
+  padding: 8px 12px 8px 8px;
+  border: 1px solid var(--sys-line);
+  border-radius: calc(var(--sys-radius) * 0.9);
+  background: var(--sys-panel-solid);
+  color: var(--sys-fg);
+  cursor: pointer;
+  transition:
+    border-color 150ms,
+    box-shadow 150ms,
+    opacity 150ms;
+}
+.skill-node:hover {
+  border-color: var(--sys-muted);
+}
+.skill-node--active {
+  border-color: color-mix(in srgb, var(--sys-primary) 60%, var(--sys-line));
+  box-shadow: 0 0 calc(14px * var(--sys-glow))
+    color-mix(in srgb, var(--sys-primary) 22%, transparent);
+}
+.skill-node--locked {
+  border-style: dashed;
+  color: var(--sys-muted);
+}
+.skill-node--selected {
+  border-color: var(--sys-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--sys-primary) 45%, transparent);
+}
+.skill-node--dimmed {
+  opacity: 0.28;
+}
+@keyframes skill-burst {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--sys-primary) 80%, transparent);
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.08);
+  }
+  100% {
+    box-shadow: 0 0 0 26px transparent;
+    transform: scale(1);
+  }
+}
+.skill-node--burst {
+  animation: skill-burst calc(1200ms * var(--sys-motion)) ease-out 2;
+}
+[data-motion='reduced'] .skill-node--burst {
+  animation: none;
+  border-color: var(--sys-primary);
+}

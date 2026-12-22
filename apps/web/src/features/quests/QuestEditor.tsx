@@ -18,11 +18,12 @@ import { useFieldArray, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useActions } from '@/data/actions';
 import { fromLocalInput, toLocalInput } from '@/data/format';
-import { useClasses, useQuests } from '@/data/queries';
+import { useClasses, useQuests, useSkillViews } from '@/data/queries';
 import { useUi } from '@/data/ui-store';
 import { Button } from '@/ui/Button';
 import { Dialog } from '@/ui/Dialog';
 import { Field, Input, Select, Textarea } from '@/ui/Field';
+import { categoryLabel, groupByCategory } from '@/features/skills/skill-view';
 
 interface FormValues {
   title: string;
@@ -41,10 +42,11 @@ interface FormValues {
   deadline: string;
   estimateMinutes: string;
   recurrence: QuestInput['recurrence'];
+  skillIds: string[];
   subtasks: { id: string; title: string; done: boolean }[];
 }
 
-function defaults(quest: Quest | undefined): FormValues {
+function defaults(quest: Quest | undefined, presetSkillIds: string[]): FormValues {
   if (!quest) {
     const xp = suggestXp('normal', null);
     return {
@@ -64,6 +66,7 @@ function defaults(quest: Quest | undefined): FormValues {
       deadline: '',
       estimateMinutes: '',
       recurrence: 'none',
+      skillIds: presetSkillIds,
       subtasks: [],
     };
   }
@@ -84,6 +87,7 @@ function defaults(quest: Quest | undefined): FormValues {
     deadline: toLocalInput(quest.deadline),
     estimateMinutes: quest.estimateMinutes === null ? '' : String(quest.estimateMinutes),
     recurrence: quest.recurrence,
+    skillIds: quest.skillIds ?? [],
     subtasks: quest.subtasks,
   };
 }
@@ -118,16 +122,26 @@ function toInput(values: FormValues): QuestInput {
     deadline: fromLocalInput(values.deadline),
     estimateMinutes: parseEstimate(values.estimateMinutes),
     recurrence: values.recurrence,
+    skillIds: values.skillIds,
     subtasks: values.subtasks
       .map((subtask) => ({ ...subtask, title: subtask.title.trim() }))
       .filter((subtask) => subtask.title.length > 0),
   };
 }
 
-function QuestForm({ quest, onDone }: { quest: Quest | undefined; onDone: () => void }) {
+function QuestForm({
+  quest,
+  presetSkillIds,
+  onDone,
+}: {
+  quest: Quest | undefined;
+  presetSkillIds: string[];
+  onDone: () => void;
+}) {
   const { t } = useTranslation();
   const actions = useActions();
   const classes = useClasses();
+  const skillViews = useSkillViews();
   const isEdit = quest !== undefined;
   const rewardTouched = useRef(isEdit);
 
@@ -140,9 +154,13 @@ function QuestForm({ quest, onDone }: { quest: Quest | undefined; onDone: () => 
     watch,
     getValues,
     formState: { errors },
-  } = useForm<FormValues>({ defaultValues: defaults(quest) });
+  } = useForm<FormValues>({ defaultValues: defaults(quest, presetSkillIds) });
   const subtasks = useFieldArray({ control, name: 'subtasks' });
 
+  const skillIds = watch('skillIds');
+  const linkedSkills = skillIds.flatMap(
+    (id) => skillViews.find((view) => view.skill.id === id) ?? [],
+  );
   const difficulty = watch('difficulty');
   const estimate = watch('estimateMinutes');
   const range = REWARD_RANGES[difficulty];
@@ -359,6 +377,61 @@ function QuestForm({ quest, onDone }: { quest: Quest | undefined; onDone: () => 
         </Field>
       </div>
 
+      {skillViews.length > 0 && (
+        <Field
+          label={t('quests.form.skills')}
+          htmlFor="quest-skills"
+          hint={t('quests.form.skillsHint')}
+        >
+          {linkedSkills.length > 0 && (
+            <ul className="flex flex-wrap gap-1.5" data-testid="quest-skills">
+              {linkedSkills.map((view) => (
+                <li
+                  key={view.skill.id}
+                  className="inline-flex items-center gap-1 rounded-full border border-accent/50 py-0.5 pl-3 pr-1 text-sm"
+                >
+                  {view.skill.name}
+                  <button
+                    type="button"
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-full text-muted hover:text-fg"
+                    aria-label={t('quests.form.removeSkill', { name: view.skill.name })}
+                    onClick={() =>
+                      setValue(
+                        'skillIds',
+                        skillIds.filter((id) => id !== view.skill.id),
+                      )
+                    }
+                  >
+                    <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <Select
+            id="quest-skills"
+            value=""
+            disabled={skillIds.length >= 8}
+            onChange={(event) => {
+              if (event.target.value) setValue('skillIds', [...skillIds, event.target.value]);
+            }}
+          >
+            <option value="">{t('quests.form.addSkill')}</option>
+            {groupByCategory(skillViews.filter((view) => !skillIds.includes(view.skill.id))).map(
+              ([category, items]) => (
+                <optgroup key={category} label={categoryLabel(category, t)}>
+                  {items.map((view) => (
+                    <option key={view.skill.id} value={view.skill.id}>
+                      {view.skill.name}
+                    </option>
+                  ))}
+                </optgroup>
+              ),
+            )}
+          </Select>
+        </Field>
+      )}
+
       <fieldset>
         <legend className="mb-1.5 text-sm text-muted">{t('quests.form.subtasks')}</legend>
         <ul className="flex flex-col gap-2">
@@ -434,7 +507,14 @@ export function QuestEditor() {
         </>
       }
     >
-      {editor && <QuestForm key={editor.questId ?? 'new'} quest={quest} onDone={close} />}
+      {editor && (
+        <QuestForm
+          key={editor.questId ?? 'new'}
+          quest={quest}
+          presetSkillIds={editor.presetSkillIds}
+          onDone={close}
+        />
+      )}
     </Dialog>
   );
 }

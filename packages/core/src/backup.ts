@@ -3,7 +3,7 @@
  * Imported data is untrusted — every record is validated before anything is written.
  */
 import { PLAYER_ID, tableSchemas, type TableName, type Tables } from './model';
-import { SCHEMA_VERSION, TABLE_NAMES, type StorageAdapter } from './ports';
+import { SCHEMA_VERSION, TABLE_NAMES, TABLES_BY_VERSION, type StorageAdapter } from './ports';
 
 export const SNAPSHOT_FORMAT = 'system-personal-evolution';
 
@@ -41,8 +41,16 @@ function sortedById<T extends { id: string }>(records: T[]): T[] {
   return [...records].sort((a, b) => a.id.localeCompare(b.id));
 }
 
-export async function checksumOf(tables: SnapshotTables): Promise<string> {
-  const canonical = TABLE_NAMES.map((name) => [name, sortedById<{ id: string }>(tables[name])]);
+/**
+ * Checksum over the tables of one schema version, exactly as they were written.
+ * Older backups are verified against their own table list, before any upgrade.
+ */
+export async function checksumOf(
+  tables: Readonly<Record<string, readonly { id: string }[]>>,
+  schemaVersion: number = SCHEMA_VERSION,
+): Promise<string> {
+  const names = TABLES_BY_VERSION[schemaVersion] ?? TABLE_NAMES;
+  const canonical = names.map((name) => [name, sortedById([...(tables[name] ?? [])])]);
   return sha256(stableStringify(canonical));
 }
 
@@ -86,15 +94,30 @@ export async function parseSnapshot(raw: unknown): Promise<ParsedSnapshot> {
     return { ok: false, error: 'not-a-snapshot' };
   }
   if (candidate.schemaVersion > SCHEMA_VERSION) return { ok: false, error: 'newer-version' };
+  if (!TABLES_BY_VERSION[candidate.schemaVersion]) return { ok: false, error: 'not-a-snapshot' };
 
-  const tables: Partial<Record<TableName, unknown[]>> = {};
-  const summary = {} as SnapshotSummary;
+  // 1. Integrity: the file must be exactly what was exported.
   const source = candidate.tables as Record<string, unknown>;
+  const rawTables: Record<string, { id: string }[]> = {};
   for (const name of TABLE_NAMES) {
     const rows = source[name] ?? [];
-    if (!Array.isArray(rows)) return { ok: false, error: 'invalid-records', detail: name };
+    const wellFormed =
+      Array.isArray(rows) &&
+      rows.every((row) => row !== null && typeof row === 'object' && typeof row.id === 'string');
+    if (!wellFormed) return { ok: false, error: 'invalid-records', detail: name };
+    rawTables[name] = rows as { id: string }[];
+  }
+  if ((await checksumOf(rawTables, candidate.schemaVersion)) !== candidate.checksum) {
+    return { ok: false, error: 'checksum-mismatch' };
+  }
+
+  // 2. Validation, which also upgrades older records: fields added in later schema
+  //    versions get their defaults.
+  const tables: Partial<Record<TableName, unknown[]>> = {};
+  const summary = {} as SnapshotSummary;
+  for (const name of TABLE_NAMES) {
     const parsed: unknown[] = [];
-    for (const row of rows) {
+    for (const row of rawTables[name] ?? []) {
       const result = tableSchemas[name].safeParse(row);
       if (!result.success) {
         return {
@@ -110,17 +133,14 @@ export async function parseSnapshot(raw: unknown): Promise<ParsedSnapshot> {
   }
 
   const typed = tables as SnapshotTables;
-  if ((await checksumOf(typed)) !== candidate.checksum) {
-    return { ok: false, error: 'checksum-mismatch' };
-  }
   return {
     ok: true,
     summary,
     snapshot: {
       format: SNAPSHOT_FORMAT,
-      schemaVersion: candidate.schemaVersion,
+      schemaVersion: SCHEMA_VERSION,
       exportedAt: typeof candidate.exportedAt === 'string' ? candidate.exportedAt : '',
-      checksum: candidate.checksum,
+      checksum: await checksumOf(typed),
       tables: typed,
     },
   };

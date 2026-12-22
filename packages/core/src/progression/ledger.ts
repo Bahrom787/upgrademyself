@@ -46,6 +46,8 @@ export interface AwardXpInput {
   idempotencyKey: string;
   attribute: string | null;
   classId: string | null;
+  /** Skills that share the amount equally. */
+  skillIds?: readonly string[];
   note: string;
   now: Date;
 }
@@ -125,6 +127,7 @@ export async function awardXp(tx: StorageTx, input: AwardXpInput): Promise<XpCha
       idempotencyKey: input.idempotencyKey,
       attribute: input.attribute,
       classId: input.classId,
+      skillIds: [...(input.skillIds ?? [])],
       reversesId: null,
       reversedById: null,
       note: input.note,
@@ -157,6 +160,7 @@ export async function reverseXp(
     idempotencyKey: `reversal:${original.id}`,
     attribute: original.attribute,
     classId: original.classId,
+    skillIds: original.skillIds ?? [],
     reversesId: original.id,
     reversedById: null,
     note: original.note,

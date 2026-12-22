@@ -5,7 +5,6 @@
  * edit a released one. Dexie upgrades existing databases step by step on open.
  */
 import {
-  TABLE_NAMES,
   TABLE_SPECS,
   UniqueConstraintError,
   type StorageAdapter,
@@ -25,17 +24,45 @@ interface Migration {
   upgrade?: (tx: Transaction) => Promise<void> | void;
 }
 
-/** Version 1 is generated from the shared table specs. */
-function storesFromSpecs(): Record<string, string> {
-  const stores: Record<string, string> = {};
-  for (const name of TABLE_NAMES) {
-    const spec = TABLE_SPECS[name];
-    stores[name] = ['id', ...spec.indexes, ...spec.unique.map((index) => `&${index}`)].join(', ');
-  }
-  return stores;
+function storeDefinition(name: TableName): string {
+  const spec = TABLE_SPECS[name];
+  return ['id', ...spec.indexes, ...spec.unique.map((index) => `&${index}`)].join(', ');
 }
 
-const MIGRATIONS: readonly Migration[] = [{ version: 1, stores: storesFromSpecs() }];
+/**
+ * Released schema versions. Each entry lists only the stores it adds or changes;
+ * Dexie carries the others over.
+ */
+const MIGRATIONS: readonly Migration[] = [
+  {
+    version: 1,
+    stores: Object.fromEntries(
+      (
+        [
+          'characters',
+          'classes',
+          'quests',
+          'questCompletions',
+          'xpTransactions',
+          'currencyTransactions',
+          'settings',
+        ] as const
+      ).map((name) => [name, storeDefinition(name)]),
+    ),
+  },
+  {
+    // Skills: a new table, and skill links on quests and XP transactions.
+    version: 2,
+    stores: { skills: storeDefinition('skills') },
+    upgrade: async (tx) => {
+      const addSkillIds = (record: { skillIds?: unknown }): void => {
+        if (!Array.isArray(record.skillIds)) record.skillIds = [];
+      };
+      await tx.table('quests').toCollection().modify(addSkillIds);
+      await tx.table('xpTransactions').toCollection().modify(addSkillIds);
+    },
+  },
+];
 
 function isConstraintError(error: unknown): boolean {
   if (!(error instanceof Error)) return false;

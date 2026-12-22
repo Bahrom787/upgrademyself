@@ -61,3 +61,23 @@ export function attributePoints(xp: number): number {
 export function classProgress(xp: number): LevelProgress {
   return levelProgress(Math.max(0, xp), CLASS_XP_FORMULA);
 }
+
+/** Class titles, unlocked by class level. Purely cosmetic. */
+export const CLASS_TITLE_TIERS = [
+  { id: 'novice', level: 2 },
+  { id: 'adept', level: 5 },
+  { id: 'expert', level: 10 },
+  { id: 'master', level: 20 },
+] as const;
+export type ClassTitleTier = (typeof CLASS_TITLE_TIERS)[number];
+
+export function classTitleTiers(classXp: number): {
+  unlocked: ClassTitleTier[];
+  next: ClassTitleTier | null;
+} {
+  const { level } = classProgress(classXp);
+  return {
+    unlocked: CLASS_TITLE_TIERS.filter((tier) => level >= tier.level),
+    next: CLASS_TITLE_TIERS.find((tier) => level < tier.level) ?? null,
+  };
+}

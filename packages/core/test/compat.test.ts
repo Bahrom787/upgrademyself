@@ -1,0 +1,95 @@
+/**
+ * Backward compatibility: data written by released versions must keep working.
+ * `fixtures/backup-v1.json` was produced by the 0.1.0 code (schema version 1).
+ */
+import { describe, expect, it } from 'vitest';
+import {
+  buildSkillViews,
+  completeQuest,
+  createSkill,
+  exportSnapshot,
+  importSnapshot,
+  MemoryStorage,
+  parseSnapshot,
+  PLAYER_ID,
+  SCHEMA_VERSION,
+  updateQuest,
+} from '../src';
+import v1 from './fixtures/backup-v1.json';
+import { T0 } from './helpers';
+
+describe('schema v1 backups', () => {
+  it('are accepted, verified against their own checksum and upgraded', async () => {
+    const parsed = await parseSnapshot(JSON.parse(JSON.stringify(v1)));
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+
+    expect(v1.schemaVersion).toBe(1);
+    expect(parsed.snapshot.schemaVersion).toBe(SCHEMA_VERSION);
+    expect(parsed.summary).toMatchObject({ quests: 4, xpTransactions: 4, skills: 0, classes: 14 });
+    expect(parsed.snapshot.tables.quests.every((quest) => Array.isArray(quest.skillIds))).toBe(
+      true,
+    );
+    expect(parsed.snapshot.tables.xpTransactions.every((tx) => Array.isArray(tx.skillIds))).toBe(
+      true,
+    );
+  });
+
+  it('still detect tampering', async () => {
+    const tampered = JSON.parse(JSON.stringify(v1));
+    tampered.tables.characters[0].totalXp = 999_999;
+    expect(await parseSnapshot(tampered)).toMatchObject({ ok: false, error: 'checksum-mismatch' });
+  });
+
+  it('restore every value and keep working with the new engines', async () => {
+    const parsed = await parseSnapshot(JSON.parse(JSON.stringify(v1)));
+    if (!parsed.ok) throw new Error('fixture must parse');
+    const storage = new MemoryStorage();
+    await importSnapshot(storage, parsed.snapshot);
+
+    expect(await storage.get('characters', PLAYER_ID)).toMatchObject({
+      name: 'Bahrom',
+      title: 'Future ML Engineer',
+      totalXp: 180,
+      credits: 36,
+    });
+    expect((await storage.getAll('settings'))[0]).toMatchObject({ themeId: 'shadow-purple' });
+
+    // An old quest can be linked to a new skill and completed.
+    const open = (await storage.getAll('quests')).find((quest) => quest.title === 'Открытый квест');
+    const skill = await createSkill(
+      storage,
+      {
+        name: 'SAT Math',
+        description: '',
+        category: 'education',
+        parentId: null,
+        prerequisiteIds: [],
+        classId: null,
+        position: { x: 0, y: 0 },
+      },
+      T0,
+    );
+    await updateQuest(
+      storage,
+      open!.id,
+      { ...open!, status: 'in_progress', skillIds: [skill.id] },
+      T0,
+    );
+    const result = await completeQuest(storage, open!.id, T0);
+    expect(result.skills[0]).toMatchObject({ name: 'SAT Math', xpGained: 80 });
+    expect((await storage.get('characters', PLAYER_ID))?.totalXp).toBe(260);
+
+    const [view] = buildSkillViews(
+      await storage.getAll('skills'),
+      await storage.getAll('xpTransactions'),
+    );
+    expect(view?.progress.totalXp).toBe(80);
+
+    // And the result exports as a current-version backup that parses again.
+    const again = await parseSnapshot(
+      JSON.parse(JSON.stringify(await exportSnapshot(storage, T0))),
+    );
+    expect(again.ok).toBe(true);
+  });
+});

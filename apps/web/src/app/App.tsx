@@ -24,6 +24,9 @@ const ProfilePage = lazy(() =>
 const QuestsPage = lazy(() =>
   import('@/features/quests/QuestsPage').then((module) => ({ default: module.QuestsPage })),
 );
+const SkillsPage = lazy(() =>
+  import('@/features/skills/SkillsPage').then((module) => ({ default: module.SkillsPage })),
+);
 const SettingsPage = lazy(() =>
   import('@/features/settings/SettingsPage').then((module) => ({ default: module.SettingsPage })),
 );
@@ -124,6 +127,7 @@ function Root() {
           <Route index element={<DashboardPage />} />
           <Route path="profile" element={<ProfilePage />} />
           <Route path="quests" element={<QuestsPage />} />
+          <Route path="skills" element={<SkillsPage />} />
           <Route path="settings" element={<SettingsPage />} />
           {SECTIONS.filter((section) => section.phase !== null).map((section) => (
             <Route

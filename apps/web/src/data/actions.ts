@@ -11,6 +11,9 @@ import type {
   Quest,
   QuestInput,
   SettingsPatch,
+  Skill,
+  SkillCategoryId,
+  SkillInput,
   Snapshot,
 } from '@system/core';
 import { useQueryClient } from '@tanstack/react-query';
@@ -96,6 +99,17 @@ export function useActions() {
         durationMs: 8000,
       });
 
+      const leveled = result.skills.filter((skill) => skill.levelAfter > skill.levelBefore);
+      for (const skill of leveled) {
+        ui().pushToast({
+          kind: 'reward',
+          title: t('toast.skillUp'),
+          body: t('toast.skillUpBody', { name: skill.name, level: skill.levelAfter }),
+          durationMs: 7000,
+        });
+      }
+      if (leveled.length > 0) ui().markSkillUps(leveled.map((skill) => skill.skillId));
+
       const xp = result.xp;
       if (xp && xp.levelDelta > 0) {
         sound('levelUp');
@@ -150,6 +164,81 @@ export function useActions() {
 
       saveSettings: (patch: SettingsPatch | ((current: AppSettings) => SettingsPatch)) =>
         attempt(() => core.saveSettings(storage, patch, new Date())),
+
+      createSkill: (input: SkillInput) =>
+        attempt(() => core.createSkill(storage, input, new Date())),
+      /** Returns 'cycle' when the change would make skills depend on each other in a loop. */
+      async updateSkill(
+        id: string,
+        patch: Partial<SkillInput> | ((current: Skill) => Partial<SkillInput>),
+      ): Promise<Skill | 'cycle' | undefined> {
+        try {
+          const saved = await core.updateSkill(storage, id, patch, new Date());
+          await refresh();
+          return saved;
+        } catch (error) {
+          await refresh();
+          if (error instanceof core.SkillCycleError) {
+            ui().pushToast({
+              kind: 'error',
+              title: t('skills.cycle.title'),
+              body: t('skills.cycle.body'),
+            });
+            return 'cycle';
+          }
+          console.error(error);
+          ui().pushToast({ kind: 'error', title: t('toast.error'), body: t('toast.errorBody') });
+          return undefined;
+        }
+      },
+      moveSkills: (positions: Record<string, { x: number; y: number }>) =>
+        attempt(async () => {
+          await core.moveSkills(storage, positions, new Date());
+          return true;
+        }),
+      async deleteSkill(skill: Skill): Promise<void> {
+        const done = await attempt(async () => {
+          await core.deleteSkill(storage, skill.id, new Date());
+          return true;
+        });
+        if (done) {
+          ui().pushToast({
+            kind: 'info',
+            title: t('skills.deleted'),
+            body: skill.name,
+            durationMs: 3500,
+          });
+        }
+      },
+      async addStarterSkills(categories: SkillCategoryId[]): Promise<void> {
+        const language = settings()?.language ?? 'ru';
+        const added = await attempt(() =>
+          core.addStarterSkills(storage, categories, language, new Date()),
+        );
+        if (added !== undefined) {
+          ui().pushToast({
+            kind: 'success',
+            title: t('skills.starter.added', { count: added }),
+            durationMs: 3500,
+          });
+        }
+      },
+      async exportSkillTree(): Promise<void> {
+        const file = await attempt(() => core.exportSkillTree(storage));
+        if (file) downloadJson('system-skill-tree.json', file);
+      },
+      /** Returns false when the file is not a skill tree. */
+      async importSkillTree(raw: unknown): Promise<boolean> {
+        const result = await attempt(() => core.importSkillTree(storage, raw, new Date()));
+        if (!result) return false;
+        ui().pushToast({
+          kind: 'success',
+          title: t('skills.import.done', { count: result.added }),
+          body:
+            result.skipped > 0 ? t('skills.import.skipped', { count: result.skipped }) : undefined,
+        });
+        return true;
+      },
 
       /** Downloads a full backup file. */
       async exportData(): Promise<void> {

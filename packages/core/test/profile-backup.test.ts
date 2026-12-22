@@ -3,6 +3,7 @@ import {
   addCustomClass,
   BUILT_IN_CLASSES,
   builtInClassId,
+  checksumOf,
   completeQuest,
   createQuest,
   defaultSettings,
@@ -154,9 +155,15 @@ describe('backup', () => {
       error: 'newer-version',
     });
 
+    // A file that is internally consistent (valid checksum) but holds a malformed record.
     const broken = JSON.parse(JSON.stringify(snapshot));
     broken.tables.quests[0].xpReward = 'lots';
+    broken.checksum = await checksumOf(broken.tables);
     expect(await parseSnapshot(broken)).toMatchObject({ ok: false, error: 'invalid-records' });
+
+    const notRows = JSON.parse(JSON.stringify(snapshot));
+    notRows.tables.quests = [null, 42];
+    expect(await parseSnapshot(notRows)).toMatchObject({ ok: false, error: 'invalid-records' });
   });
 
   it('recomputes cached totals from the ledgers on import', async () => {
