@@ -188,6 +188,8 @@ describe('migration from schema v1', () => {
     expect(await storage.getAll('focusSessions')).toEqual([]);
     expect(await storage.getAll('calendarEvents')).toEqual([]);
     expect(await storage.getAll('projectItems')).toEqual([]);
+    expect(await storage.getAll('books')).toEqual([]);
+    expect(await storage.getAll('journalEntries')).toEqual([]);
 
     // The new engines run on the upgraded data.
     const done = await completeQuest(storage, 'q2', T0);

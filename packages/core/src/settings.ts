@@ -28,6 +28,7 @@ export function defaultSettings(now: Date): AppSettings {
       skillPointsPerLevel: 1,
     },
     recovery: { active: false, startedAt: null, until: null, note: '' },
+    journal: { lock: null },
     updatedAt: now.toISOString(),
   };
 }

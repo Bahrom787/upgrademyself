@@ -15,7 +15,10 @@ const PAGES = [
   '/#/recovery',
   '/#/calendar',
   '/#/projects',
+  '/#/library',
+  '/#/knowledge',
   '/#/journal',
+  '/#/analytics',
 ];
 
 test('no page scrolls sideways at any supported width', async ({ page }, testInfo) => {
@@ -59,6 +62,22 @@ test('no page scrolls sideways at any supported width', async ({ page }, testInf
   await page.getByRole('dialog').getByRole('button', { name: 'Добавить', exact: true }).click();
   await expect(page.getByTestId('board-item')).toHaveCount(1);
   const projectPage = `/${new URL(page.url()).hash}`;
+  await page.goto('/#/library');
+  await page.getByRole('button', { name: 'Новый материал' }).click();
+  await page
+    .getByRole('dialog')
+    .getByLabel('Название')
+    .fill('Очень длинное название учебника для проверки переносов в карточке');
+  await page.getByRole('dialog').getByRole('button', { name: 'Добавить материал' }).click();
+  await expect(page.getByTestId('book-card')).toHaveCount(1);
+  await page.goto('/#/journal');
+  await page.getByRole('button', { name: 'Новая запись' }).click();
+  await page
+    .getByTestId('journal-form')
+    .getByLabel('Запись', { exact: true })
+    .fill('Длинная запись без пробелов: ' + 'оченьдлинноеслово'.repeat(12));
+  await page.getByTestId('journal-form').getByRole('button', { name: 'Сохранить запись' }).click();
+  await expect(page.getByTestId('journal-entry')).toHaveCount(1);
   const campaignPage = `/${new URL(page.url()).hash}`;
 
   for (const width of WIDTHS) {
@@ -87,7 +106,7 @@ test('every menu section opens a screen', async ({ page }, testInfo) => {
   await expect(links).toHaveCount(23);
   await links.filter({ hasText: 'Дерево навыков' }).click();
   await expect(page.locator('#main')).toContainText('Навыков пока нет');
-  for (const name of ['Библиотека', 'SYSTEM AI', 'Дневник']) {
+  for (const name of ['Аналитика', 'SYSTEM AI', 'Достижения']) {
     await links.filter({ hasText: name }).click();
     await expect(page.getByRole('heading', { name, level: 1 })).toBeVisible();
     await expect(page.locator('#main')).toContainText('Раздел откроется на этапе');

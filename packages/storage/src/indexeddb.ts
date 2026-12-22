@@ -111,6 +111,24 @@ const MIGRATIONS: readonly Migration[] = [
         });
     },
   },
+  {
+    // Library, knowledge base, journal.
+    version: 6,
+    stores: {
+      books: storeDefinition('books'),
+      readingSessions: storeDefinition('readingSessions'),
+      notes: storeDefinition('notes'),
+      journalEntries: storeDefinition('journalEntries'),
+    },
+    upgrade: async (tx) => {
+      await tx
+        .table('settings')
+        .toCollection()
+        .modify((settings: { journal?: unknown }) => {
+          settings.journal ??= { lock: null };
+        });
+    },
+  },
 ];
 
 function isConstraintError(error: unknown): boolean {

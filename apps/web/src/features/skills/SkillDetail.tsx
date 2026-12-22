@@ -2,9 +2,18 @@ import { skillHistory, type Language } from '@system/core';
 import { Check, Lock, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 import { useActions } from '@/data/actions';
 import { formatDateTime, formatNumber } from '@/data/format';
-import { useClasses, useQuests, useSettings, useSkillViews, useXpLedger } from '@/data/queries';
+import {
+  useBooks,
+  useClasses,
+  useNotes,
+  useQuests,
+  useSettings,
+  useSkillViews,
+  useXpLedger,
+} from '@/data/queries';
 import { useUi } from '@/data/ui-store';
 import { Button } from '@/ui/Button';
 import { cn } from '@/ui/cn';
@@ -34,6 +43,12 @@ export function SkillDetail() {
 
   const view = views.find((item) => item.skill.id === skillId);
   const history = useMemo(() => (skillId ? skillHistory(skillId, ledger) : []), [skillId, ledger]);
+  const books = useBooks();
+  const notes = useNotes();
+  const materials = {
+    books: books.filter((book) => skillId !== null && book.skillIds.includes(skillId)),
+    notes: notes.filter((note) => skillId !== null && note.skillIds.includes(skillId)),
+  };
 
   if (!view) return null;
 
@@ -216,6 +231,42 @@ export function SkillDetail() {
             </ul>
           )}
         </section>
+
+        {(materials.books.length > 0 || materials.notes.length > 0) && (
+          <section data-testid="skill-materials">
+            <h3 className="mb-2 font-sans text-sm font-medium text-muted">
+              {t('skills.materials')}
+            </h3>
+            <ul className="flex flex-col divide-y divide-line/60 text-sm">
+              {materials.books.map((book) => (
+                <li key={book.id} className="flex items-baseline gap-3 py-1.5">
+                  <Link
+                    to="/library"
+                    className="min-w-0 flex-1 break-words hover:text-primary"
+                    onClick={close}
+                  >
+                    {book.title}
+                  </Link>
+                  <span className="shrink-0 text-xs text-muted">
+                    {t(`library.kind.${book.kind}`)}
+                  </span>
+                </li>
+              ))}
+              {materials.notes.map((note) => (
+                <li key={note.id} className="flex items-baseline gap-3 py-1.5">
+                  <Link
+                    to="/knowledge"
+                    className="min-w-0 flex-1 break-words hover:text-primary"
+                    onClick={close}
+                  >
+                    {note.title}
+                  </Link>
+                  <span className="shrink-0 text-xs text-muted">{t('skills.materialNote')}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section>
           <h3 className="mb-2 font-sans text-sm font-medium text-muted">{t('skills.history')}</h3>

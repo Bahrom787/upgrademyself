@@ -22,6 +22,7 @@ import v1 from './fixtures/backup-v1.json';
 import v2 from './fixtures/backup-v2.json';
 import v3 from './fixtures/backup-v3.json';
 import v4 from './fixtures/backup-v4.json';
+import v5 from './fixtures/backup-v5.json';
 import { T0 } from './helpers';
 
 describe('schema v1 backups', () => {
@@ -200,6 +201,43 @@ describe('schema v4 backups', () => {
   it('still detect tampering', async () => {
     const tampered = JSON.parse(JSON.stringify(v4));
     tampered.tables.habits[0].xpReward = 200;
+    expect(await parseSnapshot(tampered)).toMatchObject({ ok: false, error: 'checksum-mismatch' });
+  });
+});
+
+describe('schema v5 backups', () => {
+  it('are accepted, upgraded and keep the calendar and projects', async () => {
+    const parsed = await parseSnapshot(JSON.parse(JSON.stringify(v5)));
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+    expect(v5.schemaVersion).toBe(5);
+    expect(parsed.summary).toMatchObject({
+      calendarEvents: 6,
+      projects: 1,
+      projectItems: 1,
+      books: 0,
+      notes: 0,
+      journalEntries: 0,
+    });
+
+    const storage = new MemoryStorage();
+    await importSnapshot(storage, parsed.snapshot);
+    expect(await storage.get('characters', PLAYER_ID)).toMatchObject({
+      name: 'Bahrom',
+      totalXp: 125,
+    });
+    // Settings written before the journal existed get it unlocked.
+    expect((await getSettings(storage)).journal).toEqual({ lock: null });
+    expect((await storage.get('calendarEvents', 'schedule-karate'))?.skipDates).toEqual([
+      '2026-03-11',
+    ]);
+    const [project] = await storage.getAll('projects');
+    expect(project?.releases).toHaveLength(1);
+  });
+
+  it('still detect tampering', async () => {
+    const tampered = JSON.parse(JSON.stringify(v5));
+    tampered.tables.projects[0].name = 'Hacked';
     expect(await parseSnapshot(tampered)).toMatchObject({ ok: false, error: 'checksum-mismatch' });
   });
 });

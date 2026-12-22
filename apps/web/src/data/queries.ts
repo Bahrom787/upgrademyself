@@ -11,12 +11,17 @@ import {
   type Campaign,
   type Character,
   type CharacterClass,
+  type Book,
+  type BookView,
+  buildBookViews,
   type CalendarEvent,
   type FocusSession,
   type Goal,
   type Habit,
   type HabitCompletion,
   type HabitView,
+  type JournalEntry,
+  type Note,
   type Project,
   type ProjectItem,
   buildHabitViews,
@@ -51,6 +56,10 @@ export const queryKeys = {
   calendarEvents: ['calendarEvents'],
   projects: ['projects'],
   projectItems: ['projectItems'],
+  books: ['books'],
+  readingSessions: ['readingSessions'],
+  notes: ['notes'],
+  journalEntries: ['journalEntries'],
 } as const;
 
 export function useSettings(): AppSettings {
@@ -242,5 +251,48 @@ export function useProjectItems(): ProjectItem[] {
     queryKey: queryKeys.projectItems,
     queryFn: async () =>
       (await storage.getAll('projectItems')).sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
+  }).data;
+}
+
+export function useBooks(): Book[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.books,
+    queryFn: async () =>
+      (await storage.getAll('books')).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)),
+  }).data;
+}
+
+export function useBookViews(): BookView[] {
+  const { storage } = useServices();
+  const books = useBooks();
+  const sessions = useSuspenseQuery({
+    queryKey: queryKeys.readingSessions,
+    queryFn: () => storage.getAll('readingSessions'),
+  }).data;
+  return useMemo(() => buildBookViews(books, sessions), [books, sessions]);
+}
+
+/** Notes, pinned first, then most recently edited. */
+export function useNotes(): Note[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.notes,
+    queryFn: async () =>
+      (await storage.getAll('notes')).sort(
+        (a, b) => Number(b.pinned) - Number(a.pinned) || b.updatedAt.localeCompare(a.updatedAt),
+      ),
+  }).data;
+}
+
+/** Journal entries as stored (possibly encrypted), newest day first. */
+export function useJournalEntries(): JournalEntry[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.journalEntries,
+    queryFn: async () =>
+      (await storage.getAll('journalEntries')).sort(
+        (a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt),
+      ),
   }).data;
 }

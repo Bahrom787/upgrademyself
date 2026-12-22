@@ -273,7 +273,9 @@
       "goal": "Goal",
       "campaign": "Campaign",
       "habit": "Habit",
-      "focus": "Focus"
+      "focus": "Focus",
+      "reading": "Reading and study",
+      "journal": "Journal"
     },
     "reversed": "reversed",
     "undo": "Undo the award for “{{title}}”"
@@ -302,7 +304,10 @@
     "habitDone": "Habit done",
     "focusDone": "Focus session finished",
     "focusDoneBody": "{{minutes}} min of work — +{{xp}} XP",
-    "focusTooShort": "Session saved. XP starts at {{minutes}} minutes."
+    "focusTooShort": "Session saved. XP starts at {{minutes}} minutes.",
+    "readingLogged": "Progress saved",
+    "bookFinished": "Material finished",
+    "journalSaved": "Entry saved"
   },
   "settings": {
     "lead": "All settings are saved on this device.",
@@ -487,7 +492,9 @@
       "prerequisites": "Requirements",
       "prerequisitesHint": "Skills worth learning first. Until then this skill is shown as locked.",
       "noOtherSkills": "There are no other skills yet."
-    }
+    },
+    "materials": "Materials",
+    "materialNote": "Note"
   },
   "classTitle": {
     "novice": "{{name}}: novice",
@@ -991,6 +998,189 @@
       "checked": "Checked",
       "failed": "Could not get the data",
       "failedBody": "No network, the repository is private, or the GitHub request limit is used up."
+    }
+  },
+  "library": {
+    "lead": "Books, courses, articles and videos with real progress. XP for a material is paid as you get through it — not before.",
+    "new": "New material",
+    "create": "Add material",
+    "editTitle": "Edit material",
+    "edit": "Edit “{{title}}”",
+    "delete": "Delete “{{title}}”",
+    "deleted": "Material deleted",
+    "open": "Open",
+    "progress": "Progress",
+    "filter": "Material filter",
+    "filterEmpty": "Nothing in this group yet.",
+    "filters": {
+      "all": "All",
+      "reading": "In progress",
+      "planned": "Planned",
+      "finished": "Finished"
+    },
+    "kind": {
+      "book": "Book",
+      "course": "Course",
+      "article": "Article",
+      "video": "Video"
+    },
+    "unit": {
+      "pages": "Pages",
+      "chapters": "Chapters",
+      "lessons": "Lessons",
+      "minutes": "Minutes"
+    },
+    "status": {
+      "planned": "Planned",
+      "reading": "In progress",
+      "paused": "Paused",
+      "finished": "Finished"
+    },
+    "progressOf": {
+      "pages": "{{done}} of {{total}} pages",
+      "chapters": "{{done}} of {{total}} chapters",
+      "lessons": "{{done}} of {{total}} lessons",
+      "minutes": "{{done}} of {{total}} min"
+    },
+    "minutesSpent_one": "{{count}} minute of study",
+    "minutesSpent_other": "{{count}} minutes of study",
+    "empty": {
+      "title": "The library is empty",
+      "hint": "Add a book, course or video you are working through. No files are uploaded — just a title, a length and a link."
+    },
+    "deleteConfirm": {
+      "title": "Delete this material?",
+      "body": "Its study sessions are removed with it. Earned XP stays."
+    },
+    "form": {
+      "title": "Title",
+      "titleRequired": "Name the material",
+      "author": "Author or source",
+      "kind": "Type",
+      "unit": "Progress is counted in",
+      "total": "Total",
+      "totalInvalid": "A number from 1",
+      "xp": "XP for the whole material",
+      "xpInvalid": "XP is a number from 0 to 3000",
+      "xpHint": "XP is paid in parts: half done — half earned.",
+      "url": "Link",
+      "urlHint": "Optional. An address starting with https:// or http://.",
+      "urlInvalid": "Expected an address starting with https:// or http://"
+    },
+    "log": {
+      "open": "Log progress",
+      "title": "Log progress",
+      "action": "Save",
+      "undo": "Undo the last entry",
+      "units": {
+        "pages": "Pages finished",
+        "chapters": "Chapters finished",
+        "lessons": "Lessons finished",
+        "minutes": "Minutes watched"
+      },
+      "unitsInvalid": "A number from 1",
+      "left_one": "{{count}} left",
+      "left_other": "{{count}} left",
+      "minutes": "Minutes spent",
+      "note": "Note",
+      "preview": "For this entry: +{{xp}} XP"
+    }
+  },
+  "knowledge": {
+    "lead": "Notes in Markdown. Write [[Title of another note]] and the two become linked.",
+    "new": "New note",
+    "create": "Create note",
+    "edit": "Edit",
+    "delete": "Delete note",
+    "deleted": "Note deleted",
+    "export": "Download as Markdown",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "back": "Back to the list",
+    "search": "Search notes",
+    "folder": "Folder",
+    "allFolders": "All folders",
+    "nothingFound": "Nothing found.",
+    "pick": "Pick a note on the left or create a new one.",
+    "emptyBody": "This note is empty so far.",
+    "backlinks": "Linked from",
+    "missing": "Not created yet",
+    "modeLabel": "Knowledge base view",
+    "mode": {
+      "notes": "Notes",
+      "graph": "Graph"
+    },
+    "graph": {
+      "label": "Graph of links between notes"
+    },
+    "empty": {
+      "title": "No notes yet",
+      "hint": "Lesson notes, a mistake worked through, a project idea — anything worth coming back to."
+    },
+    "deleteConfirm": {
+      "title": "Delete this note?",
+      "body": "Links to it in other notes stay and are shown as “not created yet”."
+    },
+    "form": {
+      "title": "Title",
+      "invalid": "A title of up to 160 characters is needed",
+      "folder": "Folder",
+      "folderHint": "For example: SAT/Math. Empty — no folder.",
+      "body": "Text",
+      "bodyHint": "Markdown: # heading, **bold**, - list, [[link to a note]].",
+      "skillsHint": "The note appears in the skill window as a material."
+    }
+  },
+  "journal": {
+    "lead": "Private entries. Only on this device, only for you.",
+    "new": "New entry",
+    "edit": "Edit entry",
+    "delete": "Delete entry",
+    "search": "Search the journal",
+    "export": "Download the journal (.md)",
+    "empty": {
+      "title": "The journal is empty",
+      "hint": "What worked today, what was hard, what is on your mind. The first entry of a day earns a little XP."
+    },
+    "deleteConfirm": {
+      "title": "Delete this entry?",
+      "body": "It cannot be brought back."
+    },
+    "form": {
+      "date": "Day",
+      "title": "Title",
+      "body": "Entry",
+      "empty": "Write at least a few words",
+      "save": "Save entry"
+    },
+    "locked": {
+      "title": "The journal is locked",
+      "body_one": "{{count}} entry inside. Enter the passphrase to read it.",
+      "body_other": "{{count}} entries inside. Enter the passphrase to read them.",
+      "open": "Open",
+      "wrong": "The passphrase does not match"
+    },
+    "lock": {
+      "on": "The journal is protected by a passphrase",
+      "off": "No passphrase is set",
+      "set": "Set a passphrase",
+      "change": "Change the passphrase",
+      "remove": "Remove the passphrase",
+      "close": "Lock the journal",
+      "confirm": "Encrypt the journal",
+      "passphrase": "Journal passphrase",
+      "repeat": "Passphrase again",
+      "body": "Entries will be encrypted. The passphrase is stored nowhere — not in the app, not in a backup.",
+      "tooShort_one": "At least {{count}} character is needed",
+      "tooShort_other": "At least {{count}} characters are needed",
+      "mismatch": "The passphrases do not match",
+      "warning": "I understand: if the passphrase is forgotten, the entries cannot be recovered in any way."
+    },
+    "privacy": {
+      "title": "Privacy",
+      "local": "Entries are stored only on this device.",
+      "ai": "The journal is not given to SYSTEM AI or outside services.",
+      "backup": "With a passphrase, entries reach a backup only in encrypted form."
     }
   }
 }

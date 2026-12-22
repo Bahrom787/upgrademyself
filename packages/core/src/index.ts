@@ -22,4 +22,7 @@ export * from './recovery';
 export * from './calendar/service';
 export * from './calendar/ics';
 export * from './projects/service';
+export * from './library/service';
+export * from './knowledge/service';
+export * from './journal/service';
 export { MemoryStorage } from './storage/memory';
