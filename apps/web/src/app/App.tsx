@@ -58,6 +58,9 @@ const KnowledgePage = lazy(() =>
 const JournalPage = lazy(() =>
   import('@/features/journal/JournalPage').then((module) => ({ default: module.JournalPage })),
 );
+const AiPage = lazy(() =>
+  import('@/features/ai/AiPage').then((module) => ({ default: module.AiPage })),
+);
 const UpgradesPage = lazy(() =>
   import('@/features/upgrades/UpgradesPage').then((module) => ({ default: module.UpgradesPage })),
 );
@@ -174,6 +177,7 @@ function Root() {
           <Route path="goals" element={<GoalsPage />} />
           <Route path="habits" element={<HabitsPage />} />
           <Route path="upgrades" element={<UpgradesPage />} />
+          <Route path="ai" element={<AiPage />} />
           <Route path="library" element={<LibraryPage />} />
           <Route path="knowledge" element={<KnowledgePage />} />
           <Route path="journal" element={<JournalPage />} />

@@ -10,8 +10,14 @@ const CSP = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  // The only outside address: a read-only look at a public repository, on request.
-  "connect-src 'self' https://api.github.com",
+  // Outside addresses, each used only when the user asks for it:
+  //  - api.github.com: a read-only look at a public repository;
+  //  - localhost: a local AI server (LM Studio, Ollama, any OpenAI-compatible one);
+  //  - openrouter.ai: a cloud AI provider, only after explicit consent.
+  // More origins for a self-hosted AI server can be added at build time (SYSTEM_AI_ORIGINS).
+  `connect-src 'self' https://api.github.com http://localhost:* http://127.0.0.1:* https://openrouter.ai ${
+    process.env.SYSTEM_AI_ORIGINS ?? ''
+  }`.trim(),
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'none'",

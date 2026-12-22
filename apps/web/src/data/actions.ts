@@ -355,6 +355,66 @@ export function useActions() {
         }
       },
 
+      // ── SYSTEM AI ──
+      async saveAiProvider(
+        id: string | null,
+        draft: core.ProviderDraft,
+      ): Promise<core.AiProvider | null> {
+        try {
+          const saved = await core.saveProvider(storage, id, draft, new Date());
+          await refresh();
+          return saved;
+        } catch (error) {
+          if (error instanceof core.ProviderUrlError) return null;
+          ui().pushToast({ kind: 'error', title: t('toast.error'), body: t('toast.errorBody') });
+          return null;
+        }
+      },
+      deleteAiProvider: (id: string) =>
+        attempt(async () => {
+          await core.deleteProvider(storage, id, new Date());
+          return true;
+        }),
+      saveAiSettings: (patch: Partial<AppSettings['ai']>) =>
+        attempt(() =>
+          core.saveSettings(
+            storage,
+            (current) => ({ ai: { ...current.ai, ...patch } }),
+            new Date(),
+          ),
+        ),
+      createAiConversation: (title: string) =>
+        attempt(() => core.createConversation(storage, title, new Date())),
+      deleteAiConversation: (id: string) =>
+        attempt(async () => {
+          await core.deleteConversation(storage, id);
+          return true;
+        }),
+      appendAiMessage: (input: Parameters<typeof core.appendMessage>[1]) =>
+        attempt(() => core.appendMessage(storage, input, new Date())),
+      /** Carries out a suggestion the user has just approved. */
+      async applyAiAction(messageId: string, action: core.AiAction): Promise<void> {
+        const applied = await attempt(() =>
+          core.applyAiAction(storage, messageId, action.id, new Date()),
+        );
+        if (applied) {
+          ui().pushToast({
+            kind: 'success',
+            title: t(`ai.applied.${action.kind}`),
+            body: action.summary,
+            durationMs: 3500,
+          });
+        }
+      },
+      dismissAiAction: (messageId: string, action: core.AiAction) =>
+        attempt(() => core.dismissAiAction(storage, messageId, action.id)),
+      addAiMemory: (text: string) => attempt(() => core.addMemory(storage, text, new Date())),
+      deleteAiMemory: (id: string) =>
+        attempt(async () => {
+          await core.deleteMemory(storage, id);
+          return true;
+        }),
+
       // ── Skill-point upgrades ──
       async purchaseUpgrade(upgrade: Upgrade): Promise<void> {
         const result = await attempt(() => core.purchaseUpgrade(storage, upgrade.id, new Date()));

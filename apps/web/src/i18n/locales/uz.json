@@ -1283,5 +1283,161 @@
     "saveAs": "Shablon sifatida saqlash",
     "saved": "Shablon saqlandi",
     "slots": "Shablonlar: {{total}} tadan {{used}} tasi"
+  },
+  "ai": {
+    "lead": "Rejalashtirish yordamchisi. Kompyuteringizdagi mahalliy model bilan ishlaydi; oʻzi hech narsani oʻzgartirmaydi — faqat taklif qiladi.",
+    "local": "mahalliy",
+    "remote": "tashqi server",
+    "newChat": "Yangi suhbat",
+    "untitled": "Nomsiz",
+    "deleteChat": "«{{title}}» suhbatini oʻchirish",
+    "message": "Xabar",
+    "placeholder": "Kun rejasi, oʻqish yoki jadval haqida soʻrang…",
+    "send": "Yuborish",
+    "stop": "Toʻxtatish",
+    "thinking": "SYSTEM oʻylamoqda…",
+    "empty": "Savoldan boshlang yoki tayyor soʻrovni tanlang.",
+    "disclaimer": "Model javoblari noaniq boʻlishi mumkin. Universitet talablari va muddatlarni rasmiy manbalardan tekshiring.",
+    "suggestions": "Takliflar — tasdiqlamaguningizcha hech narsa oʻzgarmaydi",
+    "apply": "Qoʻshish",
+    "dismiss": "Kerak emas",
+    "appliedState": "Qoʻshildi",
+    "dismissedState": "Rad etildi",
+    "kind": {
+      "quest": "Kvest",
+      "habit": "Odat",
+      "goal": "Maqsad",
+      "event": "Tadbir",
+      "campaign": "Kampaniya",
+      "note": "Eslatma",
+      "memory": "Eslab qolish"
+    },
+    "applied": {
+      "quest": "Kvest qoʻshildi",
+      "habit": "Odat qoʻshildi",
+      "goal": "Maqsad qoʻshildi",
+      "event": "Tadbir taqvimga qoʻshildi",
+      "campaign": "Kampaniya yaratildi",
+      "note": "Eslatma saqlandi",
+      "memory": "Xotiraga qoʻshildi"
+    },
+    "error": {
+      "unreachable": "Serverga ulanib boʻlmadi. U ishga tushganini va brauzerdan soʻrovlarga ruxsat berishini (CORS) tekshiring.",
+      "unauthorized": "Server kirish kalitini rad etdi.",
+      "no-model": "Serverda mos model yoʻq.",
+      "server": "Server xato qaytardi.",
+      "stopped": "Javob toʻxtatildi."
+    },
+    "quick": {
+      "today": {
+        "label": "Bugungi kvestlar",
+        "prompt": "Jadvalim va ochiq kvestlarimga qarab, bugun uchun 2–3 ta bajarsa boʻladigan kvest taklif qil. Dam olishga vaqt qoldir."
+      },
+      "studyPlan": {
+        "label": "Tayyorgarlik rejasi",
+        "prompt": "Maqsadlarim asosida keyingi 4 hafta uchun tayyorgarlik rejasini tuz. Uni eslatma sifatida saqla va birinchi hafta uchun kvestlar taklif qil."
+      },
+      "schedule": {
+        "label": "Jadval tahlili",
+        "prompt": "Haftalik jadvalimni tahlil qil: qayerda yuklama koʻp, oʻqish uchun eng yaxshi vaqt qachon va qayerda albatta dam olish qolishi kerak."
+      },
+      "campaign": {
+        "label": "Kampaniya",
+        "prompt": "Eng muhim maqsadim uchun boblar va bosqichlardan iborat kampaniya taklif qil."
+      },
+      "skills": {
+        "label": "Qaysi koʻnikmalarni rivojlantirish",
+        "prompt": "Maqsadlarim va toʻplangan tajribamni hisobga olib, avval qaysi koʻnikmalarni rivojlantirishim kerak? Qisqa tushuntir."
+      },
+      "daySummary": {
+        "label": "Kun yakuni",
+        "prompt": "Maʼlumotlar asosida kunimni yakunla: nima qilindi, nimani ertaga koʻchirsa boʻladi. Taʼnasiz."
+      },
+      "weekSummary": {
+        "label": "Hafta yakuni",
+        "prompt": "Haftani yakunla: nima chiqdi, vaqt nimaga ketyapti va keyingi hafta nimani oʻzgartirish kerak."
+      }
+    },
+    "summary": {
+      "title": "SIsiz xulosa",
+      "today": "Bugun",
+      "week": "Bu hafta",
+      "hint_one": "Qurilmada tajriba jurnali boʻyicha hisoblanadi. Bu haftadagi faol kunlar: {{count}}.",
+      "hint_other": "Qurilmada tajriba jurnali boʻyicha hisoblanadi. Bu haftadagi faol kunlar: {{count}}."
+    },
+    "setup": {
+      "title": "Modelni ulang",
+      "body": "SYSTEM AI OpenAI bilan mos server bilan gaplashadi. Eng yaxshisi — kompyuteringizdagi LM Studio: maʼlumotlar qurilmadan chiqmaydi, internet kerak emas.",
+      "recommended": "tavsiya etiladi",
+      "lmstudio": "Mahalliy LM Studio serveri, 1234-port. Qwen3-Coder 30B mos keladi.",
+      "ollama": "Mahalliy Ollama serveri, 11434-port.",
+      "openrouter": "Kalit bilan bulutli modellar. Maʼlumotlar tashqi serverga ketadi — faqat roziligingizdan keyin.",
+      "custom": "OpenAI bilan mos API ga ega boshqa har qanday server.",
+      "cors": "Mahalliy server brauzerdan soʻrovlarga ruxsat berishi kerak: LM Studio server sozlamalarida «Enable CORS»ni yoqing; Ollama uchun OLLAMA_ORIGINS oʻzgaruvchisini bering."
+    },
+    "provider": {
+      "open": "Provayder",
+      "add": "Yana provayder",
+      "active": "Faol provayder",
+      "new": "Yangi provayder",
+      "editTitle": "Provayder sozlamalari",
+      "kind": "Turi",
+      "name": "Nomi",
+      "kinds": {
+        "lmstudio": "LM Studio",
+        "ollama": "Ollama",
+        "openrouter": "OpenRouter",
+        "custom": "OpenAI bilan mos"
+      },
+      "url": "API manzili",
+      "urlHint": "/v1 bilan tugaydi. Shifrlanmagan (http) — faqat shu kompyuter uchun.",
+      "urlInvalid": "Bu server manziliga oʻxshamaydi",
+      "urlInsecure": "Boshqa kompyuterdagi server uchun https:// manzil kerak",
+      "localHint": "Soʻrovlar shu qurilmada qoladi.",
+      "remoteHint": "Soʻrovlar va tanlangan maʼlumotlar tashqi serverga ketadi.",
+      "key": "API kaliti",
+      "keySaved": "Kalit saqlangan. Oʻzgartirmaslik uchun maydonni boʻsh qoldiring.",
+      "keyNeeded": "Bu provayder uchun kerak. Faqat shu brauzerda saqlanadi va zaxira nusxalarga tushmaydi.",
+      "keyOptional": "Odatda kerak emas. Faqat shu brauzerda saqlanadi va zaxira nusxalarga tushmaydi.",
+      "test": "Ulanishni tekshirish",
+      "testing": "Tekshirilmoqda…",
+      "testOk_one": "Ulanish bor. {{count}} ta model topildi.",
+      "testOk_other": "Ulanish bor. {{count}} ta model topildi.",
+      "model": "Model",
+      "modelHint": "Boʻsh — avtomatik tanlash (bor boʻlsa, avval Qwen3-Coder).",
+      "temperature": "Harorat",
+      "maxTokens": "Javob uzunligi, token"
+    },
+    "context": {
+      "open": "SI nimani koʻradi",
+      "title": "SI nimani koʻradi",
+      "body": "Har bir xabar bilan model tanlangan maʼlumotlarning qisqa xulosasini oladi — aynan quyida koʻrsatilgan matnni.",
+      "parts": "Qaysi maʼlumotlar kiritilsin",
+      "preview": "Yuboriladigan matn",
+      "journal": "Kundalik hech qachon yuborilmaydi — bunday sozlama yoʻq.",
+      "part": {
+        "profile": "Profil va daraja",
+        "quests": "Kvestlar",
+        "goals": "Maqsadlar",
+        "campaigns": "Kampaniyalar",
+        "habits": "Odatlar",
+        "schedule": "Jadval",
+        "skills": "Koʻnikmalar",
+        "projects": "Loyihalar",
+        "library": "Kutubxona"
+      }
+    },
+    "memory": {
+      "title": "Xotira: suhbatlar orasida nimani eslab qolish",
+      "add": "Yangi xotira yozuvi",
+      "placeholder": "Masalan: may oyida SATga tayyorlanyapman",
+      "delete": "«{{text}}»ni unutish"
+    },
+    "consent": {
+      "title": "Maʼlumotlar tashqi serverga yuborilsinmi?",
+      "body": "Bu provayder kompyuteringizda ishlamaydi. Xabar va tanlangan maʼlumotlar {{host}} ga ketadi.",
+      "parts": "Yuboriladi:",
+      "agree": "Roziman, yuborish"
+    }
   }
 }

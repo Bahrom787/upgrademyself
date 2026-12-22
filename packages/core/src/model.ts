@@ -694,6 +694,99 @@ export const questTemplateSchema = z.object({
 });
 export type QuestTemplate = z.infer<typeof questTemplateSchema>;
 
+// ── SYSTEM AI (schema v8) ────────────────────────────────────────────────────
+
+export const AI_PROVIDER_KINDS = ['lmstudio', 'ollama', 'openrouter', 'custom'] as const;
+export type AiProviderKind = (typeof AI_PROVIDER_KINDS)[number];
+
+/**
+ * Where an OpenAI-compatible chat endpoint lives. The API key is NOT part of this record:
+ * keys never enter the database or a backup.
+ */
+export const aiProviderSchema = z.object({
+  id: z.string().min(1),
+  kind: z.enum(AI_PROVIDER_KINDS),
+  name: z.string().trim().min(1).max(60),
+  /** Base address ending in `/v1`, e.g. `http://localhost:1234/v1`. */
+  baseUrl: z.string().trim().min(1).max(300),
+  /** Model id; empty means "pick one from what the server offers". */
+  model: z.string().trim().max(200),
+  temperature: z.number().min(0).max(2),
+  maxTokens: z.number().int().min(64).max(32_000),
+  createdAt: isoDateTime,
+  updatedAt: isoDateTime,
+});
+export type AiProvider = z.infer<typeof aiProviderSchema>;
+
+export const aiConversationSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().max(120),
+  createdAt: isoDateTime,
+  updatedAt: isoDateTime,
+});
+export type AiConversation = z.infer<typeof aiConversationSchema>;
+
+export const AI_ACTION_KINDS = [
+  'quest',
+  'habit',
+  'goal',
+  'event',
+  'campaign',
+  'note',
+  'memory',
+] as const;
+export type AiActionKind = (typeof AI_ACTION_KINDS)[number];
+
+/** A change the assistant proposed. Nothing happens until the user approves it. */
+export const aiActionSchema = z.object({
+  id: z.string().min(1),
+  kind: z.enum(AI_ACTION_KINDS),
+  /** Validated, ready-to-apply input for the matching engine. */
+  payload: z.record(z.string(), z.unknown()),
+  /** One-line description shown in the preview. */
+  summary: z.string().max(300),
+  status: z.enum(['pending', 'applied', 'dismissed']),
+  /** Id of the record created when it was applied. */
+  resultId: z.string().nullable(),
+});
+export type AiAction = z.infer<typeof aiActionSchema>;
+
+export const aiMessageSchema = z.object({
+  id: z.string().min(1),
+  conversationId: z.string().min(1),
+  role: z.enum(['user', 'assistant']),
+  content: z.string().max(200_000),
+  actions: z.array(aiActionSchema).max(30),
+  /** Provider and model that produced an assistant message. */
+  model: z.string().max(260),
+  /** Set when generation failed or was stopped. */
+  error: z.string().max(500).nullable(),
+  createdAt: isoDateTime,
+});
+export type AiMessage = z.infer<typeof aiMessageSchema>;
+
+/** Something the user asked the assistant to keep in mind across conversations. */
+export const aiMemorySchema = z.object({
+  id: z.string().min(1),
+  text: z.string().trim().min(1).max(500),
+  createdAt: isoDateTime,
+});
+export type AiMemory = z.infer<typeof aiMemorySchema>;
+
+/** Kinds of the user's data that may be shown to the assistant. The journal is not one. */
+export const AI_CONTEXT_PARTS = [
+  'profile',
+  'quests',
+  'goals',
+  'campaigns',
+  'habits',
+  'schedule',
+  'skills',
+  'projects',
+  'library',
+] as const;
+export type AiContextPart = (typeof AI_CONTEXT_PARTS)[number];
+
 // ── Ledgers ──────────────────────────────────────────────────────────────────
 
 export const LEDGER_SOURCES = [
@@ -783,6 +876,23 @@ export const appSettingsSchema = z.object({
         .nullable(),
     })
     .default({ lock: null }),
+  /** SYSTEM AI. Nothing is sent anywhere until a provider is chosen and a message is sent. (v8) */
+  ai: z
+    .object({
+      activeProviderId: z.string().nullable(),
+      /** Which kinds of data are included in the assistant's context. */
+      context: z.array(z.enum(AI_CONTEXT_PARTS)),
+      /** How many recent messages of a conversation are sent along. */
+      historyMessages: z.number().int().min(2).max(60),
+      /** The user agreed to send the chosen data to a provider outside this device. */
+      remoteConsent: z.boolean(),
+    })
+    .default({
+      activeProviderId: null,
+      context: ['profile', 'quests', 'goals', 'habits', 'schedule', 'skills'],
+      historyMessages: 16,
+      remoteConsent: false,
+    }),
   updatedAt: isoDateTime,
 });
 export type AppSettings = z.infer<typeof appSettingsSchema>;
@@ -813,6 +923,10 @@ export interface Tables {
   upgrades: Upgrade;
   upgradePurchases: UpgradePurchase;
   questTemplates: QuestTemplate;
+  aiProviders: AiProvider;
+  aiConversations: AiConversation;
+  aiMessages: AiMessage;
+  aiMemories: AiMemory;
 }
 export type TableName = keyof Tables;
 
@@ -840,4 +954,8 @@ export const tableSchemas: { [K in TableName]: z.ZodType<Tables[K], unknown> } =
   upgrades: upgradeSchema,
   upgradePurchases: upgradePurchaseSchema,
   questTemplates: questTemplateSchema,
+  aiProviders: aiProviderSchema,
+  aiConversations: aiConversationSchema,
+  aiMessages: aiMessageSchema,
+  aiMemories: aiMemorySchema,
 };
