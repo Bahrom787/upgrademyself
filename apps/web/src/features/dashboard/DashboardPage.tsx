@@ -1,5 +1,5 @@
 import { campaignProgress, dayKey, goalProgress, weekKey, type Language } from '@system/core';
-import { ArrowRight, Coins, Plus, Zap } from 'lucide-react';
+import { ArrowRight, Coins, HeartPulse, Plus, Timer, Zap } from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -10,14 +10,17 @@ import {
   useClasses,
   useCompletions,
   useGoals,
+  useHabitViews,
   usePlayer,
   useQuests,
+  useRecovering,
   useSettings,
   useXpLedger,
 } from '@/data/queries';
 import { useUi } from '@/data/ui-store';
 import { useNow } from '@/data/use-now';
 import { ProgressBar } from '@/features/goals/GoalsPage';
+import { HabitCheck } from '@/features/habits/HabitsPage';
 import { QuestCard } from '@/features/quests/QuestCard';
 import { compareQuests } from '@/features/quests/quest-view';
 import { Button } from '@/ui/Button';
@@ -40,6 +43,8 @@ export function DashboardPage() {
   const ledger = useXpLedger();
   const now = useNow();
   const activeCompletions = useActiveCompletions(now);
+  const recovering = useRecovering(now);
+  const habitsToday = useHabitViews(now).filter((view) => view.dueToday);
   const openQuestEditor = useUi((state) => state.openQuestEditor);
   const campaigns = useCampaigns().filter((campaign) => campaign.status === 'active');
   const allGoals = useGoals();
@@ -152,47 +157,85 @@ export function DashboardPage() {
         <Panel className="p-4 sm:p-5">
           <PanelTitle
             aside={
-              <Button variant="primary" size="sm" onClick={() => openQuestEditor()}>
-                <Plus className="h-4 w-4" aria-hidden="true" />
-                {t('quests.new')}
-              </Button>
+              <span className="flex min-w-0 flex-wrap items-center justify-end gap-1">
+                <Link
+                  to="/recovery"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted hover:bg-fg/5 hover:text-fg"
+                  aria-label={t('nav.recovery')}
+                  title={t('nav.recovery')}
+                >
+                  <HeartPulse className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/focus"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2 text-sm text-muted hover:bg-fg/5 hover:text-fg"
+                >
+                  <Timer className="h-4 w-4" aria-hidden="true" />
+                  <span className="max-sm:sr-only">{t('nav.focus')}</span>
+                </Link>
+                <Button variant="primary" size="sm" onClick={() => openQuestEditor()}>
+                  <Plus className="h-4 w-4" aria-hidden="true" />
+                  {t('quests.new')}
+                </Button>
+              </span>
             }
           >
             {t('dashboard.today')}
           </PanelTitle>
-          {todayQuests.length === 0 ? (
-            quests.length === 0 ? (
-              <EmptyState title={t('quests.empty.title')} hint={t('quests.empty.hint')} />
-            ) : (
-              <p className="text-sm text-muted">{t('dashboard.todayEmpty')}</p>
-            )
+          {recovering ? (
+            <p
+              className="rounded-lg border border-success/40 bg-success/10 px-3 py-3 text-sm"
+              data-testid="dashboard-rest"
+            >
+              {t('recovery.dashboard')}
+            </p>
           ) : (
-            <ul className="flex flex-col gap-2" data-testid="today-quests">
-              {todayQuests.map((quest) => (
-                <li key={quest.id}>
-                  <QuestCard
-                    quest={quest}
-                    completion={activeCompletions.get(quest.id)}
-                    now={now}
-                    compact
-                  />
-                </li>
-              ))}
-            </ul>
-          )}
-
-          {upcoming.length > 0 && (
             <>
-              <h3 className="mb-2 mt-5 font-sans text-sm font-medium text-muted">
-                {t('dashboard.available')}
-              </h3>
-              <ul className="flex flex-col gap-2" data-testid="available-quests">
-                {upcoming.slice(0, UPCOMING_LIMIT).map((quest) => (
-                  <li key={quest.id}>
-                    <QuestCard quest={quest} completion={undefined} now={now} compact />
-                  </li>
-                ))}
-              </ul>
+              {habitsToday.length > 0 && (
+                <ul className="mb-4 grid gap-2 sm:grid-cols-2" data-testid="today-habits">
+                  {habitsToday.map((view) => (
+                    <li key={view.habit.id} className="sys-window flex items-center gap-3 p-2 pr-3">
+                      <HabitCheck view={view} />
+                      <span className="min-w-0 flex-1 break-words text-sm">{view.habit.title}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {todayQuests.length === 0 ? (
+                quests.length === 0 ? (
+                  <EmptyState title={t('quests.empty.title')} hint={t('quests.empty.hint')} />
+                ) : (
+                  <p className="text-sm text-muted">{t('dashboard.todayEmpty')}</p>
+                )
+              ) : (
+                <ul className="flex flex-col gap-2" data-testid="today-quests">
+                  {todayQuests.map((quest) => (
+                    <li key={quest.id}>
+                      <QuestCard
+                        quest={quest}
+                        completion={activeCompletions.get(quest.id)}
+                        now={now}
+                        compact
+                      />
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {upcoming.length > 0 && (
+                <>
+                  <h3 className="mb-2 mt-5 font-sans text-sm font-medium text-muted">
+                    {t('dashboard.available')}
+                  </h3>
+                  <ul className="flex flex-col gap-2" data-testid="available-quests">
+                    {upcoming.slice(0, UPCOMING_LIMIT).map((quest) => (
+                      <li key={quest.id}>
+                        <QuestCard quest={quest} completion={undefined} now={now} compact />
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
             </>
           )}
 

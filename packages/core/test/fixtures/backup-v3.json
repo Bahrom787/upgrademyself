@@ -1,0 +1,501 @@
+{
+  "format": "system-personal-evolution",
+  "schemaVersion": 3,
+  "exportedAt": "2026-03-10T05:02:00.000Z",
+  "checksum": "17cfa07bdd6d8f51b3bca0d464bab7d1418ebbb107eed98b23bfd6d25e0cb7a8",
+  "tables": {
+    "characters": [
+      {
+        "id": "player",
+        "name": "Bahrom",
+        "nickname": "",
+        "avatarId": "sigil-1",
+        "title": "",
+        "primaryClassId": null,
+        "classIds": [],
+        "totalXp": 400,
+        "credits": 115,
+        "skillPointsSpent": 0,
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "classes": [
+      {
+        "id": "class-ai-specialist",
+        "name": "AI Specialist",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-architect",
+        "name": "Architect",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-creator",
+        "name": "Creator",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-developer",
+        "name": "Developer",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-engineer",
+        "name": "Engineer",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-entrepreneur",
+        "name": "Entrepreneur",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-explorer",
+        "name": "Explorer",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-linguist",
+        "name": "Linguist",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-martial-artist",
+        "name": "Martial Artist",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-ml-engineer",
+        "name": "ML Engineer",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-researcher",
+        "name": "Researcher",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-scholar",
+        "name": "Scholar",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-strategist",
+        "name": "Strategist",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "quests": [
+      {
+        "title": "Пробный SAT",
+        "description": "",
+        "category": "SAT",
+        "type": "learning",
+        "difficulty": "normal",
+        "priority": "medium",
+        "status": "completed",
+        "xpReward": 200,
+        "creditReward": 15,
+        "attribute": "logic",
+        "classId": null,
+        "skillIds": ["8ef49033-8a3d-4c1b-922a-6425db727f3c"],
+        "goalId": "822d70a2-64af-410c-9f12-507bd4a90f44",
+        "campaignId": "4871cc7c-0391-40d5-85c5-81aa2d47a927",
+        "stageId": "9b4125ae-92ff-4731-b18b-57295dacf986",
+        "subtasks": [],
+        "tags": [],
+        "notes": "",
+        "deadline": null,
+        "estimateMinutes": 60,
+        "recurrence": "none",
+        "id": "268c13e2-40ff-461e-a948-66d85defaa74",
+        "lastCompletedPeriod": null,
+        "completedAt": "2026-03-10T05:00:00.000Z",
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "title": "Открытый квест",
+        "description": "",
+        "category": "SAT",
+        "type": "learning",
+        "difficulty": "normal",
+        "priority": "medium",
+        "status": "available",
+        "xpReward": 80,
+        "creditReward": 15,
+        "attribute": "logic",
+        "classId": null,
+        "skillIds": [],
+        "goalId": "822d70a2-64af-410c-9f12-507bd4a90f44",
+        "campaignId": null,
+        "stageId": null,
+        "subtasks": [],
+        "tags": [],
+        "notes": "",
+        "deadline": null,
+        "estimateMinutes": 60,
+        "recurrence": "none",
+        "id": "9e3866f4-49bf-438c-ae4a-8112d1b21b8c",
+        "lastCompletedPeriod": null,
+        "completedAt": null,
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "questCompletions": [
+      {
+        "id": "f3ff5323-2f22-46e4-af87-07734d5ab067",
+        "questId": "268c13e2-40ff-461e-a948-66d85defaa74",
+        "periodKey": "once",
+        "activeKey": "268c13e2-40ff-461e-a948-66d85defaa74:once",
+        "xpTransactionId": "3dee6fe7-a694-4775-ac82-cd941e73c021",
+        "currencyTransactionId": "8f9bd2cf-244b-4d67-9db9-8ce4fe5184e5",
+        "statusBefore": "available",
+        "completedAt": "2026-03-10T05:00:00.000Z",
+        "undoneAt": null
+      }
+    ],
+    "xpTransactions": [
+      {
+        "id": "3dee6fe7-a694-4775-ac82-cd941e73c021",
+        "amount": 200,
+        "sourceKind": "quest",
+        "sourceId": "268c13e2-40ff-461e-a948-66d85defaa74",
+        "idempotencyKey": "quest-completion:f3ff5323-2f22-46e4-af87-07734d5ab067",
+        "attribute": "logic",
+        "classId": null,
+        "skillIds": ["8ef49033-8a3d-4c1b-922a-6425db727f3c"],
+        "reversesId": null,
+        "reversedById": null,
+        "note": "Пробный SAT",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "904b1df3-c546-4c68-89d3-0d158f5bb8ac",
+        "amount": 200,
+        "sourceKind": "goal",
+        "sourceId": "85a68d24-a4a7-491e-b1ad-aab67a3e5b5e",
+        "idempotencyKey": "goal-achievement:9205a3cc-8b0b-4b9f-946d-5f3722590fc6",
+        "attribute": null,
+        "classId": null,
+        "skillIds": [],
+        "reversesId": null,
+        "reversedById": null,
+        "note": "Подготовиться к IELTS",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "currencyTransactions": [
+      {
+        "id": "8f9bd2cf-244b-4d67-9db9-8ce4fe5184e5",
+        "amount": 15,
+        "sourceKind": "quest",
+        "sourceId": "268c13e2-40ff-461e-a948-66d85defaa74",
+        "idempotencyKey": "quest-completion:f3ff5323-2f22-46e4-af87-07734d5ab067",
+        "reversesId": null,
+        "reversedById": null,
+        "note": "Пробный SAT",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "ee2d8545-3e03-408e-af8a-a56dd81e606b",
+        "amount": 100,
+        "sourceKind": "goal",
+        "sourceId": "85a68d24-a4a7-491e-b1ad-aab67a3e5b5e",
+        "idempotencyKey": "goal-achievement:9205a3cc-8b0b-4b9f-946d-5f3722590fc6",
+        "reversesId": null,
+        "reversedById": null,
+        "note": "Подготовиться к IELTS",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "settings": [
+      {
+        "id": "app",
+        "onboardingCompleted": true,
+        "language": "ru",
+        "timeZone": "Asia/Tashkent",
+        "themeId": "crimson",
+        "motion": "full",
+        "sound": {
+          "enabled": true,
+          "volume": 0.4
+        },
+        "sidebar": {
+          "collapsed": false,
+          "order": [],
+          "hidden": []
+        },
+        "progression": {
+          "xpBase": 1000,
+          "xpExponent": 1.35,
+          "skillPointsPerLevel": 1
+        },
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "skills": [
+      {
+        "name": "SAT Math",
+        "description": "",
+        "category": "education",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "id": "8ef49033-8a3d-4c1b-922a-6425db727f3c",
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "goals": [
+      {
+        "title": "Подготовиться к SAT",
+        "description": "",
+        "horizon": "yearly",
+        "area": "learning",
+        "priority": "high",
+        "metric": "",
+        "deadline": null,
+        "parentId": null,
+        "milestones": [
+          {
+            "id": "m1",
+            "title": "Диагностика",
+            "done": true
+          }
+        ],
+        "xpReward": 500,
+        "creditReward": 100,
+        "result": "",
+        "id": "822d70a2-64af-410c-9f12-507bd4a90f44",
+        "status": "active",
+        "achievedAt": null,
+        "xpTransactionId": null,
+        "currencyTransactionId": null,
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "title": "Подготовиться к IELTS",
+        "description": "",
+        "horizon": "yearly",
+        "area": "learning",
+        "priority": "high",
+        "metric": "",
+        "deadline": null,
+        "parentId": "822d70a2-64af-410c-9f12-507bd4a90f44",
+        "milestones": [],
+        "xpReward": 200,
+        "creditReward": 100,
+        "result": "",
+        "id": "85a68d24-a4a7-491e-b1ad-aab67a3e5b5e",
+        "status": "achieved",
+        "achievedAt": "2026-03-10T05:00:00.000Z",
+        "xpTransactionId": "904b1df3-c546-4c68-89d3-0d158f5bb8ac",
+        "currencyTransactionId": "ee2d8545-3e03-408e-af8a-a56dd81e606b",
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "campaigns": [
+      {
+        "title": "ROAD TO CHINA",
+        "description": "Поступление в университет Китая по направлению IT, Computer Science, Artificial Intelligence или Engineering.",
+        "cover": "route",
+        "deadline": null,
+        "xpReward": 5000,
+        "creditReward": 1000,
+        "goalId": "822d70a2-64af-410c-9f12-507bd4a90f44",
+        "chapters": [
+          {
+            "id": "829d6ae7-3e49-4bf7-8cb9-fe3216ba8df6",
+            "title": "Разведка",
+            "stages": [
+              {
+                "id": "cc753f78-9e4e-4ea4-aeb2-a84f8261f785",
+                "title": "Изучить актуальные требования университетов",
+                "description": "",
+                "done": true
+              },
+              {
+                "id": "61ccd935-c0c3-4abd-b8e5-84c9c39ab59b",
+                "title": "Изучить возможности получения стипендий",
+                "description": "",
+                "done": false
+              }
+            ]
+          },
+          {
+            "id": "0ece0c39-4e57-407c-9542-6f4fb5ad95c5",
+            "title": "Экзамены",
+            "stages": [
+              {
+                "id": "9b4125ae-92ff-4731-b18b-57295dacf986",
+                "title": "Подготовиться к SAT, если он необходим",
+                "description": "",
+                "done": false
+              },
+              {
+                "id": "24cef060-660c-459a-a66f-7cae775de0a1",
+                "title": "Подготовиться к IELTS",
+                "description": "",
+                "done": false
+              },
+              {
+                "id": "755fa99a-fd4b-41e0-ad48-1e959c622a64",
+                "title": "Изучить китайский язык при необходимости",
+                "description": "",
+                "done": false
+              }
+            ]
+          },
+          {
+            "id": "9ee829ae-63d8-49ec-a95a-cc09c27a5075",
+            "title": "Знания",
+            "stages": [
+              {
+                "id": "e7dc8146-8d36-4a1f-a37e-ed41576d71db",
+                "title": "Изучить математику",
+                "description": "",
+                "done": false
+              },
+              {
+                "id": "4e490692-7384-42e9-a4aa-d13d78a73ed3",
+                "title": "Изучить физику",
+                "description": "",
+                "done": false
+              },
+              {
+                "id": "f25ef092-a699-428e-9dc7-0d2c1b521b11",
+                "title": "Развить навыки программирования",
+                "description": "",
+                "done": false
+              }
+            ]
+          },
+          {
+            "id": "3a20b14a-e05c-4d5c-af77-6dfabdc26d4a",
+            "title": "Портфолио",
+            "stages": [
+              {
+                "id": "752eb7ff-d68f-4422-bb52-c1a0ec0c0989",
+                "title": "Создать сильное портфолио",
+                "description": "",
+                "done": false
+              },
+              {
+                "id": "49920826-3f84-4bcc-98b2-484414b49f7a",
+                "title": "Участвовать в хакатонах и олимпиадах",
+                "description": "",
+                "done": false
+              }
+            ]
+          },
+          {
+            "id": "6113f35e-177e-4c98-aeb6-17d2e3607158",
+            "title": "Подача",
+            "stages": [
+              {
+                "id": "9b76f05a-bb85-4a6b-ac2f-9ad3e22e047f",
+                "title": "Подготовить документы",
+                "description": "",
+                "done": false
+              },
+              {
+                "id": "194e1822-41f0-4fec-a1de-54cde0517d0b",
+                "title": "Подать заявки",
+                "description": "",
+                "done": false
+              }
+            ]
+          }
+        ],
+        "requirements": [
+          {
+            "id": "1e863ad9-709e-46d7-9c05-aace44222b37",
+            "label": "Tsinghua University: Требования к языку",
+            "value": "",
+            "source": "",
+            "checkedAt": ""
+          },
+          {
+            "id": "eb02c21a-3abe-4bb3-91b9-c445c81752af",
+            "label": "Tsinghua University: Нужен ли SAT",
+            "value": "",
+            "source": "",
+            "checkedAt": ""
+          },
+          {
+            "id": "2ae13805-c41f-45e7-bbdb-7a5225390b92",
+            "label": "Tsinghua University: Срок подачи заявки",
+            "value": "",
+            "source": "",
+            "checkedAt": ""
+          },
+          {
+            "id": "75ed9491-600d-4558-b028-f454073bc8e2",
+            "label": "Tsinghua University: Стипендии",
+            "value": "",
+            "source": "",
+            "checkedAt": ""
+          },
+          {
+            "id": "bb167dfc-8e4e-4aeb-b6d5-85e6b9233e4c",
+            "label": "Zhejiang University: Требования к языку",
+            "value": "",
+            "source": "",
+            "checkedAt": ""
+          },
+          {
+            "id": "372fe2b6-f0d2-445d-964b-babc78943d91",
+            "label": "Zhejiang University: Нужен ли SAT",
+            "value": "",
+            "source": "",
+            "checkedAt": ""
+          },
+          {
+            "id": "7492057d-7b25-4353-a9dc-b007ea79e967",
+            "label": "Zhejiang University: Срок подачи заявки",
+            "value": "",
+            "source": "",
+            "checkedAt": ""
+          },
+          {
+            "id": "fd1048ce-450a-4b6b-84ae-b50eac1eb8e9",
+            "label": "Zhejiang University: Стипендии",
+            "value": "",
+            "source": "",
+            "checkedAt": ""
+          }
+        ],
+        "id": "4871cc7c-0391-40d5-85c5-81aa2d47a927",
+        "status": "active",
+        "completedAt": null,
+        "xpTransactionId": null,
+        "currencyTransactionId": null,
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      }
+    ]
+  }
+}

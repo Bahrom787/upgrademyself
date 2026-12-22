@@ -32,6 +32,9 @@ interface UiState {
   toasts: Toast[];
   pushToast: (toast: Omit<Toast, 'id' | 'durationMs'> & { durationMs?: number }) => void;
   dismissToast: (id: string) => void;
+  /** While true (a focus session is running) only error toasts appear. */
+  quiet: boolean;
+  setQuiet: (quiet: boolean) => void;
 
   levelUp: LevelUpEvent | null;
   showLevelUp: (event: LevelUpEvent) => void;
@@ -52,6 +55,9 @@ interface UiState {
   openSkillEditor: (skillId?: string) => void;
   closeSkillEditor: () => void;
 
+  habitEditor: { habitId: string | null } | null;
+  openHabitEditor: (habitId?: string) => void;
+  closeHabitEditor: () => void;
   /** null = closed; id null = creating. */
   goalEditor: { goalId: string | null } | null;
   openGoalEditor: (goalId?: string) => void;
@@ -70,12 +76,18 @@ const MAX_TOASTS = 4;
 
 export const useUi = create<UiState>((set) => ({
   toasts: [],
+  quiet: false,
+  setQuiet: (quiet) => set({ quiet }),
   pushToast: (toast) =>
     set((state) => ({
-      toasts: [
-        ...state.toasts,
-        { ...toast, id: crypto.randomUUID(), durationMs: toast.durationMs ?? 6000 },
-      ].slice(-MAX_TOASTS),
+      // During a focus session only problems are shown.
+      toasts: (state.quiet && toast.kind !== 'error'
+        ? state.toasts
+        : [
+            ...state.toasts,
+            { ...toast, id: crypto.randomUUID(), durationMs: toast.durationMs ?? 6000 },
+          ]
+      ).slice(-MAX_TOASTS),
     })),
   dismissToast: (id) => set((state) => ({ toasts: state.toasts.filter((item) => item.id !== id) })),
 
@@ -97,6 +109,9 @@ export const useUi = create<UiState>((set) => ({
     set({ skillEditor: { skillId: skillId ?? null }, skillDetailId: null }),
   closeSkillEditor: () => set({ skillEditor: null }),
 
+  habitEditor: null,
+  openHabitEditor: (habitId) => set({ habitEditor: { habitId: habitId ?? null } }),
+  closeHabitEditor: () => set({ habitEditor: null }),
   goalEditor: null,
   openGoalEditor: (goalId) => set({ goalEditor: { goalId: goalId ?? null } }),
   closeGoalEditor: () => set({ goalEditor: null }),

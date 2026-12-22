@@ -5,9 +5,12 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildSkillViews,
+  campaignProgress,
   completeQuest,
   createSkill,
   exportSnapshot,
+  getSettings,
+  goalProgress,
   importSnapshot,
   MemoryStorage,
   parseSnapshot,
@@ -17,6 +20,7 @@ import {
 } from '../src';
 import v1 from './fixtures/backup-v1.json';
 import v2 from './fixtures/backup-v2.json';
+import v3 from './fixtures/backup-v3.json';
 import { T0 } from './helpers';
 
 describe('schema v1 backups', () => {
@@ -133,5 +137,36 @@ describe('schema v2 backups', () => {
     const tampered = JSON.parse(JSON.stringify(v2));
     tampered.tables.skills[0].name = 'Hacked';
     expect(await parseSnapshot(tampered)).toMatchObject({ ok: false, error: 'checksum-mismatch' });
+  });
+});
+
+describe('schema v3 backups', () => {
+  it('are accepted, upgraded and keep goals, campaigns and their progress', async () => {
+    const parsed = await parseSnapshot(JSON.parse(JSON.stringify(v3)));
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+    expect(v3.schemaVersion).toBe(3);
+    expect(parsed.summary).toMatchObject({ goals: 2, campaigns: 1, habits: 0, focusSessions: 0 });
+
+    const storage = new MemoryStorage();
+    await importSnapshot(storage, parsed.snapshot);
+    expect(await storage.get('characters', PLAYER_ID)).toMatchObject({
+      name: 'Bahrom',
+      totalXp: 400,
+    });
+    // Settings written before recovery mode existed get its default.
+    expect((await getSettings(storage)).recovery).toEqual({
+      active: false,
+      startedAt: null,
+      until: null,
+      note: '',
+    });
+
+    const quests = await storage.getAll('quests');
+    const goals = await storage.getAll('goals');
+    const [campaign] = await storage.getAll('campaigns');
+    expect(campaignProgress(campaign!, quests)).toMatchObject({ done: 2, total: 12 });
+    const main = goals.find((goal) => goal.parentId === null)!;
+    expect(goalProgress(main, quests, goals)).toMatchObject({ done: 3, total: 4 });
   });
 });

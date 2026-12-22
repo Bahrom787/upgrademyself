@@ -18,7 +18,7 @@ export function Panel({ marked, as: Tag = 'section', className, children, ...res
 
 export function PanelTitle({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
   return (
-    <div className="mb-3 flex items-center justify-between gap-3">
+    <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
       <h2 className="text-base text-fg">{children}</h2>
       {aside}
     </div>

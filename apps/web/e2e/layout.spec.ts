@@ -10,6 +10,9 @@ const PAGES = [
   '/#/skills',
   '/#/goals',
   '/#/campaigns',
+  '/#/habits',
+  '/#/focus',
+  '/#/recovery',
   '/#/calendar',
 ];
 
@@ -35,6 +38,10 @@ test('no page scrolls sideways at any supported width', async ({ page }, testInf
     .getByRole('button', { name: /ROAD TO CHINA/ })
     .click();
   await expect(page.getByTestId('stage')).toHaveCount(12);
+  await page.goto('/#/habits');
+  await page.getByRole('button', { name: 'Примеры' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Добавить выбранные' }).click();
+  await expect(page.getByTestId('habit-card')).toHaveCount(8);
   const campaignPage = `/${new URL(page.url()).hash}`;
 
   for (const width of WIDTHS) {
@@ -63,7 +70,7 @@ test('every menu section opens a screen', async ({ page }, testInfo) => {
   await expect(links).toHaveCount(23);
   await links.filter({ hasText: 'Дерево навыков' }).click();
   await expect(page.locator('#main')).toContainText('Навыков пока нет');
-  for (const name of ['Календарь', 'SYSTEM AI', 'Восстановление']) {
+  for (const name of ['Календарь', 'SYSTEM AI', 'Дневник']) {
     await links.filter({ hasText: name }).click();
     await expect(page.getByRole('heading', { name, level: 1 })).toBeVisible();
     await expect(page.locator('#main')).toContainText('Раздел откроется на этапе');

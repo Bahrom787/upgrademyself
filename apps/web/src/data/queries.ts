@@ -11,7 +11,13 @@ import {
   type Campaign,
   type Character,
   type CharacterClass,
+  type FocusSession,
   type Goal,
+  type Habit,
+  type HabitCompletion,
+  type HabitView,
+  buildHabitViews,
+  isRecovering,
   type LedgerStats,
   type PlayerSnapshot,
   type Quest,
@@ -36,6 +42,9 @@ export const queryKeys = {
   skills: ['skills'],
   goals: ['goals'],
   campaigns: ['campaigns'],
+  habits: ['habits'],
+  habitCompletions: ['habitCompletions'],
+  focusSessions: ['focusSessions'],
 } as const;
 
 export function useSettings(): AppSettings {
@@ -161,4 +170,45 @@ export function useCampaigns(): Campaign[] {
     queryFn: async () =>
       (await storage.getAll('campaigns')).sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
   }).data;
+}
+
+export function useHabits(): Habit[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.habits,
+    queryFn: async () =>
+      (await storage.getAll('habits')).sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
+  }).data;
+}
+
+export function useHabitCompletions(): HabitCompletion[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.habitCompletions,
+    queryFn: () => storage.getAll('habitCompletions'),
+  }).data;
+}
+
+export function useHabitViews(now: Date): HabitView[] {
+  const habits = useHabits();
+  const completions = useHabitCompletions();
+  const { timeZone } = useSettings();
+  return useMemo(
+    () => buildHabitViews(habits, completions, now, timeZone),
+    [habits, completions, now, timeZone],
+  );
+}
+
+/** Focus sessions, newest first. */
+export function useFocusSessions(): FocusSession[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.focusSessions,
+    queryFn: async () =>
+      (await storage.getAll('focusSessions')).sort((a, b) => b.endedAt.localeCompare(a.endedAt)),
+  }).data;
+}
+
+export function useRecovering(now: Date): boolean {
+  return isRecovering(useSettings(), now);
 }

@@ -38,6 +38,15 @@ const CampaignsPage = lazy(() =>
 const CampaignPage = lazy(() =>
   import('@/features/campaigns/CampaignPage').then((module) => ({ default: module.CampaignPage })),
 );
+const HabitsPage = lazy(() =>
+  import('@/features/habits/HabitsPage').then((module) => ({ default: module.HabitsPage })),
+);
+const FocusPage = lazy(() =>
+  import('@/features/focus/FocusPage').then((module) => ({ default: module.FocusPage })),
+);
+const RecoveryPage = lazy(() =>
+  import('@/features/recovery/RecoveryPage').then((module) => ({ default: module.RecoveryPage })),
+);
 const SettingsPage = lazy(() =>
   import('@/features/settings/SettingsPage').then((module) => ({ default: module.SettingsPage })),
 );
@@ -140,6 +149,9 @@ function Root() {
           <Route path="quests" element={<QuestsPage />} />
           <Route path="skills" element={<SkillsPage />} />
           <Route path="goals" element={<GoalsPage />} />
+          <Route path="habits" element={<HabitsPage />} />
+          <Route path="focus" element={<FocusPage />} />
+          <Route path="recovery" element={<RecoveryPage />} />
           <Route path="campaigns" element={<CampaignsPage />} />
           <Route path="campaigns/:id" element={<CampaignPage />} />
           <Route path="settings" element={<SettingsPage />} />

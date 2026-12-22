@@ -27,13 +27,16 @@ export function defaultSettings(now: Date): AppSettings {
       xpExponent: DEFAULT_XP_FORMULA.exponent,
       skillPointsPerLevel: 1,
     },
+    recovery: { active: false, startedAt: null, until: null, note: '' },
     updatedAt: now.toISOString(),
   };
 }
 
 /** Stored settings, or defaults when nothing has been saved yet. */
 export async function getSettings(tx: StorageTx, now: Date = new Date()): Promise<AppSettings> {
-  return (await tx.get('settings', SETTINGS_ID)) ?? defaultSettings(now);
+  const stored = await tx.get('settings', SETTINGS_ID);
+  // Settings saved by an older version get defaults for the fields added since.
+  return stored ? { ...defaultSettings(now), ...stored } : defaultSettings(now);
 }
 
 export type SettingsPatch = Partial<Omit<AppSettings, 'id' | 'updatedAt'>>;
