@@ -1,0 +1,57 @@
+/**
+ * Storage port. The core never talks to IndexedDB or SQLite directly — every platform
+ * supplies an adapter that satisfies this interface (see packages/storage).
+ */
+import type { TableName, Tables } from './model';
+
+export const SCHEMA_VERSION = 1;
+
+export interface TableSpec {
+  /** Non-unique secondary indexes. */
+  indexes: readonly string[];
+  /** Unique secondary indexes. Writing a duplicate throws UniqueConstraintError. */
+  unique: readonly string[];
+}
+
+/** Index definitions shared by every adapter. */
+export const TABLE_SPECS: { readonly [K in TableName]: TableSpec } = {
+  characters: { indexes: [], unique: [] },
+  classes: { indexes: [], unique: [] },
+  quests: { indexes: ['status', 'type'], unique: [] },
+  questCompletions: { indexes: ['questId', 'xpTransactionId'], unique: ['activeKey'] },
+  xpTransactions: { indexes: ['createdAt'], unique: ['idempotencyKey'] },
+  currencyTransactions: { indexes: ['createdAt'], unique: ['idempotencyKey'] },
+  settings: { indexes: [], unique: [] },
+};
+
+export const TABLE_NAMES = Object.keys(TABLE_SPECS) as TableName[];
+
+export class UniqueConstraintError extends Error {
+  constructor(
+    readonly table: string,
+    readonly index: string,
+  ) {
+    super(`Unique constraint violated on ${table}.${index}`);
+    this.name = 'UniqueConstraintError';
+  }
+}
+
+export interface StorageTx {
+  get<K extends TableName>(table: K, id: string): Promise<Tables[K] | undefined>;
+  getAll<K extends TableName>(table: K): Promise<Tables[K][]>;
+  /** Look up records by a declared secondary index. */
+  findBy<K extends TableName>(table: K, index: string, value: string): Promise<Tables[K][]>;
+  put<K extends TableName>(table: K, record: Tables[K]): Promise<void>;
+  delete<K extends TableName>(table: K, id: string): Promise<void>;
+}
+
+export interface StorageAdapter extends StorageTx {
+  /**
+   * Runs `fn` atomically over all tables: either every write is committed or none is.
+   * Inside `fn`, only await methods of the provided `tx`.
+   */
+  transaction<T>(fn: (tx: StorageTx) => Promise<T>): Promise<T>;
+  /** Removes every record from every table. */
+  clear(): Promise<void>;
+  close(): void;
+}

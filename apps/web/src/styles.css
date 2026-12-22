@@ -1,0 +1,311 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/tektur/index.css';
+@import '@fontsource-variable/golos-text/index.css';
+
+/*
+ * Design tokens. Themes overwrite the --sys-* variables at runtime (src/theme).
+ * Tailwind utilities (bg-panel, text-muted, border-line …) read them through @theme.
+ */
+:root {
+  --sys-bg: #070a14;
+  --sys-bg-deep: #04060d;
+  --sys-panel: rgb(20 28 52 / 0.62);
+  --sys-panel-solid: #121a31;
+  --sys-line: #26345c;
+  --sys-fg: #e6ecff;
+  --sys-muted: #8e9bc2;
+  --sys-primary: #4cc2ff;
+  --sys-accent: #8b6cff;
+  --sys-on-primary: #04121d;
+  --sys-success: #5ee6b0;
+  --sys-warn: #ffc46b;
+  --sys-danger: #ff6b81;
+  --sys-glow: 1;
+  --sys-blur: 14px;
+  --sys-radius: 14px;
+  --sys-motion: 1;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--sys-bg);
+  --color-deep: var(--sys-bg-deep);
+  --color-panel: var(--sys-panel);
+  --color-solid: var(--sys-panel-solid);
+  --color-line: var(--sys-line);
+  --color-fg: var(--sys-fg);
+  --color-muted: var(--sys-muted);
+  --color-primary: var(--sys-primary);
+  --color-accent: var(--sys-accent);
+  --color-on-primary: var(--sys-on-primary);
+  --color-success: var(--sys-success);
+  --color-warn: var(--sys-warn);
+  --color-danger: var(--sys-danger);
+  --font-display: 'Tektur Variable', 'Golos Text Variable', system-ui, sans-serif;
+  --font-sans: 'Golos Text Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --radius-panel: var(--sys-radius);
+}
+
+@layer base {
+  html {
+    background: var(--sys-bg-deep);
+    color: var(--sys-fg);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    min-height: 100dvh;
+    margin: 0;
+    overflow-x: hidden;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+  }
+  :focus-visible {
+    outline: 2px solid var(--sys-primary);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--sys-accent) 45%, transparent);
+  }
+  button,
+  [role='button'],
+  select,
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  select option {
+    background: var(--sys-panel-solid);
+    color: var(--sys-fg);
+  }
+  /* Grid items may shrink below their content width instead of widening the page. */
+  .grid > * {
+    min-width: 0;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--sys-line) transparent;
+  }
+}
+
+@layer components {
+  /* ── Backdrop: a still, layered field. No per-frame work. ─────────────────── */
+  .app-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(
+        60rem 40rem at 85% -10%,
+        color-mix(in srgb, var(--sys-accent) calc(22% * var(--sys-glow)), transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        50rem 36rem at -10% 110%,
+        color-mix(in srgb, var(--sys-primary) calc(18% * var(--sys-glow)), transparent),
+        transparent 70%
+      ),
+      linear-gradient(180deg, var(--sys-bg) 0%, var(--sys-bg-deep) 100%);
+  }
+  .app-backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: calc(0.5 * var(--sys-glow));
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--sys-line) 35%, transparent) 1px, transparent 1px),
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--sys-line) 35%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 50% 0%, black 0%, transparent 75%);
+  }
+
+  /* ── System window: the one recurring structural motif ────────────────────── */
+  .sys-window {
+    position: relative;
+    background: var(--sys-panel);
+    border: 1px solid var(--sys-line);
+    border-radius: var(--sys-radius);
+    backdrop-filter: blur(var(--sys-blur));
+    -webkit-backdrop-filter: blur(var(--sys-blur));
+  }
+  /* Corner brackets mark a window as "live" (primary surfaces only). */
+  .sys-window--marked::before,
+  .sys-window--marked::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+    border: 2px solid var(--sys-primary);
+    filter: drop-shadow(0 0 calc(6px * var(--sys-glow)) var(--sys-primary));
+  }
+  .sys-window--marked::before {
+    top: -1px;
+    left: -1px;
+    border-right: 0;
+    border-bottom: 0;
+    border-top-left-radius: var(--sys-radius);
+  }
+  .sys-window--marked::after {
+    right: -1px;
+    bottom: -1px;
+    border-left: 0;
+    border-top: 0;
+    border-bottom-right-radius: var(--sys-radius);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 calc(18px * var(--sys-glow))
+      color-mix(in srgb, var(--sys-primary) 70%, transparent);
+  }
+
+  /* ── XP conduit ───────────────────────────────────────────────────────────── */
+  .xp-track {
+    position: relative;
+    height: 12px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--sys-line) 55%, transparent);
+    overflow: hidden;
+  }
+  .xp-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--sys-accent), var(--sys-primary));
+    box-shadow: 0 0 calc(14px * var(--sys-glow))
+      color-mix(in srgb, var(--sys-primary) 70%, transparent);
+    transition: width calc(700ms * var(--sys-motion)) cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .xp-track::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0 calc(10% - 2px),
+      var(--sys-bg-deep) calc(10% - 2px) 10%
+    );
+    opacity: 0.55;
+  }
+}
+
+/* ── Motion ───────────────────────────────────────────────────────────────── */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes window-open {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+    clip-path: inset(48% 0 48% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes ring-burst {
+  from {
+    opacity: 0.9;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+@keyframes level-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes boot-line {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}
+@keyframes pulse-soft {
+  50% {
+    opacity: 0.45;
+  }
+}
+.anim-page {
+  animation: fade-in calc(180ms * var(--sys-motion)) ease-out;
+}
+.anim-rise {
+  animation: rise-in calc(260ms * var(--sys-motion)) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-window {
+  animation: window-open calc(280ms * var(--sys-motion)) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-overlay {
+  animation: fade-in calc(200ms * var(--sys-motion)) ease-out both;
+}
+.anim-ring {
+  animation: ring-burst calc(1400ms * var(--sys-motion)) ease-out both;
+}
+.anim-pop {
+  animation: level-pop calc(620ms * var(--sys-motion)) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-boot {
+  animation: boot-line calc(420ms * var(--sys-motion)) ease-out both;
+}
+.anim-pulse {
+  animation: pulse-soft 1.6s ease-in-out infinite;
+}
+
+/* Animations off: user setting, or the OS asks for reduced motion. */
+[data-motion='off'] {
+  --sys-motion: 0;
+}
+[data-motion='reduced'] {
+  --sys-motion: 0.4;
+}
+[data-motion='off'] *,
+[data-motion='off'] *::before,
+[data-motion='off'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+[data-motion='reduced'] .anim-ring,
+[data-motion='reduced'] .anim-pulse,
+[data-motion='reduced'] .anim-pop {
+  animation: fade-in 200ms ease-out both;
+}

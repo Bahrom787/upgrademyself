@@ -1,0 +1,104 @@
+import { readFileSync } from 'node:fs';
+import { expect, test } from '@playwright/test';
+import { createQuest, startFresh, watchConsole } from './helpers';
+
+test('theme, language and motion settings persist after a restart', async ({ page }) => {
+  await startFresh(page);
+  await page.goto('/#/settings');
+
+  await page.getByRole('radio', { name: 'Matrix Green' }).click();
+  await page.getByLabel('Язык').selectOption('en');
+  await expect(page.getByRole('heading', { name: 'Settings', level: 1 })).toBeVisible();
+  await page.getByLabel('Animation', { exact: true }).selectOption('off');
+
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'matrix-green');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'off');
+  await expect(page.getByRole('heading', { name: 'Settings', level: 1 })).toBeVisible();
+
+  await page.getByLabel('Language').selectOption('uz');
+  await expect(page.getByRole('heading', { name: 'Sozlamalar', level: 1 })).toBeVisible();
+});
+
+test('a custom XP formula changes level requirements', async ({ page }) => {
+  await startFresh(page);
+  await page.goto('/#/settings');
+  await page.getByLabel('База').fill('100');
+  await page.getByLabel('Степень').fill('1');
+  await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
+  await expect(page.getByTestId('toast').filter({ hasText: 'Настройки сохранены' })).toBeVisible();
+
+  await createQuest(page, { title: 'Быстрый уровень', xp: 100 });
+  await page.getByRole('button', { name: /^Завершить/ }).click();
+  await expect(page.getByTestId('level-up')).toContainText('Уровень 1 → 2');
+});
+
+test('backup → wipe → restore brings everything back', async ({ page }) => {
+  const problems = watchConsole(page);
+  await startFresh(page);
+  await createQuest(page, { title: 'Квест из резервной копии', xp: 120 });
+  await page.getByRole('button', { name: /^Завершить/ }).click();
+  await expect(page.getByTestId('toast').first()).toBeVisible();
+
+  await page.goto('/#/settings');
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Сохранить резервную копию' }).click();
+  const backupPath = await (await download).path();
+  const backup = JSON.parse(readFileSync(backupPath, 'utf8'));
+  expect(backup.format).toBe('system-personal-evolution');
+  expect(backup.tables.quests).toHaveLength(1);
+
+  // Wipe: back to an empty profile and the first-run flow.
+  await page.getByRole('button', { name: 'Удалить все данные' }).click();
+  const wipe = page.getByRole('dialog');
+  await expect(wipe.getByRole('button', { name: 'Удалить всё' })).toBeDisabled();
+  await wipe.getByRole('checkbox').check();
+  await wipe.getByRole('button', { name: 'Удалить всё' }).click();
+  await page.getByRole('button', { name: 'Пропустить настройку' }).click();
+  await expect(page.getByTestId('xp-into-level')).toHaveText('0');
+
+  // Restore, with a preview and an automatic safety copy of the current data.
+  await page.goto('/#/settings');
+  await page.getByTestId('import-file').setInputFiles(backupPath);
+  const confirm = page.getByRole('dialog');
+  await expect(confirm).toContainText('Заменить текущие данные?');
+  const safetyCopy = page.waitForEvent('download');
+  await confirm.getByRole('button', { name: 'Заменить данные' }).click();
+  expect((await safetyCopy).suggestedFilename()).toMatch(/^before-restore-/);
+
+  await page.goto('/#/');
+  await expect(page.getByTestId('xp-into-level')).toHaveText('120');
+  expect(problems).toEqual([]);
+});
+
+test('a damaged backup is rejected and changes nothing', async ({ page }) => {
+  await startFresh(page);
+  await page.goto('/#/settings');
+  await page.getByTestId('import-file').setInputFiles({
+    name: 'broken.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from('{"format":"something-else"}'),
+  });
+  await expect(page.getByRole('alert')).toHaveText('Это не файл резервной копии SYSTEM.');
+});
+
+test('profile edits and classes are saved', async ({ page }) => {
+  await startFresh(page);
+  await page.goto('/#/profile');
+  await page.getByLabel('Имя').fill('Bahrom');
+  await page.getByLabel('Титул').fill('Future ML Engineer');
+  await page.getByRole('button', { name: 'Сохранить профиль' }).click();
+  await page.getByRole('button', { name: 'ML Engineer', exact: true }).click();
+  await page.getByPlaceholder('Свой класс').fill('Robotics');
+  await page.getByRole('button', { name: 'Добавить' }).click();
+  await expect(page.getByRole('button', { name: /^Robotics/ })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+
+  await page.reload();
+  await page.goto('/#/');
+  await expect(page.getByTestId('player-name')).toHaveText('Bahrom');
+  await expect(page.getByText('Future ML Engineer · ML Engineer · Уровень 1')).toBeVisible();
+});

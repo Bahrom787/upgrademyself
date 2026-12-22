@@ -1,0 +1,123 @@
+import {
+  BUILT_IN_CLASSES,
+  builtInClassId,
+  deriveLedgerStats,
+  getSettings,
+  periodKey,
+  PLAYER_ID,
+  playerSnapshot,
+  type AppSettings,
+  type Character,
+  type CharacterClass,
+  type LedgerStats,
+  type PlayerSnapshot,
+  type Quest,
+  type QuestCompletion,
+  type XpTransaction,
+} from '@system/core';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { useMemo } from 'react';
+import { useServices } from '@/app/services';
+
+const BUILT_IN_ORDER = BUILT_IN_CLASSES.map(builtInClassId);
+
+export const queryKeys = {
+  settings: ['settings'],
+  character: ['character'],
+  classes: ['classes'],
+  quests: ['quests'],
+  completions: ['completions'],
+  xpLedger: ['xpLedger'],
+} as const;
+
+export function useSettings(): AppSettings {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.settings,
+    queryFn: () => getSettings(storage),
+  }).data;
+}
+
+export function useCharacter(): Character {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.character,
+    queryFn: async () => {
+      const character = await storage.get('characters', PLAYER_ID);
+      if (!character) throw new Error('Profile is missing');
+      return character;
+    },
+  }).data;
+}
+
+export function usePlayer(): PlayerSnapshot {
+  const character = useCharacter();
+  const settings = useSettings();
+  return useMemo(() => playerSnapshot(character, settings), [character, settings]);
+}
+
+export function useClasses(): CharacterClass[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.classes,
+    queryFn: async () => {
+      // Built-in classes keep their canonical order; custom ones follow, oldest first.
+      const rank = (item: CharacterClass): number => {
+        const index = BUILT_IN_ORDER.indexOf(item.id);
+        return index === -1 ? BUILT_IN_ORDER.length : index;
+      };
+      return (await storage.getAll('classes')).sort(
+        (a, b) => rank(a) - rank(b) || a.createdAt.localeCompare(b.createdAt),
+      );
+    },
+  }).data;
+}
+
+export function useQuests(): Quest[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.quests,
+    queryFn: () => storage.getAll('quests'),
+  }).data;
+}
+
+export function useCompletions(): QuestCompletion[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.completions,
+    queryFn: () => storage.getAll('questCompletions'),
+  }).data;
+}
+
+/** XP ledger, newest first. */
+export function useXpLedger(): XpTransaction[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.xpLedger,
+    queryFn: async () =>
+      (await storage.getAll('xpTransactions')).sort((a, b) =>
+        b.createdAt.localeCompare(a.createdAt),
+      ),
+  }).data;
+}
+
+export function useLedgerStats(): LedgerStats {
+  const ledger = useXpLedger();
+  return useMemo(() => deriveLedgerStats(ledger), [ledger]);
+}
+
+/** Completions that currently count (not undone), keyed by quest id for the active period. */
+export function useActiveCompletions(now: Date): Map<string, QuestCompletion> {
+  const quests = useQuests();
+  const completions = useCompletions();
+  const { timeZone } = useSettings();
+  return useMemo(() => {
+    const byKey = new Map(completions.map((item) => [item.activeKey, item]));
+    const result = new Map<string, QuestCompletion>();
+    for (const quest of quests) {
+      const hit = byKey.get(`${quest.id}:${periodKey(quest.recurrence, now, timeZone)}`);
+      if (hit) result.set(quest.id, hit);
+    }
+    return result;
+  }, [quests, completions, timeZone, now]);
+}

@@ -1,0 +1,85 @@
+import {
+  BarChart3,
+  BookOpen,
+  Bot,
+  Calendar,
+  FolderGit2,
+  Gem,
+  HeartPulse,
+  LayoutDashboard,
+  Library,
+  type LucideIcon,
+  Map as MapIcon,
+  Bell,
+  NotebookPen,
+  Package,
+  Repeat,
+  ScrollText,
+  Settings,
+  Share2,
+  Skull,
+  Swords,
+  Target,
+  Timer,
+  Trophy,
+  UserRound,
+} from 'lucide-react';
+
+export interface Section {
+  id: string;
+  path: string;
+  icon: LucideIcon;
+  /** Roadmap phase in which the section becomes available; null = available now. */
+  phase: number | null;
+}
+
+/** All 23 sections, in their default order. */
+export const SECTIONS: readonly Section[] = [
+  { id: 'dashboard', path: '/', icon: LayoutDashboard, phase: null },
+  { id: 'profile', path: '/profile', icon: UserRound, phase: null },
+  { id: 'quests', path: '/quests', icon: ScrollText, phase: null },
+  { id: 'skills', path: '/skills', icon: Share2, phase: 2 },
+  { id: 'campaigns', path: '/campaigns', icon: MapIcon, phase: 3 },
+  { id: 'goals', path: '/goals', icon: Target, phase: 3 },
+  { id: 'habits', path: '/habits', icon: Repeat, phase: 3 },
+  { id: 'calendar', path: '/calendar', icon: Calendar, phase: 3 },
+  { id: 'challenges', path: '/challenges', icon: Swords, phase: 5 },
+  { id: 'bosses', path: '/bosses', icon: Skull, phase: 5 },
+  { id: 'inventory', path: '/inventory', icon: Package, phase: 5 },
+  { id: 'shop', path: '/shop', icon: Gem, phase: 5 },
+  { id: 'achievements', path: '/achievements', icon: Trophy, phase: 5 },
+  { id: 'focus', path: '/focus', icon: Timer, phase: 3 },
+  { id: 'projects', path: '/projects', icon: FolderGit2, phase: 3 },
+  { id: 'library', path: '/library', icon: Library, phase: 3 },
+  { id: 'knowledge', path: '/knowledge', icon: BookOpen, phase: 3 },
+  { id: 'journal', path: '/journal', icon: NotebookPen, phase: 3 },
+  { id: 'analytics', path: '/analytics', icon: BarChart3, phase: 5 },
+  { id: 'recovery', path: '/recovery', icon: HeartPulse, phase: 3 },
+  { id: 'ai', path: '/ai', icon: Bot, phase: 4 },
+  { id: 'notifications', path: '/notifications', icon: Bell, phase: 5 },
+  { id: 'settings', path: '/settings', icon: Settings, phase: null },
+];
+
+/** Applies the user's saved order; unknown ids are dropped, new sections appended. */
+export function orderedSections(order: readonly string[]): Section[] {
+  const byId = new Map(SECTIONS.map((section) => [section.id, section]));
+  const result: Section[] = [];
+  for (const id of order) {
+    const section = byId.get(id);
+    if (section) {
+      result.push(section);
+      byId.delete(id);
+    }
+  }
+  return [...result, ...byId.values()];
+}
+
+/** Moves a section one step up or down and returns the complete new order. */
+export function moveSection(order: readonly string[], id: string, direction: -1 | 1): string[] {
+  const ids = orderedSections(order).map((section) => section.id);
+  const index = ids.indexOf(id);
+  const target = index + direction;
+  if (index < 0 || target < 0 || target >= ids.length) return ids;
+  [ids[index], ids[target]] = [ids[target]!, ids[index]!];
+  return ids;
+}
