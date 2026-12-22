@@ -37,6 +37,13 @@ import type {
 } from '@system/core';
 import { useQueryClient } from '@tanstack/react-query';
 import { useMemo } from 'react';
+import {
+  backupReminderDue,
+  lastReminderAt,
+  markBackupSaved,
+  markReminded,
+  useBackupInfo,
+} from './backup-reminder';
 import { useTranslation } from 'react-i18next';
 import { useServices } from '@/app/services';
 import { queryKeys } from './queries';
@@ -233,9 +240,43 @@ export function useActions() {
       });
     }
 
+    /** Adds a notification when the data has gone a while without a backup file. */
+    async function remindAboutBackup(): Promise<void> {
+      try {
+        const now = new Date();
+        const ledger = await storage.getAll('xpTransactions');
+        const firstRecordAt = ledger.reduce<string | null>(
+          (oldest, entry) => (!oldest || entry.createdAt < oldest ? entry.createdAt : oldest),
+          null,
+        );
+        const due = backupReminderDue({
+          now,
+          firstRecordAt,
+          lastBackupAt: useBackupInfo.getState().lastBackupAt,
+          lastReminderAt: lastReminderAt(),
+        });
+        if (!due) return;
+        await core.notify(
+          storage,
+          {
+            kind: 'system',
+            title: t('notify.backup.title'),
+            body: t('notify.backup.body'),
+            link: '/settings',
+          },
+          now,
+        );
+        markReminded(now);
+        await refresh();
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
     return {
       completeQuest,
       undoCompletion,
+      remindAboutBackup,
       /** Counts achievements already earned by existing data, e.g. after an update. */
       syncAchievements: announceAchievements,
 
@@ -1008,6 +1049,7 @@ export function useActions() {
         const snapshot = await attempt(() => core.exportSnapshot(storage, now));
         if (!snapshot) return;
         downloadJson(backupFilename(now), snapshot);
+        markBackupSaved(now);
         ui().pushToast({ kind: 'success', title: t('toast.backupSaved'), durationMs: 3500 });
       },
 

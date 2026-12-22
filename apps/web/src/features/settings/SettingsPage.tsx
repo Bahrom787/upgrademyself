@@ -13,7 +13,8 @@ import { useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'rea
 import { useTranslation } from 'react-i18next';
 import { useServices } from '@/app/services';
 import { useActions } from '@/data/actions';
-import { formatNumber } from '@/data/format';
+import { useBackupInfo } from '@/data/backup-reminder';
+import { formatDateTime, formatNumber } from '@/data/format';
 import { useSettings } from '@/data/queries';
 import { useUi } from '@/data/ui-store';
 import { LANGUAGE_NAMES } from '@/i18n';
@@ -157,8 +158,10 @@ function ProgressionForm() {
 }
 
 function DataPanel() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const actions = useActions();
+  const settings = useSettings();
+  const lastBackupAt = useBackupInfo((state) => state.lastBackupAt);
   const { storageKind } = useServices();
   const fileInput = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState<{ snapshot: Snapshot; summary: SnapshotSummary } | null>(
@@ -193,6 +196,13 @@ function DataPanel() {
     <>
       <p className="max-w-[70ch] text-sm text-muted">
         {t(storageKind === 'indexeddb' ? 'settings.data.hint' : 'storage.memoryWarning')}
+      </p>
+      <p className="mt-2 text-sm text-muted" data-testid="last-backup">
+        {lastBackupAt
+          ? t('settings.data.lastBackup', {
+              date: formatDateTime(lastBackupAt, i18n.language as Language, settings.timeZone),
+            })
+          : t('settings.data.noBackup')}
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
         <Button onClick={() => void actions.exportData()}>

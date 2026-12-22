@@ -1,6 +1,6 @@
 {
   "name": "@system/desktop",
-  "version": "0.12.0",
+  "version": "0.12.1",
   "private": true,
   "description": "Desktop shell (Tauri) around the web build. Not built or verified in CI yet — see docs/PLATFORMS.md.",
   "scripts": {
