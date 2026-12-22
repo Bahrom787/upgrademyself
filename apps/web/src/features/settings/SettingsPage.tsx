@@ -28,6 +28,7 @@ import {
 } from '@/features/appearance/fullscreen';
 import { CustomThemes } from '@/features/appearance/ThemeEditor';
 import { customToTheme } from '@/theme/themes';
+import { AppPanel } from './AppPanel';
 import { ThemePicker } from './ThemePicker';
 
 const MAX_BACKUP_BYTES = 50 * 1024 * 1024;
@@ -471,6 +472,8 @@ export function SettingsPage() {
         <PanelTitle>{t('settings.progression.title')}</PanelTitle>
         <ProgressionForm />
       </Panel>
+
+      <AppPanel />
 
       <Panel className="p-5">
         <PanelTitle>{t('settings.data.title')}</PanelTitle>

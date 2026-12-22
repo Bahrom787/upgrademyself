@@ -16,6 +16,9 @@ export default defineConfig({
     // The app takes its time zone from the device on first run. Pin it, so that tests
     // which check local times behave the same on every machine and in CI.
     timezoneId: 'Asia/Tashkent',
+    // The service worker is exercised by its own spec; everywhere else it would only add
+    // a cache between the test and the build under test.
+    serviceWorkers: 'block',
     baseURL: 'http://localhost:4173',
     trace: 'retain-on-failure',
     launchOptions: executablePath ? { executablePath } : {},

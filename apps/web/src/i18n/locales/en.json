@@ -1740,5 +1740,25 @@
       "muted": "Secondary text blends into the panels.",
       "primary": "The primary colour is hard to see on panels: buttons and bars will get lost."
     }
+  },
+  "app": {
+    "title": "App",
+    "update": "Update now",
+    "updateReady": "A new version is available",
+    "updateHint": "The update is applied with the button in settings. Your data stays in place.",
+    "install": "Install as an app",
+    "installed": "Running as an installed app.",
+    "installHint": "You can install it from the browser menu: “Install app” or “Add to Home Screen”.",
+    "offline": {
+      "ready": "Ready to work offline: every file of the app is stored on the device.",
+      "preparing": "Storing the app files for offline work…",
+      "unsupported": "Offline work is not available in this mode (development mode or a browser without support).",
+      "hint": "Your data is stored only on the device anyway. A network is needed only for SYSTEM AI on an outside server and for looking at a GitHub repository."
+    },
+    "storage": {
+      "persisted": "The browser promised not to clear the data on its own, even when the device is low on space.",
+      "best": "The browser may clear site data when space runs low. Keep backups.",
+      "request": "Ask not to clear"
+    }
   }
 }
