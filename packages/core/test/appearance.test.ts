@@ -70,6 +70,8 @@ describe('appearance settings', () => {
         T0,
       ),
     ).rejects.toThrow();
-    expect((await storage.transaction((tx) => getSettings(tx))).appearance.customThemes).toEqual([]);
+    expect((await storage.transaction((tx) => getSettings(tx))).appearance.customThemes).toEqual(
+      [],
+    );
   });
 });
