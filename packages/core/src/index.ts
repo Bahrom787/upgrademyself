@@ -19,4 +19,7 @@ export * from './campaigns/templates';
 export * from './habits/service';
 export * from './focus/service';
 export * from './recovery';
+export * from './calendar/service';
+export * from './calendar/ics';
+export * from './projects/service';
 export { MemoryStorage } from './storage/memory';

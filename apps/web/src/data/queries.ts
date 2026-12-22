@@ -11,11 +11,14 @@ import {
   type Campaign,
   type Character,
   type CharacterClass,
+  type CalendarEvent,
   type FocusSession,
   type Goal,
   type Habit,
   type HabitCompletion,
   type HabitView,
+  type Project,
+  type ProjectItem,
   buildHabitViews,
   isRecovering,
   type LedgerStats,
@@ -45,6 +48,9 @@ export const queryKeys = {
   habits: ['habits'],
   habitCompletions: ['habitCompletions'],
   focusSessions: ['focusSessions'],
+  calendarEvents: ['calendarEvents'],
+  projects: ['projects'],
+  projectItems: ['projectItems'],
 } as const;
 
 export function useSettings(): AppSettings {
@@ -211,4 +217,30 @@ export function useFocusSessions(): FocusSession[] {
 
 export function useRecovering(now: Date): boolean {
   return isRecovering(useSettings(), now);
+}
+
+export function useCalendarEvents(): CalendarEvent[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.calendarEvents,
+    queryFn: () => storage.getAll('calendarEvents'),
+  }).data;
+}
+
+export function useProjects(): Project[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.projects,
+    queryFn: async () =>
+      (await storage.getAll('projects')).sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
+  }).data;
+}
+
+export function useProjectItems(): ProjectItem[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.projectItems,
+    queryFn: async () =>
+      (await storage.getAll('projectItems')).sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
+  }).data;
 }

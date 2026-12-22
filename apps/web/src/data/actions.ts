@@ -10,11 +10,17 @@ import type {
   Character,
   CharacterPatch,
   EditableStatus,
+  CalendarEvent,
+  CalendarEventInput,
   Goal,
   GoalInput,
   Habit,
   HabitInput,
   HabitStatus,
+  Project,
+  ProjectItem,
+  ProjectItemInput,
+  ProjectInput,
   Quest,
   QuestInput,
   SettingsPatch,
@@ -32,7 +38,11 @@ import { playSound, type SoundName } from './sound';
 import { useUi } from './ui-store';
 
 export function downloadJson(filename: string, data: unknown): void {
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  downloadText(filename, JSON.stringify(data, null, 2), 'application/json');
+}
+
+export function downloadText(filename: string, text: string, type: string): void {
+  const blob = new Blob([text], { type });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
@@ -337,6 +347,141 @@ export function useActions() {
             durationMs: 3500,
           });
         }
+      },
+
+      // ── Calendar ──
+      createEvent: (input: CalendarEventInput) =>
+        attempt(() => core.createEvent(storage, input, new Date())),
+      updateEvent: (id: string, input: CalendarEventInput) =>
+        attempt(() => core.updateEvent(storage, id, input, new Date())),
+      async deleteEvent(event: CalendarEvent, onlyDate: string | null = null): Promise<void> {
+        const done = await attempt(async () => {
+          if (onlyDate) await core.skipOccurrence(storage, event.id, onlyDate, new Date());
+          else await core.deleteEvent(storage, event.id);
+          return true;
+        });
+        if (done) {
+          ui().pushToast({
+            kind: 'info',
+            title: t('calendar.deleted'),
+            body: event.title,
+            durationMs: 3500,
+          });
+        }
+      },
+      async addSchedule(from: string): Promise<void> {
+        const added = await attempt(() =>
+          core.addScheduleTemplate(storage, settings()?.language ?? 'ru', from, new Date()),
+        );
+        if (added !== undefined) {
+          ui().pushToast({
+            kind: 'success',
+            title: t('calendar.schedule.added', { count: added }),
+          });
+        }
+      },
+      /** Adds events read from an .ics file, after the user has seen the preview. */
+      async importEvents(events: CalendarEventInput[]): Promise<void> {
+        const added = await attempt(() => core.importEvents(storage, events, new Date()));
+        if (added !== undefined) {
+          ui().pushToast({ kind: 'success', title: t('calendar.ics.imported', { count: added }) });
+        }
+      },
+      async exportCalendar(timeZone: string): Promise<void> {
+        const events = await storage.getAll('calendarEvents');
+        downloadText(
+          'system-calendar.ics',
+          core.exportIcs(events, timeZone, new Date()),
+          'text/calendar',
+        );
+      },
+
+      // ── Projects ──
+      createProject: (input: ProjectInput) =>
+        attempt(() => core.createProject(storage, input, new Date())),
+      updateProject: (
+        id: string,
+        patch: core.ProjectPatch | ((current: Project) => core.ProjectPatch),
+      ) => attempt(() => core.updateProject(storage, id, patch, new Date())),
+      async addStarterProjects(): Promise<void> {
+        const added = await attempt(() => core.addStarterProjects(storage, new Date()));
+        if (added !== undefined) {
+          ui().pushToast({ kind: 'success', title: t('projects.starter.added', { count: added }) });
+        }
+      },
+      async deleteProject(project: Project): Promise<boolean> {
+        const done = await attempt(async () => {
+          await core.deleteProject(storage, project.id, new Date());
+          return true;
+        });
+        if (done) {
+          ui().pushToast({
+            kind: 'info',
+            title: t('projects.deleted'),
+            body: project.name,
+            durationMs: 3500,
+          });
+        }
+        return Boolean(done);
+      },
+      async releaseProject(
+        project: Project,
+        release: { version: string; date: string; notes: string },
+      ): Promise<boolean> {
+        const done = await attempt(() =>
+          core.releaseProject(storage, project.id, release, new Date()),
+        );
+        if (done) {
+          sound('complete');
+          ui().pushToast({
+            kind: 'success',
+            title: t('projects.released'),
+            body: `${project.name} ${release.version}`,
+          });
+        }
+        return Boolean(done);
+      },
+      createProjectItem: (input: ProjectItemInput) =>
+        attempt(() => core.createProjectItem(storage, input, new Date())),
+      updateProjectItem: (
+        id: string,
+        patch: Partial<Omit<ProjectItemInput, 'projectId'>> & { questId?: string | null },
+      ) => attempt(() => core.updateProjectItem(storage, id, patch, new Date())),
+      deleteProjectItem: (item: ProjectItem) =>
+        attempt(async () => {
+          await core.deleteProjectItem(storage, item.id);
+          return true;
+        }),
+      /**
+       * Read-only look at a public GitHub repository. Runs only when the user asks,
+       * sends nothing but the repository name, and stores a few validated fields.
+       */
+      async refreshRepo(project: Project): Promise<void> {
+        const slug = core.repoSlug(project.repoUrl);
+        if (!slug) return;
+        let info: core.RepoInfo | null = null;
+        try {
+          const response = await fetch(`https://api.github.com/repos/${slug}`, {
+            headers: { Accept: 'application/vnd.github+json' },
+            credentials: 'omit',
+            referrerPolicy: 'no-referrer',
+          });
+          if (response.ok) info = core.readRepoInfo(await response.json(), new Date());
+        } catch {
+          info = null;
+        }
+        if (!info) {
+          ui().pushToast({
+            kind: 'error',
+            title: t('projects.repo.failed'),
+            body: t('projects.repo.failedBody'),
+          });
+          return;
+        }
+        const next = info;
+        await attempt(() =>
+          core.updateProject(storage, project.id, { repoInfo: next }, new Date()),
+        );
       },
 
       createHabit: (input: HabitInput) =>

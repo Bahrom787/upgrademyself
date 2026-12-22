@@ -202,7 +202,8 @@
       "removeSkill": "“{{name}}” koʻnikmasini olib tashlash",
       "goal": "Maqsad",
       "campaign": "Kampaniya",
-      "stage": "Kampaniya bosqichi"
+      "stage": "Kampaniya bosqichi",
+      "project": "Loyiha"
     },
     "allDone": {
       "title": "Faol kvestlar yoʻq",
@@ -767,6 +768,229 @@
       "habits": "Odatlar tarixi — bu yerda «uzilib qoladigan» seriyalar yoʻq",
       "penalties": "Oʻtkazib yuborilgan kunlar uchun jarima yoʻq",
       "judgement": "Baholash ham, «yoʻqotilgan vaqt» haqida eslatmalar ham yoʻq"
+    }
+  },
+  "calendar": {
+    "lead": "Dars jadvali, oʻqish va oʻzingiz uchun vaqt bitta shkalada. Avval qancha boʻsh vaqt qolgani koʻrinadi — keyin unga vazifalar qoʻyiladi.",
+    "new": "Yangi tadbir",
+    "create": "Tadbir yaratish",
+    "editTitle": "Tadbirni oʻzgartirish",
+    "delete": "Tadbirni oʻchirish",
+    "deleteOne": "Faqat shu kunni olib tashlash",
+    "deleteAll": "Barcha takrorlarni oʻchirish",
+    "deleted": "Tadbir oʻchirildi",
+    "today": "Bugun",
+    "prev": "Orqaga",
+    "next": "Oldinga",
+    "viewLabel": "Taqvim koʻrinishi",
+    "view": {
+      "day": "Kun",
+      "week": "Hafta",
+      "month": "Oy",
+      "year": "Yil",
+      "agenda": "Roʻyxat"
+    },
+    "allDay": "Kun boʻyi",
+    "deadline": "Muddat",
+    "hours": "soat",
+    "minutes": "daq",
+    "addAt": "Tadbir qoʻshish: {{day}}, {{time}}",
+    "more_one": "yana {{count}} ta",
+    "more_other": "yana {{count}} ta",
+    "eventsCount_one": "{{count}} ta tadbir",
+    "eventsCount_other": "{{count}} ta tadbir",
+    "agendaEmpty": "Yaqin 30 kunga hech narsa rejalashtirilmagan.",
+    "todayLink": "Bugungi jadval — taqvimni ochish",
+    "schedule": {
+      "open": "Mening jadvalim",
+      "added_one": "Jadvalga {{count}} ta tadbir qoʻshildi",
+      "added_other": "Jadvalga {{count}} ta tadbir qoʻshildi"
+    },
+    "category": {
+      "school": "Maktab",
+      "commute": "Yoʻl",
+      "training": "Mashgʻulot",
+      "study": "Oʻqish",
+      "project": "Loyiha",
+      "family": "Oila",
+      "rest": "Dam olish",
+      "other": "Boshqa"
+    },
+    "repeat": {
+      "none": "Takrorlanmaydi",
+      "daily": "Har kuni",
+      "weekly": "Hafta kunlari boʻyicha"
+    },
+    "form": {
+      "title": "Nomi",
+      "titleRequired": "Tadbirga nom bering",
+      "date": "Sana",
+      "category": "Toifa",
+      "allDay": "Kun boʻyi, vaqtsiz",
+      "start": "Boshlanishi",
+      "end": "Tugashi",
+      "timesInvalid": "Tugash vaqti boshlanishidan keyin boʻlishi kerak",
+      "repeat": "Takrorlash",
+      "until": "Qachongacha takrorlansin",
+      "untilHint": "Boʻsh — cheksiz",
+      "quest": "Kvest",
+      "questHint": "Bu vaqt kvest uchun ajratiladi.",
+      "conflicts": "Boshqa tadbirlar bilan ustma-ust tushadi:",
+      "restHint": "Bu tadbir bilan kunda bir soatdan kam boʻsh vaqt qoladi. Dam olishga joy qoldiring."
+    },
+    "load": {
+      "title": "Kun yuklamasi",
+      "busy": "Band",
+      "free": "Boʻsh",
+      "dense": "Kun zich: boʻsh vaqt bir soatdan kam. Dam olishga joy qoldiring."
+    },
+    "freeSlots": {
+      "title": "Boʻsh oraliqlar",
+      "empty": "Yarim soatdan uzun boʻsh oraliq yoʻq.",
+      "hint": "06:00 dan 23:00 gacha boʻlgan vaqt hisoblanadi. Ish rejalashtirish uchun oraliqni bosing."
+    },
+    "ics": {
+      "import": ".ics import",
+      "export": ".ics eksport",
+      "previewTitle": "Taqvimni import qilish",
+      "previewBody": "Bular kerakli tadbirlar ekanini tekshiring. Ular mavjudlariga qoʻshiladi.",
+      "confirm_one": "{{count}} ta tadbirni qoʻshish",
+      "confirm_other": "{{count}} ta tadbirni qoʻshish",
+      "notes": "Oʻtkazib yuborilgan yozuvlar: {{skipped}}. Takrorsiz import qilingan (qoida qoʻllab-quvvatlanmaydi): {{simplified}}.",
+      "imported_one": "{{count}} ta tadbir qoʻshildi",
+      "imported_other": "{{count}} ta tadbir qoʻshildi",
+      "invalid": "Bu taqvim fayli (.ics) emas",
+      "tooLarge": "Fayl juda katta — 2 MB gacha",
+      "empty": "Faylda qoʻshish mumkin boʻlgan tadbirlar yoʻq"
+    }
+  },
+  "projects": {
+    "lead": "IT-loyihalar: yoʻl xaritasi, vazifalar doskasi, versiyalar va relizlar. Doskadagi vazifa kvestga aylanadi — va tajriba beradi.",
+    "new": "Yangi loyiha",
+    "create": "Loyiha yaratish",
+    "editTitle": "Loyihani oʻzgartirish",
+    "edit": "Oʻzgartirish",
+    "deleted": "Loyiha oʻchirildi",
+    "back": "Barcha loyihalar",
+    "missing": "Loyiha topilmadi",
+    "progress": "Loyiha jarayoni",
+    "doneOf": "{{total}} tadan {{done}} tasi tayyor",
+    "questsCount_one": "{{count}} ta kvest",
+    "questsCount_other": "{{count}} ta kvest",
+    "openBugs_one": "{{count}} ta ochiq xato",
+    "openBugs_other": "{{count}} ta ochiq xato",
+    "released": "Reliz yozib qoʻyildi",
+    "tabs": "Loyiha boʻlimlari",
+    "filter": "Doska filtri",
+    "removeLine": "«{{title}}»ni olib tashlash",
+    "questFor": "Loyiha uchun kvest",
+    "questsEmpty": "Loyihaga hali birorta kvest bogʻlanmagan.",
+    "status": {
+      "idea": "Gʻoya",
+      "active": "Ishda",
+      "paused": "Pauzada",
+      "released": "Chiqarilgan",
+      "archived": "Arxivda"
+    },
+    "tab": {
+      "board": "Doska",
+      "roadmap": "Yoʻl xaritasi",
+      "release": "Relizlar",
+      "quests": "Kvestlar",
+      "notes": "Eslatmalar"
+    },
+    "kind": {
+      "all": "Hammasi",
+      "feature": "Funksiya",
+      "bug": "Xato",
+      "task": "Vazifa"
+    },
+    "kindPlural": {
+      "feature": "Funksiyalar",
+      "bug": "Xatolar",
+      "task": "Vazifalar"
+    },
+    "column": {
+      "backlog": "Gʻoyalar",
+      "todo": "Ishga",
+      "doing": "Ishda",
+      "done": "Tayyor"
+    },
+    "empty": {
+      "title": "Hozircha loyihalar yoʻq",
+      "hint": "Loyiha yarating yoki texnik topshiriqdagi roʻyxatni qoʻshing — faqat nomlar, qolganini oʻzingiz toʻldirasiz."
+    },
+    "starter": {
+      "open": "TZdagi loyihalar",
+      "added_one": "{{count}} ta loyiha qoʻshildi",
+      "added_other": "{{count}} ta loyiha qoʻshildi"
+    },
+    "deleteConfirm": {
+      "title": "Loyiha oʻchirilsinmi?",
+      "body": "Doska, yoʻl xaritasi va relizlar tarixi oʻchadi. Kvestlar va olingan tajriba qoladi."
+    },
+    "form": {
+      "name": "Nomi",
+      "nameRequired": "Loyihaga nom bering",
+      "description": "Tavsif",
+      "status": "Holat",
+      "version": "Joriy versiya",
+      "repo": "GitHub repozitoriysi",
+      "repoHint": "Ixtiyoriy. Faqat https://github.com/egasi/repozitoriy koʻrinishidagi manzil.",
+      "repoInvalid": "https://github.com/egasi/repozitoriy koʻrinishidagi manzil kerak",
+      "skills": "Loyiha koʻnikmalari",
+      "skillsHint": "Loyihadan yaratilgan kvestlarga qoʻyiladi."
+    },
+    "board": {
+      "emptyTitle": "Doska boʻsh",
+      "emptyHint": "Funksiya, xato yoki vazifa qoʻshing va uni gʻoyadan tayyor holatgacha suring."
+    },
+    "item": {
+      "new": "Doskaga qoʻshish",
+      "editTitle": "Yozuvni oʻzgartirish",
+      "title": "Nomi",
+      "titleRequired": "Yozuvga nom bering",
+      "kind": "Turi",
+      "column": "Ustun",
+      "version": "Versiya",
+      "hasQuest": "kvest bor",
+      "moveLeft": "«{{title}}»ni chapga surish",
+      "moveRight": "«{{title}}»ni oʻngga surish",
+      "toQuest": "«{{title}}»dan kvest yaratish",
+      "toQuestShort": "Kvest yaratish",
+      "edit": "«{{title}}»ni oʻzgartirish",
+      "delete": "«{{title}}»ni oʻchirish"
+    },
+    "roadmap": {
+      "title": "Loyiha bosqichlari",
+      "add": "Yangi bosqich",
+      "placeholder": "Masalan: birinchi ommaviy versiya"
+    },
+    "release": {
+      "checklist": "Reliz roʻyxati",
+      "addLine": "Yangi band",
+      "linePlaceholder": "Masalan: barcha testlar oʻtadi",
+      "version": "Reliz versiyasi",
+      "notes": "Nimalar kirdi",
+      "notReady": "Relizni yozish uchun roʻyxatning barcha bandlarini belgilang.",
+      "action": "Relizni yozib qoʻyish",
+      "hint": "Faqat shu ilovada yoziladi: hech narsa chop etilmaydi va hech qayerga yuborilmaydi.",
+      "history": "Versiyalar tarixi",
+      "historyEmpty": "Hali relizlar boʻlmagan."
+    },
+    "notes": {
+      "label": "Loyiha eslatmalari",
+      "unsaved": "Saqlanmagan oʻzgarishlar bor"
+    },
+    "repo": {
+      "refresh": "GitHubdan yangilash",
+      "hint": "Tugma bosilganda ilova repozitoriy haqidagi ochiq maʼlumotni bir marta soʻraydi. Faqat oʻqish, hisobga kirmasdan.",
+      "issues": "Ochiq vazifalar",
+      "stars": "Yulduzlar",
+      "pushed": "Oxirgi kommit",
+      "checked": "Tekshirildi",
+      "failed": "Maʼlumotni olib boʻlmadi",
+      "failedBody": "Tarmoq yoʻq, repozitoriy yopiq yoki GitHub soʻrovlar limiti tugagan."
     }
   }
 }

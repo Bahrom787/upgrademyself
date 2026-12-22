@@ -94,6 +94,23 @@ const MIGRATIONS: readonly Migration[] = [
         });
     },
   },
+  {
+    // Calendar and IT projects; quests can belong to a project.
+    version: 5,
+    stores: {
+      calendarEvents: storeDefinition('calendarEvents'),
+      projects: storeDefinition('projects'),
+      projectItems: storeDefinition('projectItems'),
+    },
+    upgrade: async (tx) => {
+      await tx
+        .table('quests')
+        .toCollection()
+        .modify((quest: { projectId?: unknown }) => {
+          quest.projectId ??= null;
+        });
+    },
+  },
 ];
 
 function isConstraintError(error: unknown): boolean {

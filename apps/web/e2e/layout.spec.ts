@@ -14,6 +14,8 @@ const PAGES = [
   '/#/focus',
   '/#/recovery',
   '/#/calendar',
+  '/#/projects',
+  '/#/journal',
 ];
 
 test('no page scrolls sideways at any supported width', async ({ page }, testInfo) => {
@@ -42,11 +44,26 @@ test('no page scrolls sideways at any supported width', async ({ page }, testInf
   await page.getByRole('button', { name: 'Примеры' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Добавить выбранные' }).click();
   await expect(page.getByTestId('habit-card')).toHaveCount(8);
+  await page.goto('/#/calendar');
+  await page.getByRole('button', { name: 'Моё расписание' }).click();
+  await expect(page.getByTestId('toast').filter({ hasText: 'расписания' })).toBeVisible();
+  await page.goto('/#/projects');
+  await page.getByRole('button', { name: 'Проекты из ТЗ' }).click();
+  await expect(page.getByTestId('project-card')).toHaveCount(7);
+  await page.getByTestId('project-card').first().click();
+  await page.getByRole('button', { name: 'Добавить на доску' }).click();
+  await page
+    .getByRole('dialog')
+    .getByLabel('Название')
+    .fill('Очень длинное название задачи на доске проекта');
+  await page.getByRole('dialog').getByRole('button', { name: 'Добавить', exact: true }).click();
+  await expect(page.getByTestId('board-item')).toHaveCount(1);
+  const projectPage = `/${new URL(page.url()).hash}`;
   const campaignPage = `/${new URL(page.url()).hash}`;
 
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: width < 768 ? 720 : 900 });
-    for (const path of [...PAGES, campaignPage]) {
+    for (const path of [...PAGES, campaignPage, projectPage]) {
       await page.goto(path);
       await expect(page.locator('#main')).toBeVisible();
       await expectNoHorizontalOverflow(page, `at ${width}px on ${path}`);
@@ -70,7 +87,7 @@ test('every menu section opens a screen', async ({ page }, testInfo) => {
   await expect(links).toHaveCount(23);
   await links.filter({ hasText: 'Дерево навыков' }).click();
   await expect(page.locator('#main')).toContainText('Навыков пока нет');
-  for (const name of ['Календарь', 'SYSTEM AI', 'Дневник']) {
+  for (const name of ['Библиотека', 'SYSTEM AI', 'Дневник']) {
     await links.filter({ hasText: name }).click();
     await expect(page.getByRole('heading', { name, level: 1 })).toBeVisible();
     await expect(page.locator('#main')).toContainText('Раздел откроется на этапе');

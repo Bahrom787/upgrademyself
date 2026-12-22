@@ -5,9 +5,11 @@ import { useServices } from '@/app/services';
 import { useRecovering } from '@/data/queries';
 import { useNow } from '@/data/use-now';
 import { CampaignEditor } from '@/features/campaigns/CampaignEditor';
+import { EventEditor } from '@/features/calendar/EventEditor';
 import { FocusWatcher } from '@/features/focus/FocusWatcher';
 import { GoalEditor } from '@/features/goals/GoalEditor';
 import { HabitEditor } from '@/features/habits/HabitEditor';
+import { ProjectEditor } from '@/features/projects/ProjectEditor';
 import { QuestEditor } from '@/features/quests/QuestEditor';
 import { SkillDetail } from '@/features/skills/SkillDetail';
 import { SkillEditor } from '@/features/skills/SkillEditor';
@@ -83,6 +85,8 @@ export function Shell() {
       <GoalEditor />
       <CampaignEditor />
       <HabitEditor />
+      <EventEditor />
+      <ProjectEditor />
       <FocusWatcher />
     </div>
   );

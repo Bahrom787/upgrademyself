@@ -1,7 +1,7 @@
 {
   "name": "system-personal-evolution",
   "private": true,
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "SYSTEM — Personal Evolution. Local-first RPG system for real-life growth.",
   "license": "UNLICENSED",
   "type": "module",

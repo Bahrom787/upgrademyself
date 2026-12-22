@@ -132,6 +132,8 @@ export const questInputSchema = z.object({
   /** Campaign and stage this quest belongs to. (schema v3) */
   campaignId: z.string().nullable().default(null),
   stageId: z.string().nullable().default(null),
+  /** IT project this quest belongs to. (schema v5) */
+  projectId: z.string().nullable().default(null),
   subtasks: z.array(subtaskSchema).max(50),
   tags: z.array(z.string().trim().min(1).max(24)).max(12),
   notes: z.string().max(5000),
@@ -359,6 +361,170 @@ export const focusSessionSchema = z.object({
 });
 export type FocusSession = z.infer<typeof focusSessionSchema>;
 
+// ── Calendar (schema v5) ─────────────────────────────────────────────────────
+
+export const EVENT_CATEGORIES = [
+  'school',
+  'commute',
+  'training',
+  'study',
+  'project',
+  'family',
+  'rest',
+  'other',
+] as const;
+export type EventCategory = (typeof EVENT_CATEGORIES)[number];
+
+export const EVENT_REPEATS = ['none', 'daily', 'weekly'] as const;
+export type EventRepeat = (typeof EVENT_REPEATS)[number];
+
+/** Calendar day without a time zone, `YYYY-MM-DD`. */
+const localDay = z.string().refine(
+  (value) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const date = new Date(`${value}T00:00:00Z`);
+    return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
+  },
+  { message: 'Expected a calendar date, YYYY-MM-DD' },
+);
+/** Wall-clock time, `HH:MM`. */
+const localTime = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Expected a time, HH:MM');
+
+const calendarEventFields = {
+  title: z.string().trim().min(1).max(120),
+  notes: z.string().max(2000),
+  category: z.enum(EVENT_CATEGORIES),
+  /** Day of the event, or of its first occurrence when it repeats. Wall-clock, no time zone. */
+  date: localDay,
+  allDay: z.boolean(),
+  startTime: localTime.nullable(),
+  endTime: localTime.nullable(),
+  repeat: z.enum(EVENT_REPEATS),
+  /** ISO weekdays for a weekly repeat. */
+  days: z.array(z.number().int().min(1).max(7)).max(7),
+  /** Last day of a repeating event, inclusive. */
+  until: localDay.nullable(),
+  /** A quest this block of time is reserved for. */
+  questId: z.string().nullable(),
+};
+
+function eventTimesValid(event: {
+  allDay: boolean;
+  startTime: string | null;
+  endTime: string | null;
+}): boolean {
+  if (event.allDay) return true;
+  return event.startTime !== null && event.endTime !== null && event.endTime > event.startTime;
+}
+const eventTimesMessage = { message: 'A timed event needs a start and a later end' };
+
+export const calendarEventInputSchema = z
+  .object(calendarEventFields)
+  .refine(eventTimesValid, eventTimesMessage);
+export type CalendarEventInput = z.infer<typeof calendarEventInputSchema>;
+
+export const calendarEventSchema = z
+  .object({
+    ...calendarEventFields,
+    id: z.string().min(1),
+    /** Single occurrences of a repeating event that were removed. */
+    skipDates: z.array(localDay).max(1000),
+    createdAt: isoDateTime,
+    updatedAt: isoDateTime,
+  })
+  .refine(eventTimesValid, eventTimesMessage);
+export type CalendarEvent = z.infer<typeof calendarEventSchema>;
+
+// ── IT projects (schema v5) ──────────────────────────────────────────────────
+
+export const PROJECT_STATUSES = ['idea', 'active', 'paused', 'released', 'archived'] as const;
+export type ProjectStatus = (typeof PROJECT_STATUSES)[number];
+
+const checkItemSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().trim().min(1).max(160),
+  done: z.boolean(),
+});
+export type CheckItem = z.infer<typeof checkItemSchema>;
+
+const releaseSchema = z.object({
+  id: z.string().min(1),
+  version: z.string().trim().min(1).max(40),
+  /** Calendar day of the release. */
+  date: localDay,
+  notes: z.string().max(2000),
+});
+export type ProjectRelease = z.infer<typeof releaseSchema>;
+
+/** What a read-only look at the public repository returned. Untrusted, display only. */
+const repoInfoSchema = z.object({
+  fetchedAt: isoDateTime,
+  description: z.string().max(500),
+  openIssues: z.number().int().min(0),
+  stars: z.number().int().min(0),
+  pushedAt: isoDateTime.nullable(),
+  defaultBranch: z.string().max(100),
+});
+export type RepoInfo = z.infer<typeof repoInfoSchema>;
+
+export const projectInputSchema = z.object({
+  name: z.string().trim().min(1).max(80),
+  description: z.string().max(2000),
+  status: z.enum(PROJECT_STATUSES),
+  /** `https://github.com/owner/repo`, or empty. */
+  repoUrl: z
+    .string()
+    .trim()
+    .max(200)
+    .refine((value) => value === '' || /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/.test(value), {
+      message: 'Expected https://github.com/owner/repo',
+    }),
+  /** Version currently being worked on. */
+  version: z.string().trim().max(40),
+  notes: z.string().max(20000),
+  goalId: z.string().nullable(),
+  skillIds: z.array(z.string()).max(8),
+  milestones: z.array(checkItemSchema).max(100),
+  releaseChecklist: z.array(checkItemSchema).max(100),
+});
+export type ProjectInput = z.infer<typeof projectInputSchema>;
+
+export const projectSchema = projectInputSchema.extend({
+  id: z.string().min(1),
+  releases: z.array(releaseSchema).max(500),
+  repoInfo: repoInfoSchema.nullable(),
+  createdAt: isoDateTime,
+  updatedAt: isoDateTime,
+});
+export type Project = z.infer<typeof projectSchema>;
+
+export const PROJECT_ITEM_KINDS = ['feature', 'bug', 'task'] as const;
+export type ProjectItemKind = (typeof PROJECT_ITEM_KINDS)[number];
+
+export const PROJECT_COLUMNS = ['backlog', 'todo', 'doing', 'done'] as const;
+export type ProjectColumn = (typeof PROJECT_COLUMNS)[number];
+
+export const projectItemInputSchema = z.object({
+  projectId: z.string().min(1),
+  kind: z.enum(PROJECT_ITEM_KINDS),
+  title: z.string().trim().min(1).max(160),
+  description: z.string().max(4000),
+  column: z.enum(PROJECT_COLUMNS),
+  priority: z.enum(PRIORITIES),
+  /** Version this item is planned for. */
+  version: z.string().trim().max(40),
+});
+export type ProjectItemInput = z.infer<typeof projectItemInputSchema>;
+
+export const projectItemSchema = projectItemInputSchema.extend({
+  id: z.string().min(1),
+  /** Quest created from this item. Completing the quest moves the item to "done". */
+  questId: z.string().nullable(),
+  createdAt: isoDateTime,
+  updatedAt: isoDateTime,
+});
+export type ProjectItem = z.infer<typeof projectItemSchema>;
+
 // ── Ledgers ──────────────────────────────────────────────────────────────────
 
 export const LEDGER_SOURCES = [
@@ -452,6 +618,9 @@ export interface Tables {
   habits: Habit;
   habitCompletions: HabitCompletion;
   focusSessions: FocusSession;
+  calendarEvents: CalendarEvent;
+  projects: Project;
+  projectItems: ProjectItem;
 }
 export type TableName = keyof Tables;
 
@@ -469,4 +638,7 @@ export const tableSchemas: { [K in TableName]: z.ZodType<Tables[K], unknown> } =
   habits: habitSchema,
   habitCompletions: habitCompletionSchema,
   focusSessions: focusSessionSchema,
+  calendarEvents: calendarEventSchema,
+  projects: projectSchema,
+  projectItems: projectItemSchema,
 };

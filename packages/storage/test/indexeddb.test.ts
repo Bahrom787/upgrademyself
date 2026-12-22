@@ -178,6 +178,7 @@ describe('migration from schema v1', () => {
     expect(await storage.getAll('skills')).toEqual([]);
     expect(await storage.get('quests', 'q2')).toMatchObject({
       goalId: null,
+      projectId: null,
       campaignId: null,
       stageId: null,
     });
@@ -185,6 +186,8 @@ describe('migration from schema v1', () => {
     expect(await storage.getAll('campaigns')).toEqual([]);
     expect(await storage.getAll('habits')).toEqual([]);
     expect(await storage.getAll('focusSessions')).toEqual([]);
+    expect(await storage.getAll('calendarEvents')).toEqual([]);
+    expect(await storage.getAll('projectItems')).toEqual([]);
 
     // The new engines run on the upgraded data.
     const done = await completeQuest(storage, 'q2', T0);
