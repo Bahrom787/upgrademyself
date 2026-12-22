@@ -395,7 +395,9 @@
         "newer-version": "Nusxa ilovaning yangiroq versiyasida yaratilgan. Ilovani yangilab, qayta urinib koʻring.",
         "invalid-records": "Faylda buzilgan yozuvlar bor. Maʼlumotlar oʻzgarmadi.",
         "checksum-mismatch": "Fayl oʻzgartirilgan yoki buzilgan: nazorat yigʻindisi mos kelmadi. Maʼlumotlar oʻzgarmadi."
-      }
+      },
+      "lastBackup": "Bu qurilmadan soʻnggi nusxa: {{date}}.",
+      "noBackup": "Bu qurilmadan hali nusxa saqlanmagan."
     },
     "backdrop": {
       "label": "Fon",
@@ -1633,7 +1635,11 @@
     }
   },
   "notify": {
-    "level": "{{level}}-darajaga erishildi"
+    "level": "{{level}}-darajaga erishildi",
+    "backup": {
+      "title": "Zaxira nusxa saqlash vaqti keldi",
+      "body": "Maʼlumotlar faqat shu qurilmada saqlanadi. Nusxa — bitta fayl, bu bir necha soniya oladi."
+    }
   },
   "analytics": {
     "lead": "Tanlangan muddatda nima qilingani. Raqamlar sizni emas, ishlarni tasvirlaydi: dam olish kunlari — rejaning bir qismi, magʻlubiyat emas.",

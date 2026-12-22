@@ -44,8 +44,10 @@ test('backup → wipe → restore brings everything back', async ({ page }) => {
   await expect(page.getByTestId('toast').first()).toBeVisible();
 
   await page.goto('/#/settings');
+  await expect(page.getByTestId('last-backup')).toContainText('ещё не сохранялась');
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Сохранить резервную копию' }).click();
+  await expect(page.getByTestId('last-backup')).toContainText('Последняя копия с этого устройства');
   const backupPath = await (await download).path();
   const backup = JSON.parse(readFileSync(backupPath, 'utf8'));
   expect(backup.format).toBe('system-personal-evolution');
@@ -103,4 +105,42 @@ test('profile edits and classes are saved', async ({ page }) => {
   await page.goto('/#/');
   await expect(page.getByTestId('player-name')).toHaveText('Bahrom');
   await expect(page.getByText('Future ML Engineer · ML Engineer · Уровень 1')).toBeVisible();
+});
+
+test('weeks without a backup leave one reminder, and saving a copy stops it', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.clock.install({ time: new Date('2026-03-02T09:00:00+05:00') });
+  await startFresh(page);
+  await createQuest(page, { title: 'Первый квест', xp: 80 });
+  await page.getByRole('button', { name: /^Завершить/ }).click();
+  await expect(page.getByTestId('toast').filter({ hasText: 'QUEST COMPLETED' })).toBeVisible();
+
+  // The same day: nothing but the achievement.
+  await page.reload();
+  await page.goto('/#/notifications');
+  await expect(page.getByTestId('notification')).toHaveCount(1);
+
+  // Eight days later the app reminds once — not on every launch. (The two jumps of this
+  // test stay under 2^31 ms in total: Playwright's fake clock stalls beyond that.)
+  await page.clock.fastForward(8 * 24 * 60 * 60 * 1000);
+  await page.reload();
+  const reminder = page
+    .getByTestId('notification')
+    .filter({ hasText: 'Пора сохранить резервную копию' });
+  await expect(reminder).toHaveCount(1);
+  await page.reload();
+  await expect(reminder).toHaveCount(1);
+
+  // The reminder leads to the backup button; a saved copy resets the clock.
+  await reminder.getByRole('link').click();
+  await expect(page.getByRole('heading', { name: 'Настройки', level: 1 })).toBeVisible();
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Сохранить резервную копию' }).click();
+  await download;
+  await page.clock.fastForward(15 * 24 * 60 * 60 * 1000);
+  await page.reload();
+  await expect(page.locator('#main')).toBeVisible({ timeout: 20_000 });
+  await page.goto('/#/notifications');
+  // Two weeks after the copy and after the last reminder: a second one, and only one.
+  await expect(reminder).toHaveCount(2);
 });

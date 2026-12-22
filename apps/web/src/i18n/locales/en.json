@@ -395,7 +395,9 @@
         "newer-version": "This backup was made by a newer version of the app. Update the app and try again.",
         "invalid-records": "The file contains damaged records. Nothing was changed.",
         "checksum-mismatch": "The file was modified or damaged: the checksum does not match. Nothing was changed."
-      }
+      },
+      "lastBackup": "Last backup from this device: {{date}}.",
+      "noBackup": "No backup has been saved from this device yet."
     },
     "backdrop": {
       "label": "Backdrop",
@@ -1633,7 +1635,11 @@
     }
   },
   "notify": {
-    "level": "Level {{level}} reached"
+    "level": "Level {{level}} reached",
+    "backup": {
+      "title": "Time to save a backup",
+      "body": "Your data is stored only on this device. A backup is one file and takes a few seconds."
+    }
   },
   "analytics": {
     "lead": "What was done in the chosen period. The numbers describe actions, not you: rest days are part of the plan, not a failure.",
