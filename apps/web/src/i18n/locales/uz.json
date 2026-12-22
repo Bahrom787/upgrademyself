@@ -273,7 +273,9 @@
       "goal": "Maqsad",
       "campaign": "Kampaniya",
       "habit": "Odat",
-      "focus": "Fokus"
+      "focus": "Fokus",
+      "reading": "Oʻqish va oʻrganish",
+      "journal": "Kundalik"
     },
     "reversed": "bekor qilindi",
     "undo": "“{{title}}” uchun tajribani bekor qilish"
@@ -302,7 +304,10 @@
     "habitDone": "Odat bajarildi",
     "focusDone": "Fokus sessiyasi yakunlandi",
     "focusDoneBody": "{{minutes}} daqiqa ish — +{{xp}} XP",
-    "focusTooShort": "Sessiya saqlandi. Tajriba {{minutes}} daqiqadan boshlab beriladi."
+    "focusTooShort": "Sessiya saqlandi. Tajriba {{minutes}} daqiqadan boshlab beriladi.",
+    "readingLogged": "Jarayon yozib qoʻyildi",
+    "bookFinished": "Material oʻtildi",
+    "journalSaved": "Yozuv saqlandi"
   },
   "settings": {
     "lead": "Barcha sozlamalar shu qurilmada saqlanadi.",
@@ -487,7 +492,9 @@
       "prerequisites": "Talablar",
       "prerequisitesHint": "Avval oʻzlashtirish kerak boʻlgan koʻnikmalar. Ungacha bu koʻnikma yopiq koʻrinadi.",
       "noOtherSkills": "Hozircha boshqa koʻnikmalar yoʻq."
-    }
+    },
+    "materials": "Materiallar",
+    "materialNote": "Eslatma"
   },
   "classTitle": {
     "novice": "{{name}}: yangi boshlovchi",
@@ -991,6 +998,189 @@
       "checked": "Tekshirildi",
       "failed": "Maʼlumotni olib boʻlmadi",
       "failedBody": "Tarmoq yoʻq, repozitoriy yopiq yoki GitHub soʻrovlar limiti tugagan."
+    }
+  },
+  "library": {
+    "lead": "Kitoblar, kurslar, maqolalar va videolar — haqiqiy natija bilan. Material uchun tajriba uni oʻtgan sari beriladi — oldindan emas.",
+    "new": "Yangi material",
+    "create": "Material qoʻshish",
+    "editTitle": "Materialni oʻzgartirish",
+    "edit": "«{{title}}»ni oʻzgartirish",
+    "delete": "«{{title}}»ni oʻchirish",
+    "deleted": "Material oʻchirildi",
+    "open": "Ochish",
+    "progress": "Jarayon",
+    "filter": "Materiallar filtri",
+    "filterEmpty": "Bu guruhda hozircha hech narsa yoʻq.",
+    "filters": {
+      "all": "Hammasi",
+      "reading": "Jarayonda",
+      "planned": "Rejada",
+      "finished": "Oʻtilgan"
+    },
+    "kind": {
+      "book": "Kitob",
+      "course": "Kurs",
+      "article": "Maqola",
+      "video": "Video"
+    },
+    "unit": {
+      "pages": "Sahifalar",
+      "chapters": "Boblar",
+      "lessons": "Darslar",
+      "minutes": "Daqiqalar"
+    },
+    "status": {
+      "planned": "Rejada",
+      "reading": "Jarayonda",
+      "paused": "Pauzada",
+      "finished": "Oʻtilgan"
+    },
+    "progressOf": {
+      "pages": "{{total}} sahifadan {{done}} tasi",
+      "chapters": "{{total}} bobdan {{done}} tasi",
+      "lessons": "{{total}} darsdan {{done}} tasi",
+      "minutes": "{{total}} daqiqadan {{done}}"
+    },
+    "minutesSpent_one": "{{count}} daqiqa mashgʻulot",
+    "minutesSpent_other": "{{count}} daqiqa mashgʻulot",
+    "empty": {
+      "title": "Kutubxona boʻsh",
+      "hint": "Oʻtayotgan kitob, kurs yoki videongizni qoʻshing. Ilovaga fayllar yuklanmaydi — faqat nom, hajm va havola."
+    },
+    "deleteConfirm": {
+      "title": "Material oʻchirilsinmi?",
+      "body": "Mashgʻulot yozuvlari ham oʻchadi. Olingan tajriba qoladi."
+    },
+    "form": {
+      "title": "Nomi",
+      "titleRequired": "Materialga nom bering",
+      "author": "Muallif yoki manba",
+      "kind": "Turi",
+      "unit": "Jarayon nimada hisoblanadi",
+      "total": "Jami",
+      "totalInvalid": "1 dan boshlab son kerak",
+      "xp": "Butun material uchun tajriba",
+      "xpInvalid": "Tajriba — 0 dan 3000 gacha son",
+      "xpHint": "Tajriba qismlab beriladi: yarmi oʻtilsa — yarmi beriladi.",
+      "url": "Havola",
+      "urlHint": "Ixtiyoriy. https:// yoki http:// bilan boshlanadigan manzil.",
+      "urlInvalid": "https:// yoki http:// bilan boshlanadigan manzil kerak"
+    },
+    "log": {
+      "open": "Jarayonni belgilash",
+      "title": "Jarayonni belgilash",
+      "action": "Yozib qoʻyish",
+      "undo": "Oxirgi yozuvni bekor qilish",
+      "units": {
+        "pages": "Nechta sahifa oʻtildi",
+        "chapters": "Nechta bob oʻtildi",
+        "lessons": "Nechta dars oʻtildi",
+        "minutes": "Necha daqiqa koʻrildi"
+      },
+      "unitsInvalid": "1 dan boshlab son kerak",
+      "left_one": "{{count}} ta qoldi",
+      "left_other": "{{count}} ta qoldi",
+      "minutes": "Sarflangan daqiqalar",
+      "note": "Eslatma",
+      "preview": "Bu yozuv uchun: +{{xp}} XP"
+    }
+  },
+  "knowledge": {
+    "lead": "Markdown eslatmalar. [[Boshqa eslatma nomi]] deb yozing — ular oʻzaro bogʻlanadi.",
+    "new": "Yangi eslatma",
+    "create": "Eslatma yaratish",
+    "edit": "Oʻzgartirish",
+    "delete": "Eslatmani oʻchirish",
+    "deleted": "Eslatma oʻchirildi",
+    "export": "Markdown sifatida yuklab olish",
+    "pin": "Qadab qoʻyish",
+    "unpin": "Qadoqdan olish",
+    "back": "Roʻyxatga qaytish",
+    "search": "Eslatmalardan qidirish",
+    "folder": "Jild",
+    "allFolders": "Barcha jildlar",
+    "nothingFound": "Hech narsa topilmadi.",
+    "pick": "Chapdan eslatma tanlang yoki yangisini yarating.",
+    "emptyBody": "Eslatma hozircha boʻsh.",
+    "backlinks": "Bu yerga havola qilganlar",
+    "missing": "Hali yaratilmagan",
+    "modeLabel": "Bilimlar bazasi koʻrinishi",
+    "mode": {
+      "notes": "Eslatmalar",
+      "graph": "Graf"
+    },
+    "graph": {
+      "label": "Eslatmalar orasidagi bogʻlanishlar grafi"
+    },
+    "empty": {
+      "title": "Hozircha eslatmalar yoʻq",
+      "hint": "Dars konspekti, xato tahlili, loyiha gʻoyasi — qaytib kelishga arziydigan hamma narsa."
+    },
+    "deleteConfirm": {
+      "title": "Eslatma oʻchirilsinmi?",
+      "body": "Boshqa eslatmalardagi unga havolalar qoladi va «hali yaratilmagan» deb koʻrsatiladi."
+    },
+    "form": {
+      "title": "Nomi",
+      "invalid": "160 belgigacha nom kerak",
+      "folder": "Jild",
+      "folderHint": "Masalan: SAT/Math. Boʻsh — jildsiz.",
+      "body": "Matn",
+      "bodyHint": "Markdown: # sarlavha, **qalin**, - roʻyxat, [[eslatmaga havola]].",
+      "skillsHint": "Eslatma koʻnikma oynasida material sifatida koʻrinadi."
+    }
+  },
+  "journal": {
+    "lead": "Shaxsiy yozuvlar. Faqat shu qurilmada, faqat siz uchun.",
+    "new": "Yangi yozuv",
+    "edit": "Yozuvni oʻzgartirish",
+    "delete": "Yozuvni oʻchirish",
+    "search": "Kundalikdan qidirish",
+    "export": "Kundalikni yuklab olish (.md)",
+    "empty": {
+      "title": "Kundalik hozircha boʻsh",
+      "hint": "Bugun nima chiqdi, nima qiyin boʻldi, nimalar haqida oʻylayapsiz. Kunning birinchi yozuvi biroz tajriba beradi."
+    },
+    "deleteConfirm": {
+      "title": "Yozuv oʻchirilsinmi?",
+      "body": "Uni qayta tiklab boʻlmaydi."
+    },
+    "form": {
+      "date": "Kun",
+      "title": "Sarlavha",
+      "body": "Yozuv",
+      "empty": "Kamida bir-ikki soʻz yozing",
+      "save": "Yozuvni saqlash"
+    },
+    "locked": {
+      "title": "Kundalik yopiq",
+      "body_one": "Ichida {{count}} ta yozuv bor. Oʻqish uchun parolni kiriting.",
+      "body_other": "Ichida {{count}} ta yozuv bor. Oʻqish uchun parolni kiriting.",
+      "open": "Ochish",
+      "wrong": "Parol mos kelmadi"
+    },
+    "lock": {
+      "on": "Kundalik parol bilan himoyalangan",
+      "off": "Parol oʻrnatilmagan",
+      "set": "Parol qoʻyish",
+      "change": "Parolni almashtirish",
+      "remove": "Parolni olib tashlash",
+      "close": "Kundalikni yopish",
+      "confirm": "Kundalikni shifrlash",
+      "passphrase": "Kundalik paroli",
+      "repeat": "Parolni takrorlang",
+      "body": "Yozuvlar shifrlanadi. Parol hech qayerda saqlanmaydi — ilovada ham, zaxira nusxada ham.",
+      "tooShort_one": "Kamida {{count}} ta belgi kerak",
+      "tooShort_other": "Kamida {{count}} ta belgi kerak",
+      "mismatch": "Parollar mos kelmadi",
+      "warning": "Tushunaman: parol unutilsa, yozuvlarni hech qanday yoʻl bilan tiklab boʻlmaydi."
+    },
+    "privacy": {
+      "title": "Maxfiylik",
+      "local": "Yozuvlar faqat shu qurilmada saqlanadi.",
+      "ai": "Kundalik SYSTEM AI ga va tashqi xizmatlarga berilmaydi.",
+      "backup": "Parol bilan yozuvlar zaxira nusxaga faqat shifrlangan holda tushadi."
     }
   }
 }

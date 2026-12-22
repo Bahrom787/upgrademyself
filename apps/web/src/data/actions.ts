@@ -10,6 +10,9 @@ import type {
   Character,
   CharacterPatch,
   EditableStatus,
+  Book,
+  BookInput,
+  BookStatus,
   CalendarEvent,
   CalendarEventInput,
   Goal,
@@ -17,6 +20,8 @@ import type {
   Habit,
   HabitInput,
   HabitStatus,
+  Note,
+  NoteInput,
   Project,
   ProjectItem,
   ProjectItemInput,
@@ -347,6 +352,124 @@ export function useActions() {
             durationMs: 3500,
           });
         }
+      },
+
+      // ── Library ──
+      createBook: (input: BookInput) => attempt(() => core.createBook(storage, input, new Date())),
+      updateBook: (id: string, patch: Partial<BookInput> & { status?: BookStatus }) =>
+        attempt(() => core.updateBook(storage, id, patch, new Date())),
+      async deleteBook(book: Book): Promise<void> {
+        const done = await attempt(async () => {
+          await core.deleteBook(storage, book.id);
+          return true;
+        });
+        if (done) {
+          ui().pushToast({
+            kind: 'info',
+            title: t('library.deleted'),
+            body: book.title,
+            durationMs: 3500,
+          });
+        }
+      },
+      async logReading(
+        book: Book,
+        input: { units: number; minutes: number | null; note: string },
+      ): Promise<boolean> {
+        const result = await attempt(() =>
+          core.logReading(storage, { bookId: book.id, ...input }, new Date()),
+        );
+        if (!result) return false;
+        const earned = result.xp?.transaction.amount ?? 0;
+        ui().pushToast({
+          kind: earned > 0 ? 'reward' : 'success',
+          title: t(result.finished ? 'toast.bookFinished' : 'toast.readingLogged'),
+          body: earned > 0 ? `${book.title} — +${earned} XP` : book.title,
+          durationMs: 5000,
+        });
+        celebrate(result.xp);
+        return true;
+      },
+      async undoReading(book: Book): Promise<void> {
+        const result = await attempt(() => core.undoLastReading(storage, book.id, new Date()));
+        if (result) sound('undo');
+      },
+
+      // ── Knowledge base ──
+      createNote: (input: NoteInput) => attempt(() => core.createNote(storage, input, new Date())),
+      updateNote: (id: string, input: NoteInput) =>
+        attempt(() => core.updateNote(storage, id, input, new Date())),
+      async deleteNote(note: Note): Promise<boolean> {
+        const done = await attempt(async () => {
+          await core.deleteNote(storage, note.id);
+          return true;
+        });
+        if (done) {
+          ui().pushToast({
+            kind: 'info',
+            title: t('knowledge.deleted'),
+            body: note.title,
+            durationMs: 3500,
+          });
+        }
+        return Boolean(done);
+      },
+
+      // ── Journal ──
+      async saveJournalEntry(
+        input: { id: string | null; date: string } & core.JournalText,
+        cryptoKey: CryptoKey | null,
+      ): Promise<boolean> {
+        const result = await attempt(() =>
+          core.saveJournalEntry(storage, input, cryptoKey, new Date()),
+        );
+        if (!result) return false;
+        if (result.xp) {
+          ui().pushToast({
+            kind: 'reward',
+            title: t('toast.journalSaved'),
+            body: `+${result.xp.transaction.amount} XP`,
+            durationMs: 4000,
+          });
+          celebrate(result.xp);
+        }
+        return true;
+      },
+      deleteJournalEntry: (id: string) =>
+        attempt(async () => {
+          await core.deleteJournalEntry(storage, id);
+          return true;
+        }),
+      /** Each returns the session key, or null when it did not work (wrong passphrase…). */
+      async lockJournal(passphrase: string): Promise<CryptoKey | null> {
+        return (
+          (await attempt(() => core.enableJournalLock(storage, passphrase, new Date()))) ?? null
+        );
+      },
+      async unlockJournal(passphrase: string): Promise<CryptoKey | null> {
+        try {
+          return await core.unlockJournal(storage, passphrase);
+        } catch {
+          return null;
+        }
+      },
+      async unlockAndRemoveJournalLock(cryptoKey: CryptoKey): Promise<boolean> {
+        return Boolean(
+          await attempt(async () => {
+            await core.disableJournalLock(storage, cryptoKey, new Date());
+            return true;
+          }),
+        );
+      },
+      async changeJournalPassphrase(
+        cryptoKey: CryptoKey,
+        passphrase: string,
+      ): Promise<CryptoKey | null> {
+        return (
+          (await attempt(() =>
+            core.changeJournalPassphrase(storage, cryptoKey, passphrase, new Date()),
+          )) ?? null
+        );
       },
 
       // ── Calendar ──

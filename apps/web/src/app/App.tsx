@@ -47,6 +47,17 @@ const ProjectsPage = lazy(() =>
 const ProjectPage = lazy(() =>
   import('@/features/projects/ProjectPage').then((module) => ({ default: module.ProjectPage })),
 );
+const LibraryPage = lazy(() =>
+  import('@/features/library/LibraryPage').then((module) => ({ default: module.LibraryPage })),
+);
+const KnowledgePage = lazy(() =>
+  import('@/features/knowledge/KnowledgePage').then((module) => ({
+    default: module.KnowledgePage,
+  })),
+);
+const JournalPage = lazy(() =>
+  import('@/features/journal/JournalPage').then((module) => ({ default: module.JournalPage })),
+);
 const HabitsPage = lazy(() =>
   import('@/features/habits/HabitsPage').then((module) => ({ default: module.HabitsPage })),
 );
@@ -159,6 +170,9 @@ function Root() {
           <Route path="skills" element={<SkillsPage />} />
           <Route path="goals" element={<GoalsPage />} />
           <Route path="habits" element={<HabitsPage />} />
+          <Route path="library" element={<LibraryPage />} />
+          <Route path="knowledge" element={<KnowledgePage />} />
+          <Route path="journal" element={<JournalPage />} />
           <Route path="calendar" element={<CalendarPage />} />
           <Route path="projects" element={<ProjectsPage />} />
           <Route path="projects/:id" element={<ProjectPage />} />

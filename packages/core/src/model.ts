@@ -525,6 +525,105 @@ export const projectItemSchema = projectItemInputSchema.extend({
 });
 export type ProjectItem = z.infer<typeof projectItemSchema>;
 
+// ── Library (schema v6) ──────────────────────────────────────────────────────
+
+export const BOOK_KINDS = ['book', 'course', 'article', 'video'] as const;
+export type BookKind = (typeof BOOK_KINDS)[number];
+
+export const BOOK_UNITS = ['pages', 'chapters', 'lessons', 'minutes'] as const;
+export type BookUnit = (typeof BOOK_UNITS)[number];
+
+export const BOOK_STATUSES = ['planned', 'reading', 'paused'] as const;
+export type BookStatus = (typeof BOOK_STATUSES)[number];
+
+/** Only plain web links are accepted, so a stored address can never run a script. */
+const webUrl = z
+  .string()
+  .trim()
+  .max(500)
+  .refine((value) => value === '' || /^https?:\/\/[^\s]+$/i.test(value), {
+    message: 'Expected an http(s) address',
+  });
+
+export const bookInputSchema = z.object({
+  title: z.string().trim().min(1).max(160),
+  author: z.string().trim().max(120),
+  kind: z.enum(BOOK_KINDS),
+  /** What progress is counted in. */
+  unit: z.enum(BOOK_UNITS),
+  total: z.number().int().min(1).max(100_000),
+  url: webUrl,
+  notes: z.string().max(5000),
+  skillIds: z.array(z.string()).max(8),
+  goalId: z.string().nullable(),
+  /** XP for the whole material; it is paid out in proportion to real progress. */
+  xpReward: z.number().int().min(0).max(3000),
+});
+export type BookInput = z.infer<typeof bookInputSchema>;
+
+export const bookSchema = bookInputSchema.extend({
+  id: z.string().min(1),
+  status: z.enum(BOOK_STATUSES),
+  createdAt: isoDateTime,
+  updatedAt: isoDateTime,
+});
+export type Book = z.infer<typeof bookSchema>;
+
+export const readingSessionSchema = z.object({
+  id: z.string().min(1),
+  bookId: z.string().min(1),
+  /** Local calendar day, YYYY-MM-DD. */
+  dayKey: z.string().min(1),
+  /** Units (pages, lessons…) finished in this session. */
+  units: z.number().int().min(1).max(100_000),
+  minutes: z.number().int().min(0).max(1440).nullable(),
+  note: z.string().max(500),
+  xpTransactionId: z.string().nullable(),
+  createdAt: isoDateTime,
+});
+export type ReadingSession = z.infer<typeof readingSessionSchema>;
+
+// ── Knowledge base (schema v6) ───────────────────────────────────────────────
+
+export const noteInputSchema = z.object({
+  title: z.string().trim().min(1).max(160),
+  /** Markdown. `[[Another note]]` links to the note with that title. */
+  body: z.string().max(100_000),
+  /** Folder path, segments separated by `/`. Empty for the top level. */
+  folder: z.string().trim().max(120),
+  tags: z.array(z.string().trim().min(1).max(24)).max(12),
+  pinned: z.boolean(),
+  skillIds: z.array(z.string()).max(8),
+});
+export type NoteInput = z.infer<typeof noteInputSchema>;
+
+export const noteSchema = noteInputSchema.extend({
+  id: z.string().min(1),
+  createdAt: isoDateTime,
+  updatedAt: isoDateTime,
+});
+export type Note = z.infer<typeof noteSchema>;
+
+// ── Journal (schema v6) ──────────────────────────────────────────────────────
+
+export const journalEntrySchema = z.object({
+  id: z.string().min(1),
+  /** Local calendar day the entry is about. */
+  date: localDay,
+  /**
+   * When the journal is locked the text is stored encrypted: `body` holds the ciphertext
+   * and `title` and `tags` are empty.
+   */
+  encrypted: z.boolean(),
+  title: z.string().max(160),
+  body: z.string().max(600_000),
+  tags: z.array(z.string().trim().min(1).max(24)).max(12),
+  xpTransactionId: z.string().nullable(),
+  createdAt: isoDateTime,
+  updatedAt: isoDateTime,
+});
+export type JournalEntry = z.infer<typeof journalEntrySchema>;
+
 // ── Ledgers ──────────────────────────────────────────────────────────────────
 
 export const LEDGER_SOURCES = [
@@ -535,6 +634,8 @@ export const LEDGER_SOURCES = [
   'campaign',
   'habit',
   'focus',
+  'reading',
+  'journal',
 ] as const;
 export type LedgerSourceKind = (typeof LEDGER_SOURCES)[number];
 
@@ -598,6 +699,20 @@ export const appSettingsSchema = z.object({
       note: z.string().max(1000),
     })
     .default({ active: false, startedAt: null, until: null, note: '' }),
+  /** Journal lock. When set, entries are stored encrypted with a key from the passphrase. (v6) */
+  journal: z
+    .object({
+      lock: z
+        .object({
+          /** Base64 salt and iteration count for PBKDF2. */
+          salt: z.string().min(1),
+          iterations: z.number().int().min(1000),
+          /** A known text encrypted with the key — lets a passphrase be checked. */
+          check: z.string().min(1),
+        })
+        .nullable(),
+    })
+    .default({ lock: null }),
   updatedAt: isoDateTime,
 });
 export type AppSettings = z.infer<typeof appSettingsSchema>;
@@ -621,6 +736,10 @@ export interface Tables {
   calendarEvents: CalendarEvent;
   projects: Project;
   projectItems: ProjectItem;
+  books: Book;
+  readingSessions: ReadingSession;
+  notes: Note;
+  journalEntries: JournalEntry;
 }
 export type TableName = keyof Tables;
 
@@ -641,4 +760,8 @@ export const tableSchemas: { [K in TableName]: z.ZodType<Tables[K], unknown> } =
   calendarEvents: calendarEventSchema,
   projects: projectSchema,
   projectItems: projectItemSchema,
+  books: bookSchema,
+  readingSessions: readingSessionSchema,
+  notes: noteSchema,
+  journalEntries: journalEntrySchema,
 };

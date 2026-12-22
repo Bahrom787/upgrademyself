@@ -1,0 +1,1215 @@
+{
+  "format": "system-personal-evolution",
+  "schemaVersion": 5,
+  "exportedAt": "2026-03-10T07:00:00.000Z",
+  "checksum": "785e25c97937b759d2bf0a7d9950e7c5f2325b538fedb4c44921fca8d9bce2c7",
+  "tables": {
+    "characters": [
+      {
+        "id": "player",
+        "name": "Bahrom",
+        "nickname": "",
+        "avatarId": "sigil-1",
+        "title": "",
+        "primaryClassId": null,
+        "classIds": [],
+        "totalXp": 125,
+        "credits": 15,
+        "skillPointsSpent": 0,
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:25:00.000Z"
+      }
+    ],
+    "classes": [
+      {
+        "id": "class-ai-specialist",
+        "name": "AI Specialist",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-architect",
+        "name": "Architect",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-creator",
+        "name": "Creator",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-developer",
+        "name": "Developer",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-engineer",
+        "name": "Engineer",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-entrepreneur",
+        "name": "Entrepreneur",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-explorer",
+        "name": "Explorer",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-linguist",
+        "name": "Linguist",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-martial-artist",
+        "name": "Martial Artist",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-ml-engineer",
+        "name": "ML Engineer",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-researcher",
+        "name": "Researcher",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-scholar",
+        "name": "Scholar",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-strategist",
+        "name": "Strategist",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "quests": [
+      {
+        "title": "Solve 20 SAT Math problems",
+        "description": "",
+        "category": "SAT",
+        "type": "learning",
+        "difficulty": "normal",
+        "priority": "medium",
+        "status": "completed",
+        "xpReward": 80,
+        "creditReward": 15,
+        "attribute": "logic",
+        "classId": null,
+        "skillIds": [],
+        "goalId": null,
+        "campaignId": null,
+        "stageId": null,
+        "projectId": "29b31a2c-fe5f-4b26-806c-4f9bef0d5c22",
+        "subtasks": [],
+        "tags": [],
+        "notes": "",
+        "deadline": null,
+        "estimateMinutes": 60,
+        "recurrence": "none",
+        "id": "2f4a5ed9-14ec-4c77-91f1-d6bd867558f2",
+        "lastCompletedPeriod": null,
+        "completedAt": "2026-03-10T05:00:00.000Z",
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "title": "Essay draft",
+        "description": "",
+        "category": "SAT",
+        "type": "learning",
+        "difficulty": "normal",
+        "priority": "medium",
+        "status": "available",
+        "xpReward": 80,
+        "creditReward": 15,
+        "attribute": "logic",
+        "classId": null,
+        "skillIds": [],
+        "goalId": null,
+        "campaignId": null,
+        "stageId": null,
+        "projectId": null,
+        "subtasks": [],
+        "tags": [],
+        "notes": "",
+        "deadline": null,
+        "estimateMinutes": 60,
+        "recurrence": "none",
+        "id": "314df514-5b56-4749-8639-670c9999f52a",
+        "lastCompletedPeriod": null,
+        "completedAt": null,
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "questCompletions": [
+      {
+        "id": "c65f6620-2c58-4fab-a55e-7c24fa3244e7",
+        "questId": "2f4a5ed9-14ec-4c77-91f1-d6bd867558f2",
+        "periodKey": "once",
+        "activeKey": "2f4a5ed9-14ec-4c77-91f1-d6bd867558f2:once",
+        "xpTransactionId": "ae02f193-597a-403f-a63b-6716996fbef2",
+        "currencyTransactionId": "d58e5322-7d43-4e65-974c-2290cb5aeba4",
+        "statusBefore": "available",
+        "completedAt": "2026-03-10T05:00:00.000Z",
+        "undoneAt": null
+      }
+    ],
+    "xpTransactions": [
+      {
+        "id": "0f9529fc-743d-4e79-bc54-8c83f5e2b38f",
+        "amount": 20,
+        "sourceKind": "habit",
+        "sourceId": "1423b179-5a15-4f4e-8bfb-5fc983e2ace7",
+        "idempotencyKey": "habit-completion:49e97dc5-8172-49d1-9dba-e3b5b4ce3ece",
+        "attribute": "organization",
+        "classId": null,
+        "skillIds": [],
+        "reversesId": null,
+        "reversedById": null,
+        "note": "English 20 minutes",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "6dec80dd-4538-437e-8acd-cebf500c0f56",
+        "amount": 25,
+        "sourceKind": "focus",
+        "sourceId": "focus-fixture-1",
+        "idempotencyKey": "focus-session:focus-fixture-1",
+        "attribute": "focus",
+        "classId": null,
+        "skillIds": [],
+        "reversesId": null,
+        "reversedById": null,
+        "note": "Essay draft",
+        "createdAt": "2026-03-10T05:25:00.000Z"
+      },
+      {
+        "id": "ae02f193-597a-403f-a63b-6716996fbef2",
+        "amount": 80,
+        "sourceKind": "quest",
+        "sourceId": "2f4a5ed9-14ec-4c77-91f1-d6bd867558f2",
+        "idempotencyKey": "quest-completion:c65f6620-2c58-4fab-a55e-7c24fa3244e7",
+        "attribute": "logic",
+        "classId": null,
+        "skillIds": [],
+        "reversesId": null,
+        "reversedById": null,
+        "note": "Solve 20 SAT Math problems",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "currencyTransactions": [
+      {
+        "id": "d58e5322-7d43-4e65-974c-2290cb5aeba4",
+        "amount": 15,
+        "sourceKind": "quest",
+        "sourceId": "2f4a5ed9-14ec-4c77-91f1-d6bd867558f2",
+        "idempotencyKey": "quest-completion:c65f6620-2c58-4fab-a55e-7c24fa3244e7",
+        "reversesId": null,
+        "reversedById": null,
+        "note": "Solve 20 SAT Math problems",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "settings": [
+      {
+        "id": "app",
+        "onboardingCompleted": false,
+        "language": "ru",
+        "timeZone": "Asia/Tashkent",
+        "themeId": "system-blue",
+        "motion": "full",
+        "sound": {
+          "enabled": true,
+          "volume": 0.4
+        },
+        "sidebar": {
+          "collapsed": false,
+          "order": [],
+          "hidden": []
+        },
+        "progression": {
+          "xpBase": 1000,
+          "xpExponent": 1.35,
+          "skillPointsPerLevel": 1
+        },
+        "recovery": {
+          "active": false,
+          "startedAt": null,
+          "until": null,
+          "note": ""
+        },
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill-seed-ai",
+        "name": "Artificial Intelligence",
+        "description": "",
+        "category": "programming",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-deep-learning"],
+        "classId": null,
+        "position": {
+          "x": 720,
+          "y": 288
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-algebra",
+        "name": "Алгебра",
+        "description": "",
+        "category": "education",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-mathematics"],
+        "classId": null,
+        "position": {
+          "x": 1800,
+          "y": 0
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-algorithms",
+        "name": "Алгоритмы",
+        "description": "",
+        "category": "programming",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 0,
+          "y": 384
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-architecture",
+        "name": "Архитектура ПО",
+        "description": "",
+        "category": "programming",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-backend"],
+        "classId": null,
+        "position": {
+          "x": 1200,
+          "y": 192
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-backend",
+        "name": "Backend",
+        "description": "",
+        "category": "programming",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-nodejs", "skill-seed-sql"],
+        "classId": null,
+        "position": {
+          "x": 960,
+          "y": 96
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-bunkai",
+        "name": "Бункай",
+        "description": "",
+        "category": "karate",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-kata"],
+        "classId": null,
+        "position": {
+          "x": 240,
+          "y": 792
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-chinese",
+        "name": "Китайский язык",
+        "description": "",
+        "category": "education",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 1560,
+          "y": 192
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-coached-technique",
+        "name": "Техника под руководством тренера",
+        "description": "",
+        "category": "karate",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 0,
+          "y": 1272
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-communication",
+        "name": "Коммуникация",
+        "description": "",
+        "category": "personal",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 600,
+          "y": 984
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-creativity",
+        "name": "Творчество",
+        "description": "",
+        "category": "personal",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 600,
+          "y": 1080
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-critical-thinking",
+        "name": "Критическое мышление",
+        "description": "",
+        "category": "personal",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 600,
+          "y": 1272
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-css",
+        "name": "CSS",
+        "description": "",
+        "category": "programming",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-html"],
+        "classId": null,
+        "position": {
+          "x": 240,
+          "y": 0
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-cybersecurity",
+        "name": "Кибербезопасность",
+        "description": "",
+        "category": "programming",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 0,
+          "y": 576
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-data-science",
+        "name": "Data Science",
+        "description": "",
+        "category": "programming",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-python", "skill-seed-sql"],
+        "classId": null,
+        "position": {
+          "x": 240,
+          "y": 288
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-data-structures",
+        "name": "Структуры данных",
+        "description": "",
+        "category": "programming",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 0,
+          "y": 480
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-deep-learning",
+        "name": "Deep Learning",
+        "description": "",
+        "category": "programming",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-machine-learning"],
+        "classId": null,
+        "position": {
+          "x": 480,
+          "y": 96
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-devops",
+        "name": "DevOps",
+        "description": "",
+        "category": "programming",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-git", "skill-seed-backend"],
+        "classId": null,
+        "position": {
+          "x": 1200,
+          "y": 96
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-english",
+        "name": "Английский язык",
+        "description": "",
+        "category": "education",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 1560,
+          "y": 96
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-financial-literacy",
+        "name": "Финансовая грамотность",
+        "description": "",
+        "category": "personal",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 600,
+          "y": 1176
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-frontend",
+        "name": "Frontend",
+        "description": "",
+        "category": "programming",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-react"],
+        "classId": null,
+        "position": {
+          "x": 960,
+          "y": 0
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-fullstack",
+        "name": "Full-Stack",
+        "description": "",
+        "category": "programming",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-frontend", "skill-seed-backend"],
+        "classId": null,
+        "position": {
+          "x": 1200,
+          "y": 0
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-geometry",
+        "name": "Геометрия",
+        "description": "",
+        "category": "education",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-mathematics"],
+        "classId": null,
+        "position": {
+          "x": 1800,
+          "y": 96
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-git",
+        "name": "Git",
+        "description": "",
+        "category": "programming",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 0,
+          "y": 192
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-github",
+        "name": "GitHub",
+        "description": "",
+        "category": "programming",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-git"],
+        "classId": null,
+        "position": {
+          "x": 240,
+          "y": 96
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-html",
+        "name": "HTML",
+        "description": "",
+        "category": "programming",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-ielts-listening",
+        "name": "IELTS Listening",
+        "description": "",
+        "category": "education",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-english"],
+        "classId": null,
+        "position": {
+          "x": 1800,
+          "y": 480
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-ielts-reading",
+        "name": "IELTS Reading",
+        "description": "",
+        "category": "education",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-english"],
+        "classId": null,
+        "position": {
+          "x": 1800,
+          "y": 288
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-ielts-speaking",
+        "name": "IELTS Speaking",
+        "description": "",
+        "category": "education",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-english"],
+        "classId": null,
+        "position": {
+          "x": 1800,
+          "y": 576
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-ielts-writing",
+        "name": "IELTS Writing",
+        "description": "",
+        "category": "education",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-english"],
+        "classId": null,
+        "position": {
+          "x": 1800,
+          "y": 384
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-javascript",
+        "name": "JavaScript",
+        "description": "",
+        "category": "programming",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-css"],
+        "classId": null,
+        "position": {
+          "x": 480,
+          "y": 0
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-karate-history",
+        "name": "История",
+        "description": "",
+        "category": "karate",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 0,
+          "y": 1080
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-karate-terminology",
+        "name": "Терминология",
+        "description": "",
+        "category": "karate",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 0,
+          "y": 1176
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-kata",
+        "name": "Ката",
+        "description": "",
+        "category": "karate",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 0,
+          "y": 984
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-kyokushinkai",
+        "name": "Kyokushinkai",
+        "description": "",
+        "category": "karate",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 0,
+          "y": 888
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-machine-learning",
+        "name": "Machine Learning",
+        "description": "",
+        "category": "programming",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-python"],
+        "classId": null,
+        "position": {
+          "x": 240,
+          "y": 192
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-mathematics",
+        "name": "Математика",
+        "description": "",
+        "category": "education",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 1560,
+          "y": 0
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-nodejs",
+        "name": "Node.js",
+        "description": "",
+        "category": "programming",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-javascript"],
+        "classId": null,
+        "position": {
+          "x": 720,
+          "y": 192
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-physics",
+        "name": "Физика",
+        "description": "",
+        "category": "education",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-algebra"],
+        "classId": null,
+        "position": {
+          "x": 2040,
+          "y": 0
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-planning",
+        "name": "Планирование",
+        "description": "",
+        "category": "personal",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 600,
+          "y": 888
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-public-speaking",
+        "name": "Публичные выступления",
+        "description": "",
+        "category": "personal",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-communication"],
+        "classId": null,
+        "position": {
+          "x": 840,
+          "y": 792
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-python",
+        "name": "Python",
+        "description": "",
+        "category": "programming",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 0,
+          "y": 96
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-react",
+        "name": "React",
+        "description": "",
+        "category": "programming",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-javascript"],
+        "classId": null,
+        "position": {
+          "x": 720,
+          "y": 96
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-reading",
+        "name": "Чтение",
+        "description": "",
+        "category": "personal",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 600,
+          "y": 792
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-research",
+        "name": "Исследовательские навыки",
+        "description": "",
+        "category": "personal",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-critical-thinking", "skill-seed-reading"],
+        "classId": null,
+        "position": {
+          "x": 840,
+          "y": 984
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-sat-math",
+        "name": "SAT Math",
+        "description": "",
+        "category": "education",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-algebra", "skill-seed-geometry"],
+        "classId": null,
+        "position": {
+          "x": 2040,
+          "y": 96
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-sat-rw",
+        "name": "SAT Reading and Writing",
+        "description": "",
+        "category": "education",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-english"],
+        "classId": null,
+        "position": {
+          "x": 1800,
+          "y": 192
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-self-organization",
+        "name": "Самоорганизация",
+        "description": "",
+        "category": "personal",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-planning"],
+        "classId": null,
+        "position": {
+          "x": 840,
+          "y": 888
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-shotokan",
+        "name": "Shotokan",
+        "description": "",
+        "category": "karate",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 0,
+          "y": 792
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-sql",
+        "name": "SQL",
+        "description": "",
+        "category": "programming",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 0,
+          "y": 288
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-typescript",
+        "name": "TypeScript",
+        "description": "",
+        "category": "programming",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-javascript"],
+        "classId": null,
+        "position": {
+          "x": 720,
+          "y": 0
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "goals": [],
+    "campaigns": [],
+    "habits": [
+      {
+        "title": "English 20 minutes",
+        "notes": "",
+        "days": [1, 2, 3, 4, 5],
+        "weeklyTarget": null,
+        "xpReward": 20,
+        "skillIds": [],
+        "goalId": null,
+        "id": "1423b179-5a15-4f4e-8bfb-5fc983e2ace7",
+        "status": "active",
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "habitCompletions": [
+      {
+        "id": "49e97dc5-8172-49d1-9dba-e3b5b4ce3ece",
+        "habitId": "1423b179-5a15-4f4e-8bfb-5fc983e2ace7",
+        "dayKey": "2026-03-10",
+        "activeKey": "1423b179-5a15-4f4e-8bfb-5fc983e2ace7:2026-03-10",
+        "partial": false,
+        "xpTransactionId": "0f9529fc-743d-4e79-bc54-8c83f5e2b38f",
+        "completedAt": "2026-03-10T05:00:00.000Z",
+        "undoneAt": null
+      }
+    ],
+    "focusSessions": [
+      {
+        "id": "focus-fixture-1",
+        "questId": "314df514-5b56-4749-8639-670c9999f52a",
+        "label": "Essay draft",
+        "plannedMinutes": 25,
+        "focusedMinutes": 25,
+        "startedAt": "2026-03-10T05:00:00.000Z",
+        "endedAt": "2026-03-10T05:25:00.000Z",
+        "xpTransactionId": "6dec80dd-4538-437e-8acd-cebf500c0f56"
+      }
+    ],
+    "calendarEvents": [
+      {
+        "title": "Essay block",
+        "notes": "",
+        "category": "study",
+        "date": "2026-03-10",
+        "allDay": false,
+        "startTime": "18:30",
+        "endTime": "19:30",
+        "repeat": "none",
+        "days": [],
+        "until": null,
+        "questId": "314df514-5b56-4749-8639-670c9999f52a",
+        "id": "d251ce71-e77b-4097-9743-85db6dacf5f2",
+        "skipDates": [],
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "title": "Дорога домой",
+        "notes": "",
+        "category": "commute",
+        "date": "2026-03-09",
+        "allDay": false,
+        "startTime": "17:00",
+        "endTime": "18:00",
+        "repeat": "weekly",
+        "days": [1, 2, 3, 4, 5],
+        "until": null,
+        "questId": null,
+        "id": "schedule-commute-back",
+        "skipDates": [],
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "title": "Дорога в школу",
+        "notes": "",
+        "category": "commute",
+        "date": "2026-03-09",
+        "allDay": false,
+        "startTime": "06:30",
+        "endTime": "07:30",
+        "repeat": "weekly",
+        "days": [1, 2, 3, 4, 5],
+        "until": null,
+        "questId": null,
+        "id": "schedule-commute-to",
+        "skipDates": [],
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "title": "Каратэ",
+        "notes": "",
+        "category": "training",
+        "date": "2026-03-09",
+        "allDay": false,
+        "startTime": "20:00",
+        "endTime": "22:00",
+        "repeat": "weekly",
+        "days": [1, 3, 5],
+        "until": null,
+        "questId": null,
+        "id": "schedule-karate",
+        "skipDates": ["2026-03-11"],
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "title": "Школа",
+        "notes": "",
+        "category": "school",
+        "date": "2026-03-09",
+        "allDay": false,
+        "startTime": "07:30",
+        "endTime": "17:00",
+        "repeat": "weekly",
+        "days": [1, 2, 3, 4, 5],
+        "until": null,
+        "questId": null,
+        "id": "schedule-school",
+        "skipDates": [],
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "title": "Семья, покупки, уборка",
+        "notes": "",
+        "category": "family",
+        "date": "2026-03-09",
+        "allDay": true,
+        "startTime": null,
+        "endTime": null,
+        "repeat": "weekly",
+        "days": [7],
+        "until": null,
+        "questId": null,
+        "id": "schedule-sunday",
+        "skipDates": [],
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "projects": [
+      {
+        "name": "AETHER Browser",
+        "description": "",
+        "status": "active",
+        "repoUrl": "https://github.com/Bahrom787/aether",
+        "version": "0.2.0",
+        "notes": "",
+        "goalId": null,
+        "skillIds": [],
+        "milestones": [
+          {
+            "id": "m1",
+            "title": "Tabs",
+            "done": true
+          }
+        ],
+        "releaseChecklist": [
+          {
+            "id": "c1",
+            "title": "Tests pass",
+            "done": false
+          }
+        ],
+        "id": "29b31a2c-fe5f-4b26-806c-4f9bef0d5c22",
+        "releases": [
+          {
+            "id": "950b7152-acdd-496c-afac-396989e1b744",
+            "version": "0.2.0",
+            "date": "2026-03-10",
+            "notes": ""
+          }
+        ],
+        "repoInfo": null,
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "projectItems": [
+      {
+        "projectId": "29b31a2c-fe5f-4b26-806c-4f9bef0d5c22",
+        "kind": "bug",
+        "title": "Crash on resize",
+        "description": "",
+        "column": "doing",
+        "priority": "high",
+        "version": "0.2.0",
+        "id": "8f671f82-1df8-4c6d-bf5e-f63e7264730b",
+        "questId": "2f4a5ed9-14ec-4c77-91f1-d6bd867558f2",
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      }
+    ]
+  }
+}
