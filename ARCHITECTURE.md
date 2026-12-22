@@ -21,6 +21,8 @@ apps/web (React)
 packages/core
   quests/      Quest Engine                ─┐
   skills/      Skill Engine · каталог       │
+  goals/       Goals                        │
+  campaigns/   Campaign Engine · шаблоны    │
   progression/ XP · Level · Rank · Ledger   │  бизнес-логика
   character    Player · Class Engine        │
   backup       Backup Engine                │
@@ -92,8 +94,9 @@ packages/core/storage
 
 ## Таблицы
 
-Версия схемы 2 реализует 8 из ~40 сущностей ТЗ: `characters`, `classes`, `quests`,
-`questCompletions`, `xpTransactions`, `currencyTransactions`, `settings`, `skills`. Отдельной таблицы `skill_progress` нет:
+Версия схемы 3 реализует 10 из ~40 сущностей ТЗ: `characters`, `classes`, `quests`,
+`questCompletions`, `xpTransactions`, `currencyTransactions`, `settings`, `skills`, `goals`, `campaigns`. Главы, этапы и вехи
+вложены в записи кампаний и целей, отдельных таблиц `campaign_chapters` и `milestones` нет. Отдельной таблицы `skill_progress` нет:
 прогресс навыков — производная журнала. Остальные
 добавляются миграциями вместе со своими модулями. Подробности — [docs/DATABASE.md](docs/DATABASE.md).
 

@@ -2,11 +2,20 @@ import { expect, test } from '@playwright/test';
 import { createQuest, expectNoHorizontalOverflow, startFresh } from './helpers';
 
 const WIDTHS = [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920, 2560, 3840];
-const PAGES = ['/#/', '/#/quests', '/#/profile', '/#/settings', '/#/skills', '/#/goals'];
+const PAGES = [
+  '/#/',
+  '/#/quests',
+  '/#/profile',
+  '/#/settings',
+  '/#/skills',
+  '/#/goals',
+  '/#/campaigns',
+  '/#/calendar',
+];
 
 test('no page scrolls sideways at any supported width', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'viewport is set explicitly here');
-  test.setTimeout(120_000);
+  test.setTimeout(240_000);
   await startFresh(page);
   await createQuest(page, {
     title: 'Очень длинное название квеста для проверки переносов и переполнения интерфейса',
@@ -16,10 +25,21 @@ test('no page scrolls sideways at any supported width', async ({ page }, testInf
   await page.getByRole('button', { name: 'Стартовый набор' }).first().click();
   await page.getByRole('dialog').getByRole('button', { name: 'Добавить навыки' }).click();
   await expect(page.getByTestId('skill-map')).toBeVisible();
+  await page.goto('/#/goals');
+  await page.getByRole('button', { name: /Цели из ТЗ/ }).click();
+  await expect(page.getByTestId('goal-card')).toHaveCount(10);
+  await page.goto('/#/campaigns');
+  await page.getByRole('button', { name: 'Выбрать кампанию' }).click();
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: /ROAD TO CHINA/ })
+    .click();
+  await expect(page.getByTestId('stage')).toHaveCount(12);
+  const campaignPage = `/${new URL(page.url()).hash}`;
 
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: width < 768 ? 720 : 900 });
-    for (const path of PAGES) {
+    for (const path of [...PAGES, campaignPage]) {
       await page.goto(path);
       await expect(page.locator('#main')).toBeVisible();
       await expectNoHorizontalOverflow(page, `at ${width}px on ${path}`);
@@ -43,7 +63,7 @@ test('every menu section opens a screen', async ({ page }, testInfo) => {
   await expect(links).toHaveCount(23);
   await links.filter({ hasText: 'Дерево навыков' }).click();
   await expect(page.locator('#main')).toContainText('Навыков пока нет');
-  for (const name of ['Кампании', 'SYSTEM AI', 'Восстановление']) {
+  for (const name of ['Календарь', 'SYSTEM AI', 'Восстановление']) {
     await links.filter({ hasText: name }).click();
     await expect(page.getByRole('heading', { name, level: 1 })).toBeVisible();
     await expect(page.locator('#main')).toContainText('Раздел откроется на этапе');

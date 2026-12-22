@@ -7,8 +7,9 @@ import type { TableName, Tables } from './model';
 /**
  * 1 — initial tables.
  * 2 — `skills` table; `skillIds` on quests and XP transactions.
+ * 3 — `goals` and `campaigns` tables; `goalId`, `campaignId`, `stageId` on quests.
  */
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 export interface TableSpec {
   /** Non-unique secondary indexes. */
@@ -27,14 +28,17 @@ export const TABLE_SPECS: { readonly [K in TableName]: TableSpec } = {
   currencyTransactions: { indexes: ['createdAt'], unique: ['idempotencyKey'] },
   settings: { indexes: [], unique: [] },
   skills: { indexes: ['category'], unique: [] },
+  goals: { indexes: ['status'], unique: [] },
+  campaigns: { indexes: ['status'], unique: [] },
 };
 
 export const TABLE_NAMES = Object.keys(TABLE_SPECS) as TableName[];
 
 /** Tables that existed in each schema version — needed to verify old backups. */
 export const TABLES_BY_VERSION: Readonly<Record<number, readonly TableName[]>> = {
-  1: TABLE_NAMES.filter((name) => name !== 'skills'),
-  2: TABLE_NAMES,
+  1: TABLE_NAMES.filter((name) => !['skills', 'goals', 'campaigns'].includes(name)),
+  2: TABLE_NAMES.filter((name) => !['goals', 'campaigns'].includes(name)),
+  3: TABLE_NAMES,
 };
 
 export class UniqueConstraintError extends Error {

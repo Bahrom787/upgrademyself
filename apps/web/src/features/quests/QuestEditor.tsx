@@ -18,8 +18,8 @@ import { useFieldArray, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useActions } from '@/data/actions';
 import { fromLocalInput, toLocalInput } from '@/data/format';
-import { useClasses, useQuests, useSkillViews } from '@/data/queries';
-import { useUi } from '@/data/ui-store';
+import { useCampaigns, useClasses, useGoals, useQuests, useSkillViews } from '@/data/queries';
+import { useUi, type QuestPreset } from '@/data/ui-store';
 import { Button } from '@/ui/Button';
 import { Dialog } from '@/ui/Dialog';
 import { Field, Input, Select, Textarea } from '@/ui/Field';
@@ -43,10 +43,13 @@ interface FormValues {
   estimateMinutes: string;
   recurrence: QuestInput['recurrence'];
   skillIds: string[];
+  goalId: string;
+  campaignId: string;
+  stageId: string;
   subtasks: { id: string; title: string; done: boolean }[];
 }
 
-function defaults(quest: Quest | undefined, presetSkillIds: string[]): FormValues {
+function defaults(quest: Quest | undefined, preset: QuestPreset): FormValues {
   if (!quest) {
     const xp = suggestXp('normal', null);
     return {
@@ -66,7 +69,10 @@ function defaults(quest: Quest | undefined, presetSkillIds: string[]): FormValue
       deadline: '',
       estimateMinutes: '',
       recurrence: 'none',
-      skillIds: presetSkillIds,
+      skillIds: preset.skillIds ?? [],
+      goalId: preset.goalId ?? '',
+      campaignId: preset.campaignId ?? '',
+      stageId: preset.stageId ?? '',
       subtasks: [],
     };
   }
@@ -88,6 +94,9 @@ function defaults(quest: Quest | undefined, presetSkillIds: string[]): FormValue
     estimateMinutes: quest.estimateMinutes === null ? '' : String(quest.estimateMinutes),
     recurrence: quest.recurrence,
     skillIds: quest.skillIds ?? [],
+    goalId: quest.goalId ?? '',
+    campaignId: quest.campaignId ?? '',
+    stageId: quest.stageId ?? '',
     subtasks: quest.subtasks,
   };
 }
@@ -123,6 +132,9 @@ function toInput(values: FormValues): QuestInput {
     estimateMinutes: parseEstimate(values.estimateMinutes),
     recurrence: values.recurrence,
     skillIds: values.skillIds,
+    goalId: values.goalId || null,
+    campaignId: values.campaignId || null,
+    stageId: (values.campaignId && values.stageId) || null,
     subtasks: values.subtasks
       .map((subtask) => ({ ...subtask, title: subtask.title.trim() }))
       .filter((subtask) => subtask.title.length > 0),
@@ -131,17 +143,19 @@ function toInput(values: FormValues): QuestInput {
 
 function QuestForm({
   quest,
-  presetSkillIds,
+  preset,
   onDone,
 }: {
   quest: Quest | undefined;
-  presetSkillIds: string[];
+  preset: QuestPreset;
   onDone: () => void;
 }) {
   const { t } = useTranslation();
   const actions = useActions();
   const classes = useClasses();
   const skillViews = useSkillViews();
+  const goals = useGoals().filter((goal) => goal.status !== 'archived');
+  const campaigns = useCampaigns().filter((campaign) => campaign.status !== 'archived');
   const isEdit = quest !== undefined;
   const rewardTouched = useRef(isEdit);
 
@@ -154,9 +168,11 @@ function QuestForm({
     watch,
     getValues,
     formState: { errors },
-  } = useForm<FormValues>({ defaultValues: defaults(quest, presetSkillIds) });
+  } = useForm<FormValues>({ defaultValues: defaults(quest, preset) });
   const subtasks = useFieldArray({ control, name: 'subtasks' });
 
+  const campaignId = watch('campaignId');
+  const campaign = campaigns.find((item) => item.id === campaignId);
   const skillIds = watch('skillIds');
   const linkedSkills = skillIds.flatMap(
     (id) => skillViews.find((view) => view.skill.id === id) ?? [],
@@ -432,6 +448,54 @@ function QuestForm({
         </Field>
       )}
 
+      {(goals.length > 0 || campaigns.length > 0) && (
+        <div className="grid gap-4 sm:grid-cols-2">
+          {goals.length > 0 && (
+            <Field label={t('quests.form.goal')} htmlFor="quest-goal" className="sm:col-span-2">
+              <Select id="quest-goal" {...register('goalId')}>
+                <option value="">{t('common.none')}</option>
+                {goals.map((goal) => (
+                  <option key={goal.id} value={goal.id}>
+                    {goal.title}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+          )}
+          {campaigns.length > 0 && (
+            <>
+              <Field label={t('quests.form.campaign')} htmlFor="quest-campaign">
+                <Select
+                  id="quest-campaign"
+                  {...register('campaignId', { onChange: () => setValue('stageId', '') })}
+                >
+                  <option value="">{t('common.none')}</option>
+                  {campaigns.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.title}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+              <Field label={t('quests.form.stage')} htmlFor="quest-stage">
+                <Select id="quest-stage" disabled={!campaign} {...register('stageId')}>
+                  <option value="">{t('common.none')}</option>
+                  {campaign?.chapters.map((chapter) => (
+                    <optgroup key={chapter.id} label={chapter.title}>
+                      {chapter.stages.map((stage) => (
+                        <option key={stage.id} value={stage.id}>
+                          {stage.title}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </Select>
+              </Field>
+            </>
+          )}
+        </div>
+      )}
+
       <fieldset>
         <legend className="mb-1.5 text-sm text-muted">{t('quests.form.subtasks')}</legend>
         <ul className="flex flex-col gap-2">
@@ -511,7 +575,7 @@ export function QuestEditor() {
         <QuestForm
           key={editor.questId ?? 'new'}
           quest={quest}
-          presetSkillIds={editor.presetSkillIds}
+          preset={editor.preset}
           onDone={close}
         />
       )}

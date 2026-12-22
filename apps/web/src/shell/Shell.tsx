@@ -2,6 +2,8 @@ import { Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Outlet, useLocation } from 'react-router';
 import { useServices } from '@/app/services';
+import { CampaignEditor } from '@/features/campaigns/CampaignEditor';
+import { GoalEditor } from '@/features/goals/GoalEditor';
 import { QuestEditor } from '@/features/quests/QuestEditor';
 import { SkillDetail } from '@/features/skills/SkillDetail';
 import { SkillEditor } from '@/features/skills/SkillEditor';
@@ -62,6 +64,8 @@ export function Shell() {
       <QuestEditor />
       <SkillDetail />
       <SkillEditor />
+      <GoalEditor />
+      <CampaignEditor />
     </div>
   );
 }

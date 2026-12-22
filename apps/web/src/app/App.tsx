@@ -27,6 +27,17 @@ const QuestsPage = lazy(() =>
 const SkillsPage = lazy(() =>
   import('@/features/skills/SkillsPage').then((module) => ({ default: module.SkillsPage })),
 );
+const GoalsPage = lazy(() =>
+  import('@/features/goals/GoalsPage').then((module) => ({ default: module.GoalsPage })),
+);
+const CampaignsPage = lazy(() =>
+  import('@/features/campaigns/CampaignsPage').then((module) => ({
+    default: module.CampaignsPage,
+  })),
+);
+const CampaignPage = lazy(() =>
+  import('@/features/campaigns/CampaignPage').then((module) => ({ default: module.CampaignPage })),
+);
 const SettingsPage = lazy(() =>
   import('@/features/settings/SettingsPage').then((module) => ({ default: module.SettingsPage })),
 );
@@ -128,6 +139,9 @@ function Root() {
           <Route path="profile" element={<ProfilePage />} />
           <Route path="quests" element={<QuestsPage />} />
           <Route path="skills" element={<SkillsPage />} />
+          <Route path="goals" element={<GoalsPage />} />
+          <Route path="campaigns" element={<CampaignsPage />} />
+          <Route path="campaigns/:id" element={<CampaignPage />} />
           <Route path="settings" element={<SettingsPage />} />
           {SECTIONS.filter((section) => section.phase !== null).map((section) => (
             <Route

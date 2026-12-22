@@ -13,4 +13,7 @@ export * from './quests/service';
 export * from './skills/progress';
 export * from './skills/catalog';
 export * from './skills/service';
+export * from './goals/service';
+export * from './campaigns/service';
+export * from './campaigns/templates';
 export { MemoryStorage } from './storage/memory';

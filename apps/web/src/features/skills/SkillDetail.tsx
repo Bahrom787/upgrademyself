@@ -187,7 +187,7 @@ export function SkillDetail() {
               size="sm"
               onClick={() => {
                 close();
-                openQuestEditor(undefined, [skill.id]);
+                openQuestEditor(undefined, { skillIds: [skill.id] });
               }}
             >
               <Plus className="h-4 w-4" aria-hidden="true" />

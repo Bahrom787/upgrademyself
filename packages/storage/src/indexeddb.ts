@@ -62,6 +62,21 @@ const MIGRATIONS: readonly Migration[] = [
       await tx.table('xpTransactions').toCollection().modify(addSkillIds);
     },
   },
+  {
+    // Goals and campaigns: two new tables, and links to them on quests.
+    version: 3,
+    stores: { goals: storeDefinition('goals'), campaigns: storeDefinition('campaigns') },
+    upgrade: async (tx) => {
+      await tx
+        .table('quests')
+        .toCollection()
+        .modify((quest: { goalId?: unknown; campaignId?: unknown; stageId?: unknown }) => {
+          quest.goalId ??= null;
+          quest.campaignId ??= null;
+          quest.stageId ??= null;
+        });
+    },
+  },
 ];
 
 function isConstraintError(error: unknown): boolean {

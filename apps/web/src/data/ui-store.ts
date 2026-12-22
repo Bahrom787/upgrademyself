@@ -20,6 +20,14 @@ export interface LevelUpEvent {
   rankTo: string;
 }
 
+/** Links a new quest starts with when it is created from a skill, goal or campaign stage. */
+export interface QuestPreset {
+  skillIds?: string[];
+  goalId?: string;
+  campaignId?: string;
+  stageId?: string;
+}
+
 interface UiState {
   toasts: Toast[];
   pushToast: (toast: Omit<Toast, 'id' | 'durationMs'> & { durationMs?: number }) => void;
@@ -29,9 +37,9 @@ interface UiState {
   showLevelUp: (event: LevelUpEvent) => void;
   closeLevelUp: () => void;
 
-  /** null = closed; questId null = creating a new quest (optionally pre-linked to skills). */
-  questEditor: { questId: string | null; presetSkillIds: string[] } | null;
-  openQuestEditor: (questId?: string, presetSkillIds?: string[]) => void;
+  /** null = closed; questId null = creating a new quest (optionally pre-linked). */
+  questEditor: { questId: string | null; preset: QuestPreset } | null;
+  openQuestEditor: (questId?: string, preset?: QuestPreset) => void;
   closeQuestEditor: () => void;
 
   /** Skill details window. */
@@ -43,6 +51,14 @@ interface UiState {
   skillEditor: { skillId: string | null } | null;
   openSkillEditor: (skillId?: string) => void;
   closeSkillEditor: () => void;
+
+  /** null = closed; id null = creating. */
+  goalEditor: { goalId: string | null } | null;
+  openGoalEditor: (goalId?: string) => void;
+  closeGoalEditor: () => void;
+  campaignEditor: { campaignId: string } | null;
+  openCampaignEditor: (campaignId: string) => void;
+  closeCampaignEditor: () => void;
 
   /** Skills that just gained a level — the skill map plays their animation once. */
   recentSkillUps: string[];
@@ -68,8 +84,8 @@ export const useUi = create<UiState>((set) => ({
   closeLevelUp: () => set({ levelUp: null }),
 
   questEditor: null,
-  openQuestEditor: (questId, presetSkillIds) =>
-    set({ questEditor: { questId: questId ?? null, presetSkillIds: presetSkillIds ?? [] } }),
+  openQuestEditor: (questId, preset) =>
+    set({ questEditor: { questId: questId ?? null, preset: preset ?? {} } }),
   closeQuestEditor: () => set({ questEditor: null }),
 
   skillDetailId: null,
@@ -80,6 +96,13 @@ export const useUi = create<UiState>((set) => ({
   openSkillEditor: (skillId) =>
     set({ skillEditor: { skillId: skillId ?? null }, skillDetailId: null }),
   closeSkillEditor: () => set({ skillEditor: null }),
+
+  goalEditor: null,
+  openGoalEditor: (goalId) => set({ goalEditor: { goalId: goalId ?? null } }),
+  closeGoalEditor: () => set({ goalEditor: null }),
+  campaignEditor: null,
+  openCampaignEditor: (campaignId) => set({ campaignEditor: { campaignId } }),
+  closeCampaignEditor: () => set({ campaignEditor: null }),
 
   recentSkillUps: [],
   markSkillUps: (skillIds) =>

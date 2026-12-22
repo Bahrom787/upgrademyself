@@ -199,7 +199,10 @@
       "skills": "Koʻnikmalar",
       "skillsHint": "Kvest tajribasi tanlangan koʻnikmalar orasida teng boʻlinadi. Qahramon tajribasi oʻzgarmaydi.",
       "addSkill": "Koʻnikma qoʻshish…",
-      "removeSkill": "“{{name}}” koʻnikmasini olib tashlash"
+      "removeSkill": "“{{name}}” koʻnikmasini olib tashlash",
+      "goal": "Maqsad",
+      "campaign": "Kampaniya",
+      "stage": "Kampaniya bosqichi"
     },
     "allDone": {
       "title": "Faol kvestlar yoʻq",
@@ -221,7 +224,10 @@
     },
     "recentXp": "Soʻnggi tajriba",
     "recentXpEmpty": "Hozircha yozuvlar yoʻq. Kvestni bajaring — yozuv shu yerda chiqadi.",
-    "available": "Mavjud kvestlar"
+    "available": "Mavjud kvestlar",
+    "campaigns": "Kampaniyalar",
+    "goals": "Asosiy maqsadlar",
+    "allGoals": "Barcha maqsadlar"
   },
   "profile": {
     "lead": "Qahramon — bu siz. Bu yerdagi hamma narsa hayotda qilgan ishlaringizni aks ettiradi.",
@@ -262,7 +268,9 @@
     "source": {
       "quest": "Kvest",
       "manual": "Qoʻlda qoʻshilgan",
-      "reversal": "Bekor qilingan"
+      "reversal": "Bekor qilingan",
+      "goal": "Maqsad",
+      "campaign": "Kampaniya"
     },
     "reversed": "bekor qilindi",
     "undo": "“{{title}}” uchun tajribani bekor qilish"
@@ -284,7 +292,10 @@
     "error": "Amal bajarilmadi",
     "errorBody": "Hech narsa oʻzgarmadi. Qayta urinib koʻring.",
     "skillUp": "SKILL UP",
-    "skillUpBody": "{{name}} — {{level}}-daraja"
+    "skillUpBody": "{{name}} — {{level}}-daraja",
+    "stagePassed": "STAGE CLEARED",
+    "goalAchieved": "GOAL ACHIEVED",
+    "campaignCompleted": "CAMPAIGN COMPLETED"
   },
   "settings": {
     "lead": "Barcha sozlamalar shu qurilmada saqlanadi.",
@@ -476,5 +487,160 @@
     "adept": "{{name}}: adept",
     "expert": "{{name}}: ekspert",
     "master": "{{name}}: usta"
+  },
+  "goals": {
+    "lead": "Kvestlar olib boradigan natijalar. Rivoj bosqichlar, kvestlar va kichik maqsadlar boʻyicha hisoblanadi.",
+    "new": "Yangi maqsad",
+    "create": "Maqsad yaratish",
+    "editTitle": "Maqsadni tahrirlash",
+    "edit": "“{{title}}” maqsadini tahrirlash",
+    "delete": "“{{title}}” maqsadini oʻchirish",
+    "deleted": "Maqsad oʻchirildi",
+    "reopened": "Maqsad ishga qaytarildi",
+    "cycle": "Maqsad oʻziga qadam boʻla olmaydi",
+    "achieve": "Erishildi deb belgilash",
+    "reopen": "Ishga qaytarish",
+    "pause": "Toʻxtatish",
+    "resume": "Davom ettirish",
+    "archive": "Arxivga",
+    "unarchive": "Arxivdan qaytarish",
+    "newQuest": "Maqsad uchun kvest",
+    "stepToward": "Qadam: {{title}}",
+    "progress": "{{total}} tadan {{done}} tasi",
+    "noUnits": "Bosqich va kvestlar yoʻq",
+    "linkedQuests_one": "{{count}} ta kvest",
+    "linkedQuests_other": "{{count}} ta kvest",
+    "filter": "Qaysi maqsadlarni koʻrsatish",
+    "scope": {
+      "current": "Joriy"
+    },
+    "status": {
+      "active": "Jarayonda",
+      "paused": "Toʻxtatilgan",
+      "achieved": "Erishilgan",
+      "archived": "Arxivda"
+    },
+    "horizon": {
+      "daily": "Kunlik",
+      "weekly": "Haftalik",
+      "monthly": "Oylik",
+      "yearly": "Yillik",
+      "long_term": "Uzoq muddatli"
+    },
+    "area": {
+      "learning": "Oʻquv",
+      "professional": "Kasbiy",
+      "personal": "Shaxsiy",
+      "project": "Loyiha"
+    },
+    "empty": {
+      "title": "Hozircha maqsadlar yoʻq",
+      "hint": "Maqsad yarating yoki texnik topshiriqdagi maqsadlarni qoʻshing — ularni oʻzgartirish va oʻchirish mumkin."
+    },
+    "starter": {
+      "open": "Topshiriqdagi maqsadlar ({{count}})",
+      "added_one": "{{count}} ta maqsad qoʻshildi",
+      "added_other": "{{count}} ta maqsad qoʻshildi"
+    },
+    "deleteConfirm": {
+      "title": "Maqsad oʻchirilsinmi?",
+      "body": "Kvestlar va kichik maqsadlar qoladi, lekin bu maqsad bilan aloqasini yoʻqotadi. Olingan mukofot saqlanadi."
+    },
+    "form": {
+      "title": "Maqsad",
+      "titleRequired": "Maqsadni yozing.",
+      "rewardInvalid": "Mukofot: XP 0 dan 5000 gacha, kreditlar 0 dan 1000 gacha.",
+      "metric": "Maqsadga erishilganini qanday bilasiz",
+      "metricHint": "Oʻlchanadigan belgi: ball, son, tayyor natija.",
+      "horizon": "Muddat",
+      "area": "Soha",
+      "parent": "Qaysi maqsadga qadam",
+      "xp": "Mukofot, XP",
+      "milestones": "Bosqichlar",
+      "milestoneLabel": "{{number}}-bosqich",
+      "removeMilestone": "{{number}}-bosqichni oʻchirish",
+      "addMilestone": "Bosqich qoʻshish",
+      "result": "Natija",
+      "resultHint": "Aslida nima boʻldi."
+    }
+  },
+  "campaigns": {
+    "lead": "Boblar va bosqichlarga boʻlingan uzoq maqsadlar. Bosqich kvestlar bilan oʻtiladi.",
+    "new": "Yangi kampaniya",
+    "create": "Yaratish",
+    "firstChapter": "1-bob",
+    "template": {
+      "china": "Asosiy syujet kampaniyasi: 5 bob, 12 bosqich. Universitet talablarini rasmiy manbalardan oʻzingiz kiritasiz.",
+      "ideas": "Boshqa kampaniyalar",
+      "custom": "Oʻz nomingiz"
+    },
+    "empty": {
+      "title": "Hozircha kampaniyalar yoʻq",
+      "hint": "ROAD TO CHINA bilan boshlang yoki oʻz kampaniyangizni yarating.",
+      "action": "Kampaniya tanlash"
+    },
+    "status": {
+      "active": "Davom etmoqda",
+      "paused": "Toʻxtatilgan",
+      "completed": "Oʻtilgan",
+      "archived": "Arxivda"
+    },
+    "stagesDone": "Oʻtilgan bosqichlar: {{total}} tadan {{done}} tasi",
+    "editTitle": "Kampaniyani tahrirlash",
+    "reopened": "Kampaniya ishga qaytarildi",
+    "deleted": "Kampaniya oʻchirildi",
+    "reopen": "Ishga qaytarish",
+    "complete": "Kampaniyani yakunlash",
+    "notReady": "Barcha bosqichlar oʻtilgach kampaniyani yakunlash mumkin.",
+    "delete": "Kampaniyani oʻchirish",
+    "back": "Barcha kampaniyalar",
+    "notFound": "Kampaniya topilmadi",
+    "chapter": "{{number}}-bob.",
+    "stageQuests": "kvestlar: {{done}} / {{total}}",
+    "newQuest": "Bosqich uchun kvest",
+    "markPassed": "Oʻtilgan deb belgilash",
+    "looseQuests": "Bosqichsiz kampaniya kvestlari",
+    "noStages": {
+      "title": "Kampaniyada hali bosqichlar yoʻq",
+      "hint": "Boblar va bosqichlarni qoʻshing — yoʻl xaritasi paydo boʻladi.",
+      "action": "Bosqich qoʻshish"
+    },
+    "requirements": {
+      "title": "Talablar va manbalar",
+      "hint": "Kampaniya bogʻliq boʻlgan faktlar: talablar, muddatlar, shartlar. Ilova ularni bilmaydi — qiymatlarni rasmiy manbalardan kiriting va qayerda, qachon tekshirganingizni yozing.",
+      "label": "Nimani aniqlash kerak",
+      "value": "Qiymat",
+      "source": "Manba (havola)",
+      "checkedAt": "Tekshirilgan sana",
+      "open": "Manbani ochish",
+      "remove": "“{{label}}” qatorini oʻchirish",
+      "add": "Qator qoʻshish",
+      "newLabel": "Yangi talab"
+    },
+    "deleteConfirm": {
+      "title": "Kampaniya oʻchirilsinmi?",
+      "body": "Kvestlar qoladi, lekin kampaniya bilan aloqasini yoʻqotadi. Olingan mukofot saqlanadi."
+    },
+    "cover": {
+      "route": "Yoʻnalish",
+      "summit": "Choʻqqi",
+      "circuit": "Sxema",
+      "orbit": "Orbita",
+      "forge": "Ustaxona",
+      "scroll": "Oʻram"
+    },
+    "form": {
+      "titleRequired": "Kampaniya nomini kiriting.",
+      "rewardInvalid": "Mukofot: XP 0 dan 20 000 gacha, kreditlar 0 dan 5000 gacha.",
+      "cover": "Muqova",
+      "structure": "Boblar va bosqichlar",
+      "chapterLabel": "{{number}}-bob nomi",
+      "removeChapter": "{{number}}-bobni oʻchirish",
+      "stageLabel": "{{chapter}}-bob, {{number}}-bosqich",
+      "removeStage": "{{chapter}}-bobning {{number}}-bosqichini oʻchirish",
+      "addStage": "Bosqich qoʻshish",
+      "addChapter": "Bob qoʻshish",
+      "chapterDefault": "{{number}}-bob"
+    }
   }
 }

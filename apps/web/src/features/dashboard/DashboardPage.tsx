@@ -1,4 +1,4 @@
-import { dayKey, weekKey, type Language } from '@system/core';
+import { campaignProgress, dayKey, goalProgress, weekKey, type Language } from '@system/core';
 import { ArrowRight, Coins, Plus, Zap } from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -6,8 +6,10 @@ import { Link } from 'react-router';
 import { formatDateTime, formatNumber } from '@/data/format';
 import {
   useActiveCompletions,
+  useCampaigns,
   useClasses,
   useCompletions,
+  useGoals,
   usePlayer,
   useQuests,
   useSettings,
@@ -15,6 +17,7 @@ import {
 } from '@/data/queries';
 import { useUi } from '@/data/ui-store';
 import { useNow } from '@/data/use-now';
+import { ProgressBar } from '@/features/goals/GoalsPage';
 import { QuestCard } from '@/features/quests/QuestCard';
 import { compareQuests } from '@/features/quests/quest-view';
 import { Button } from '@/ui/Button';
@@ -24,6 +27,7 @@ import { Avatar, LevelSigil, RankBadge } from '@/ui/Sigils';
 import { XpBar } from '@/ui/XpBar';
 
 const UPCOMING_LIMIT = 4;
+const PRIORITY_RANK = { critical: 0, high: 1, medium: 2, low: 3 } as const;
 
 export function DashboardPage() {
   const { t, i18n } = useTranslation();
@@ -37,6 +41,12 @@ export function DashboardPage() {
   const now = useNow();
   const activeCompletions = useActiveCompletions(now);
   const openQuestEditor = useUi((state) => state.openQuestEditor);
+  const campaigns = useCampaigns().filter((campaign) => campaign.status === 'active');
+  const allGoals = useGoals();
+  const mainGoals = allGoals
+    .filter((goal) => goal.status === 'active' && !goal.parentId)
+    .sort((a, b) => PRIORITY_RANK[a.priority] - PRIORITY_RANK[b.priority])
+    .slice(0, 4);
 
   const { character, progress, rank, nextRank } = player;
   const primaryClass = classes.find((item) => item.id === character.primaryClassId);
@@ -198,6 +208,69 @@ export function DashboardPage() {
         </Panel>
 
         <div className="flex flex-col gap-4">
+          {campaigns.length > 0 && (
+            <Panel className="p-4 sm:p-5" data-testid="dashboard-campaigns">
+              <PanelTitle>{t('dashboard.campaigns')}</PanelTitle>
+              <ul className="flex flex-col gap-3">
+                {campaigns.map((campaign) => {
+                  const progress = campaignProgress(campaign, quests);
+                  return (
+                    <li key={campaign.id}>
+                      <Link to={`/campaigns/${campaign.id}`} className="group block">
+                        <span className="flex items-baseline justify-between gap-3">
+                          <span className="min-w-0 truncate font-medium group-hover:text-primary">
+                            {campaign.title}
+                          </span>
+                          <span className="shrink-0 text-sm tabular-nums text-muted">
+                            {progress.done} / {progress.total}
+                          </span>
+                        </span>
+                        <span className="mt-1.5 block">
+                          <ProgressBar fraction={progress.fraction} label={campaign.title} />
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </Panel>
+          )}
+
+          {mainGoals.length > 0 && (
+            <Panel className="p-4 sm:p-5" data-testid="dashboard-goals">
+              <PanelTitle
+                aside={
+                  <Link
+                    to="/goals"
+                    className="text-sm text-primary underline-offset-4 hover:underline"
+                  >
+                    {t('dashboard.allGoals')}
+                  </Link>
+                }
+              >
+                {t('dashboard.goals')}
+              </PanelTitle>
+              <ul className="flex flex-col gap-3">
+                {mainGoals.map((goal) => {
+                  const progress = goalProgress(goal, quests, allGoals);
+                  return (
+                    <li key={goal.id}>
+                      <span className="flex items-baseline justify-between gap-3">
+                        <span className="min-w-0 truncate">{goal.title}</span>
+                        <span className="shrink-0 text-sm tabular-nums text-muted">
+                          {Math.round(progress.fraction * 100)}%
+                        </span>
+                      </span>
+                      <span className="mt-1.5 block">
+                        <ProgressBar fraction={progress.fraction} label={goal.title} />
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </Panel>
+          )}
+
           <Panel className="p-4 sm:p-5">
             <PanelTitle>{t('dashboard.stats')}</PanelTitle>
             <dl className="grid grid-cols-2 gap-3">

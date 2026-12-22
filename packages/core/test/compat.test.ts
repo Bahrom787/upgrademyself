@@ -16,6 +16,7 @@ import {
   updateQuest,
 } from '../src';
 import v1 from './fixtures/backup-v1.json';
+import v2 from './fixtures/backup-v2.json';
 import { T0 } from './helpers';
 
 describe('schema v1 backups', () => {
@@ -26,7 +27,14 @@ describe('schema v1 backups', () => {
 
     expect(v1.schemaVersion).toBe(1);
     expect(parsed.snapshot.schemaVersion).toBe(SCHEMA_VERSION);
-    expect(parsed.summary).toMatchObject({ quests: 4, xpTransactions: 4, skills: 0, classes: 14 });
+    expect(parsed.summary).toMatchObject({
+      quests: 4,
+      xpTransactions: 4,
+      skills: 0,
+      goals: 0,
+      campaigns: 0,
+      classes: 14,
+    });
     expect(parsed.snapshot.tables.quests.every((quest) => Array.isArray(quest.skillIds))).toBe(
       true,
     );
@@ -91,5 +99,39 @@ describe('schema v1 backups', () => {
       JSON.parse(JSON.stringify(await exportSnapshot(storage, T0))),
     );
     expect(again.ok).toBe(true);
+  });
+});
+
+describe('schema v2 backups', () => {
+  it('are accepted, upgraded and keep skill progress', async () => {
+    const parsed = await parseSnapshot(JSON.parse(JSON.stringify(v2)));
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+    expect(v2.schemaVersion).toBe(2);
+    expect(parsed.summary).toMatchObject({ quests: 3, skills: 13, goals: 0, campaigns: 0 });
+    expect(
+      parsed.snapshot.tables.quests.every(
+        (quest) => quest.goalId === null && quest.campaignId === null && quest.stageId === null,
+      ),
+    ).toBe(true);
+
+    const storage = new MemoryStorage();
+    await importSnapshot(storage, parsed.snapshot);
+    expect(await storage.get('characters', PLAYER_ID)).toMatchObject({
+      name: 'Bahrom',
+      totalXp: 150,
+    });
+    const views = buildSkillViews(
+      await storage.getAll('skills'),
+      await storage.getAll('xpTransactions'),
+    );
+    expect(views.find((view) => view.skill.name === 'SAT Math')?.progress.totalXp).toBe(75);
+    expect(views.find((view) => view.skill.name === 'Tauri')?.progress.totalXp).toBe(0);
+  });
+
+  it('still detect tampering', async () => {
+    const tampered = JSON.parse(JSON.stringify(v2));
+    tampered.tables.skills[0].name = 'Hacked';
+    expect(await parseSnapshot(tampered)).toMatchObject({ ok: false, error: 'checksum-mismatch' });
   });
 });
