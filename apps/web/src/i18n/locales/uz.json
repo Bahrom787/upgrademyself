@@ -1,0 +1,380 @@
+{
+  "common": {
+    "add": "Qoʻshish",
+    "back": "Orqaga",
+    "cancel": "Bekor qilish",
+    "close": "Yopish",
+    "delete": "Oʻchirish",
+    "done": "Tayyor",
+    "next": "Keyingi",
+    "none": "Tanlanmagan",
+    "save": "Saqlash",
+    "showMore": "Yana koʻrsatish",
+    "skipToContent": "Asosiy qismga oʻtish",
+    "undo": "Qaytarish"
+  },
+  "nav": {
+    "mainMenu": "Asosiy menyu",
+    "allSections": "Barcha boʻlimlar",
+    "more": "Yana",
+    "customize": "Menyuni sozlash",
+    "collapse": "Menyuni yigʻish",
+    "expand": "Menyuni yoyish",
+    "moveUp": "“{{name}}” boʻlimini yuqoriga surish",
+    "moveDown": "“{{name}}” boʻlimini pastga surish",
+    "hide": "“{{name}}” boʻlimini yashirish",
+    "show": "“{{name}}” boʻlimini koʻrsatish",
+    "dashboard": "Bosh sahifa",
+    "dashboardShort": "Bosh",
+    "profile": "Profil",
+    "profileShort": "Profil",
+    "quests": "Kvestlar",
+    "skills": "Koʻnikmalar daraxti",
+    "campaigns": "Kampaniyalar",
+    "goals": "Maqsadlar",
+    "habits": "Odatlar",
+    "calendar": "Taqvim",
+    "challenges": "Sinovlar",
+    "bosses": "Bosslar",
+    "inventory": "Inventar",
+    "shop": "Mukofotlar doʻkoni",
+    "achievements": "Yutuqlar",
+    "focus": "Fokus",
+    "projects": "Loyihalar",
+    "library": "Kutubxona",
+    "knowledge": "Bilimlar bazasi",
+    "journal": "Kundalik",
+    "analytics": "Statistika",
+    "recovery": "Tiklanish",
+    "ai": "SYSTEM AI",
+    "notifications": "Bildirishnomalar",
+    "settings": "Sozlamalar"
+  },
+  "player": {
+    "unnamed": "Oʻyinchi",
+    "levelFull": "{{level}}-daraja",
+    "levelShort": "{{level}}-dar.",
+    "xpToNext": "{{level}}-darajagacha tajriba",
+    "skillPoints": "Koʻnikma ochkolari",
+    "nextRank": "{{rank}} rangi — {{level}}-darajadan"
+  },
+  "rank": {
+    "description": {
+      "E": "Yoʻlning boshi. Tizim ishga tushdi.",
+      "D": "Ilk barqaror natijalar.",
+      "C": "Rivojlanishning ishonchli maromi.",
+      "B": "Koʻnikmalar mahoratga aylanmoqda.",
+      "A": "Yuqori daraja: murakkab vazifalar ham qoʻldan keladi.",
+      "S": "Alohida natijalar.",
+      "SS": "Juda kam odam yetadigan daraja.",
+      "SSS": "Choʻqqi. Oʻzingizning keyingi versiyangiz."
+    }
+  },
+  "attribute": {
+    "knowledge": "Bilim",
+    "logic": "Mantiq",
+    "creativity": "Ijodkorlik",
+    "focus": "Diqqat",
+    "organization": "Tartiblilik",
+    "communication": "Muloqot",
+    "technical": "Texnik koʻnikmalar",
+    "wisdom": "Donolik"
+  },
+  "quest": {
+    "type": {
+      "daily": "Kundalik",
+      "weekly": "Haftalik",
+      "monthly": "Oylik",
+      "main": "Asosiy",
+      "side": "Qoʻshimcha",
+      "hidden": "Yashirin",
+      "project": "Loyiha",
+      "learning": "Oʻquv",
+      "habit": "Odat",
+      "recovery": "Tiklanish",
+      "challenge": "Sinov",
+      "custom": "Oʻzimniki"
+    },
+    "difficulty": {
+      "easy": "Oson",
+      "normal": "Oddiy",
+      "hard": "Qiyin",
+      "expert": "Ekspert",
+      "legendary": "Afsonaviy"
+    },
+    "priority": {
+      "low": "Past",
+      "medium": "Oʻrta",
+      "high": "Yuqori",
+      "critical": "Oʻta muhim"
+    },
+    "status": {
+      "draft": "Qoralama",
+      "available": "Mavjud",
+      "in_progress": "Bajarilmoqda",
+      "paused": "Toʻxtatilgan",
+      "completed": "Bajarilgan",
+      "postponed": "Kechiktirilgan",
+      "archived": "Arxivda"
+    },
+    "recurrence": {
+      "none": "Takrorlanmaydi",
+      "daily": "Har kuni",
+      "weekly": "Har hafta",
+      "monthly": "Har oy"
+    }
+  },
+  "quests": {
+    "lead": "Qahramon tajriba oladigan haqiqiy vazifalar. Oʻtkazib yuborish hech narsani kamaytirmaydi.",
+    "new": "Yangi kvest",
+    "create": "Kvest yaratish",
+    "editTitle": "Kvestni tahrirlash",
+    "edit": "“{{title}}” kvestini tahrirlash",
+    "delete": "“{{title}}” kvestini oʻchirish",
+    "complete": "“{{title}}” kvestini bajarish",
+    "completeShort": "Bajarish",
+    "undoCompletion": "“{{title}}” bajarilishini bekor qilish",
+    "undoCompletionShort": "Bajarilishni bekor qilish",
+    "moveTo": "“{{title}}” kvestining holati",
+    "deadlinePassed": "muddat oʻtgan",
+    "subtaskProgress": "Bajarilgan kichik vazifalar",
+    "searchPlaceholder": "Nom, turkum yoki teg boʻyicha qidirish",
+    "scope": {
+      "active": "Faol",
+      "completed": "Bajarilgan",
+      "draft": "Qoralamalar",
+      "archived": "Arxiv",
+      "all": "Hammasi"
+    },
+    "filter": {
+      "scope": "Qaysi kvestlarni koʻrsatish",
+      "anyType": "Istalgan tur",
+      "anyDifficulty": "Istalgan qiyinlik"
+    },
+    "view": {
+      "label": "Koʻrinish",
+      "list": "Roʻyxat",
+      "board": "Doska"
+    },
+    "empty": {
+      "title": "Hozircha kvestlar yoʻq",
+      "hint": "Birinchi kvestni yarating — bugungi haqiqiy vazifa. Uni bajarsangiz, qahramon tajriba oladi.",
+      "action": "Birinchi kvestni yaratish"
+    },
+    "noMatches": {
+      "title": "Hech narsa topilmadi",
+      "hint": "Qidiruv yoki filtrlarni oʻzgartiring."
+    },
+    "deleteConfirm": {
+      "title": "Kvest oʻchirilsinmi?",
+      "body": "Kvest va uning bajarilish yozuvlari oʻchiriladi. U uchun olingan tajriba va kreditlar saqlanib qoladi."
+    },
+    "form": {
+      "title": "Nomi",
+      "titlePlaceholder": "Masalan: SAT Math boʻyicha 20 ta masala yechish",
+      "titleRequired": "Kvest nomini kiriting.",
+      "invalid": "Bu maydon qiymatini tekshiring.",
+      "description": "Tavsif",
+      "type": "Turi",
+      "recurrence": "Takrorlanish",
+      "difficulty": "Qiyinlik",
+      "priority": "Muhimlik",
+      "estimate": "Taxminiy vaqt, daq",
+      "deadline": "Muddat",
+      "reward": "Mukofot",
+      "rewardRange": "Odatda {{min}}–{{max}} XP",
+      "suggestReward": "Qiyinlik va vaqtga qarab tanlash",
+      "category": "Turkum",
+      "status": "Holat",
+      "attribute": "Xususiyat",
+      "attributeHint": "Kvest tajribasi shu oʻyin xususiyatiga qoʻshiladi.",
+      "class": "Sinf",
+      "subtasks": "Kichik vazifalar",
+      "subtaskLabel": "{{number}}-kichik vazifa",
+      "addSubtask": "Kichik vazifa qoʻshish",
+      "removeSubtask": "{{number}}-kichik vazifani oʻchirish",
+      "tags": "Teglar",
+      "tagsHint": "Vergul bilan, 12 tagacha.",
+      "notes": "Eslatmalar"
+    },
+    "allDone": {
+      "title": "Faol kvestlar yoʻq",
+      "hint": "Yangi kvest yarating yoki dam oling — oʻtkazib yuborish hech narsani kamaytirmaydi."
+    }
+  },
+  "dashboard": {
+    "today": "Bugun",
+    "todayEmpty": "Bugunga hech narsa belgilanmagan. Bu yerda takrorlanuvchi, bajarilayotgan va muddati bugun boʻlgan kvestlar chiqadi.",
+    "allQuests": "Barcha kvestlar",
+    "moreQuests_one": "Yana {{count}} ta kvest",
+    "moreQuests_other": "Yana {{count}} ta kvest",
+    "stats": "Bajarilgan kvestlar",
+    "stat": {
+      "today": "bugun",
+      "week": "shu hafta",
+      "total": "butun davr",
+      "totalXp": "jami XP"
+    },
+    "recentXp": "Soʻnggi tajriba",
+    "recentXpEmpty": "Hozircha yozuvlar yoʻq. Kvestni bajaring — yozuv shu yerda chiqadi.",
+    "available": "Mavjud kvestlar"
+  },
+  "profile": {
+    "lead": "Qahramon — bu siz. Bu yerdagi hamma narsa hayotda qilgan ishlaringizni aks ettiradi.",
+    "identity": "Qahramon",
+    "name": "Ism",
+    "nickname": "Taxallus",
+    "title": "Unvon",
+    "titleHint": "Ism ostidagi erkin yozuv. Yutuqlar uchun unvonlar keyinroq qoʻshiladi.",
+    "avatar": "Avatar",
+    "avatarOption": "{{number}}-avatar",
+    "save": "Profilni saqlash",
+    "saved": "Profil saqlandi",
+    "classes": "Sinflar",
+    "classesHint": "Bir yoki bir nechtasini tanlang. Yulduzcha asosiy sinfni bildiradi; sinf unga bogʻlangan kvestlar hisobiga oʻsadi.",
+    "primaryClass": "Asosiy sinf",
+    "makePrimary": "“{{name}}” sinfini asosiy qilish",
+    "makePrimaryShort": "Asosiy qilish",
+    "deleteClass": "“{{name}}” sinfini oʻchirish",
+    "customClassPlaceholder": "Oʻz sinfingiz",
+    "attributes": "Xususiyatlar",
+    "attributesHint": "Bajarilgan kvestlarning oʻyin koʻrsatkichlari: xususiyatdagi har 50 XP uchun bitta ochko. Bu shaxsiyat, qobiliyat yoki salomatlik bahosi emas.",
+    "history": "Tajriba tarixi",
+    "stat": {
+      "quests": "bajarilgan kvestlar",
+      "totalXp": "jami XP",
+      "credits": "System Credits",
+      "skillPoints": "koʻnikma ochkolari"
+    }
+  },
+  "ledger": {
+    "source": {
+      "quest": "Kvest",
+      "manual": "Qoʻlda qoʻshilgan",
+      "reversal": "Bekor qilingan"
+    },
+    "reversed": "bekor qilindi",
+    "undo": "“{{title}}” uchun tajribani bekor qilish"
+  },
+  "levelUp": {
+    "reached": "Daraja {{from}} → {{to}}",
+    "skillPoints_one": "+{{count}} koʻnikma ochkosi",
+    "skillPoints_other": "+{{count}} koʻnikma ochkosi",
+    "newRank": "Yangi rang:",
+    "continue": "Davom etish"
+  },
+  "toast": {
+    "questCompleted": "QUEST COMPLETED",
+    "completionUndone": "Bajarilish bekor qilindi",
+    "alreadyCompleted": "Kvest bu davr uchun allaqachon bajarilgan",
+    "questDeleted": "Kvest oʻchirildi",
+    "backupSaved": "Zaxira nusxa saqlandi",
+    "backupRestored": "Maʼlumotlar nusxadan tiklandi",
+    "error": "Amal bajarilmadi",
+    "errorBody": "Hech narsa oʻzgarmadi. Qayta urinib koʻring."
+  },
+  "settings": {
+    "lead": "Barcha sozlamalar shu qurilmada saqlanadi.",
+    "saved": "Sozlamalar saqlandi",
+    "general": "Til va vaqt",
+    "language": "Til",
+    "timeZone": "Vaqt mintaqasi",
+    "timeZoneHint": "Kundalik kvestlar uchun yangi kun qachon boshlanishini belgilaydi.",
+    "theme": "Mavzu",
+    "motionAndSound": "Animatsiya va ovoz",
+    "motion": {
+      "label": "Animatsiyalar",
+      "hint": "Tizimda harakatni kamaytirish yoqilgan boʻlsa, animatsiyalar avtomatik qisqaradi.",
+      "full": "Toʻliq",
+      "reduced": "Qisqartirilgan",
+      "off": "Oʻchirilgan"
+    },
+    "sound": {
+      "enabled": "Ovoz effektlari",
+      "volume": "Ovoz balandligi"
+    },
+    "progression": {
+      "title": "Tajriba formulasi",
+      "hint": "Keyingi darajaga oʻtish uchun tajriba: round(asos × daraja^daraja koʻrsatkichi). Daraja toʻplangan tajribadan qayta hisoblanadi, tajribaning oʻzi oʻzgarmaydi.",
+      "base": "Asos",
+      "exponent": "Daraja koʻrsatkichi",
+      "skillPoints": "Har daraja uchun koʻnikma ochkosi",
+      "preview": "Darajalar orasidagi tajriba",
+      "invalid": "Asos — 1 dan 1 000 000 gacha, koʻrsatkich — 0 dan 3 gacha, ochko — 0 dan 100 gacha butun son.",
+      "reset": "Standart qiymatlar"
+    },
+    "data": {
+      "title": "Maʼlumotlar",
+      "hint": "Maʼlumotlar faqat shu brauzerda saqlanadi. Zaxira nusxa oling: brauzer maʼlumotlari tozalansa, profil ham oʻchadi.",
+      "export": "Zaxira nusxani saqlash",
+      "import": "Nusxadan tiklash",
+      "wipe": "Barcha maʼlumotlarni oʻchirish",
+      "summary": {
+        "quests": "Kvestlar",
+        "completions": "Bajarilishlar",
+        "xp": "Tajriba yozuvlari",
+        "classes": "Sinflar",
+        "exportedAt": "Nusxa sanasi"
+      },
+      "importConfirm": {
+        "title": "Joriy maʼlumotlar almashtirilsinmi?",
+        "body": "Bu qurilmadagi barcha maʼlumotlar nusxa bilan almashtiriladi. Undan oldin joriy maʼlumotlar alohida fayl sifatida yuklab olinadi.",
+        "action": "Maʼlumotlarni almashtirish"
+      },
+      "wipeConfirm": {
+        "title": "Barcha maʼlumotlar oʻchirilsinmi?",
+        "body": "Profil, kvestlar, tajriba va sozlamalar bu qurilmadan oʻchiriladi. Kerak boʻlsa, avval zaxira nusxa oling.",
+        "check": "Zaxira nusxasiz maʼlumotlarni tiklab boʻlmasligini tushunaman.",
+        "action": "Hammasini oʻchirish"
+      },
+      "error": {
+        "tooLarge": "Fayl zaxira nusxa uchun juda katta.",
+        "not-a-snapshot": "Bu SYSTEM zaxira nusxa fayli emas.",
+        "newer-version": "Nusxa ilovaning yangiroq versiyasida yaratilgan. Ilovani yangilab, qayta urinib koʻring.",
+        "invalid-records": "Faylda buzilgan yozuvlar bor. Maʼlumotlar oʻzgarmadi.",
+        "checksum-mismatch": "Fayl oʻzgartirilgan yoki buzilgan: nazorat yigʻindisi mos kelmadi. Maʼlumotlar oʻzgarmadi."
+      }
+    }
+  },
+  "storage": {
+    "memoryWarning": "Brauzer doimiy xotiraga ruxsat bermadi. Varaq yopilsa, maʼlumotlar yoʻqoladi — maxfiy rejimdan chiqing yoki zaxira nusxa oling."
+  },
+  "onboarding": {
+    "step": "{{total}} qadamdan {{current}}-qadam",
+    "skip": "Sozlashni oʻtkazib yuborish",
+    "toDashboard": "Bosh sahifaga oʻtish",
+    "firstQuest": "Birinchi kvestni yaratish",
+    "identity": {
+      "title": "Profil yaratish",
+      "lead": "Qahramonni qanday atash kerak? Hammasini keyin oʻzgartirish mumkin."
+    },
+    "classes": {
+      "title": "Qahramon sinflari"
+    },
+    "theme": {
+      "title": "Koʻrinish",
+      "lead": "Mavzu darhol qoʻllanadi. Boshqa mavzular sozlamalarda bor."
+    },
+    "ready": {
+      "title": "SYSTEM READY",
+      "lead": "Profil yaratildi, 1-daraja. Tajriba faqat bajarilgan haqiqiy vazifalar uchun beriladi — bugungi bitta vazifadan boshlang."
+    }
+  },
+  "locked": {
+    "body": "Boʻlim {{phase}}-bosqichda ochiladi — “{{name}}”.",
+    "note": "U arxitektura va yoʻl xaritasiga kiritilgan, lekin hali yaratilmagan. Bu yerda soxta yoki namunaviy maʼlumotlar yoʻq.",
+    "back": "Bosh sahifaga qaytish",
+    "phase": {
+      "2": "RPG yadrosi",
+      "3": "Hayotni boshqarish",
+      "4": "SYSTEM AI",
+      "5": "Kengaytirilgan RPG imkoniyatlari"
+    }
+  },
+  "error": {
+    "title": "Nimadir xato ketdi",
+    "body": "Ekranni koʻrsatib boʻlmadi. Maʼlumotlar saqlangan — ilovani qayta yuklang.",
+    "reload": "Qayta yuklash",
+    "storage": "Mahalliy xotirani ochib boʻlmadi. Sahifani qayta yuklang; yordam bermasa, brauzerda maʼlumot saqlash taqiqlanmaganini tekshiring."
+  }
+}

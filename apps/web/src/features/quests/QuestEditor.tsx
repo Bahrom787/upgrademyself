@@ -1,0 +1,440 @@
+import {
+  ATTRIBUTES,
+  DIFFICULTIES,
+  EDITABLE_STATUSES,
+  PRIORITIES,
+  QUEST_TYPES,
+  questInputSchema,
+  RECURRENCES,
+  REWARD_RANGES,
+  suggestCredits,
+  suggestXp,
+  type Quest,
+  type QuestInput,
+} from '@system/core';
+import { Plus, Sparkles, X } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { useFieldArray, useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
+import { useActions } from '@/data/actions';
+import { fromLocalInput, toLocalInput } from '@/data/format';
+import { useClasses, useQuests } from '@/data/queries';
+import { useUi } from '@/data/ui-store';
+import { Button } from '@/ui/Button';
+import { Dialog } from '@/ui/Dialog';
+import { Field, Input, Select, Textarea } from '@/ui/Field';
+
+interface FormValues {
+  title: string;
+  description: string;
+  category: string;
+  type: QuestInput['type'];
+  difficulty: QuestInput['difficulty'];
+  priority: QuestInput['priority'];
+  status: QuestInput['status'];
+  xpReward: number;
+  creditReward: number;
+  attribute: string;
+  classId: string;
+  tags: string;
+  notes: string;
+  deadline: string;
+  estimateMinutes: string;
+  recurrence: QuestInput['recurrence'];
+  subtasks: { id: string; title: string; done: boolean }[];
+}
+
+function defaults(quest: Quest | undefined): FormValues {
+  if (!quest) {
+    const xp = suggestXp('normal', null);
+    return {
+      title: '',
+      description: '',
+      category: '',
+      type: 'side',
+      difficulty: 'normal',
+      priority: 'medium',
+      status: 'available',
+      xpReward: xp,
+      creditReward: suggestCredits(xp),
+      attribute: '',
+      classId: '',
+      tags: '',
+      notes: '',
+      deadline: '',
+      estimateMinutes: '',
+      recurrence: 'none',
+      subtasks: [],
+    };
+  }
+  return {
+    title: quest.title,
+    description: quest.description,
+    category: quest.category,
+    type: quest.type,
+    difficulty: quest.difficulty,
+    priority: quest.priority,
+    status: quest.status === 'completed' ? 'available' : quest.status,
+    xpReward: quest.xpReward,
+    creditReward: quest.creditReward,
+    attribute: quest.attribute ?? '',
+    classId: quest.classId ?? '',
+    tags: quest.tags.join(', '),
+    notes: quest.notes,
+    deadline: toLocalInput(quest.deadline),
+    estimateMinutes: quest.estimateMinutes === null ? '' : String(quest.estimateMinutes),
+    recurrence: quest.recurrence,
+    subtasks: quest.subtasks,
+  };
+}
+
+function parseEstimate(value: string): number | null {
+  const minutes = Number.parseInt(value, 10);
+  return Number.isFinite(minutes) && minutes > 0 ? minutes : null;
+}
+
+function toInput(values: FormValues): QuestInput {
+  return {
+    title: values.title,
+    description: values.description,
+    category: values.category,
+    type: values.type,
+    difficulty: values.difficulty,
+    priority: values.priority,
+    status: values.status,
+    xpReward: Number.isFinite(values.xpReward) ? values.xpReward : -1,
+    creditReward: Number.isFinite(values.creditReward) ? values.creditReward : -1,
+    attribute: values.attribute || null,
+    classId: values.classId || null,
+    tags: [
+      ...new Set(
+        values.tags
+          .split(',')
+          .map((tag) => tag.trim().replace(/^#/, ''))
+          .filter(Boolean),
+      ),
+    ],
+    notes: values.notes,
+    deadline: fromLocalInput(values.deadline),
+    estimateMinutes: parseEstimate(values.estimateMinutes),
+    recurrence: values.recurrence,
+    subtasks: values.subtasks
+      .map((subtask) => ({ ...subtask, title: subtask.title.trim() }))
+      .filter((subtask) => subtask.title.length > 0),
+  };
+}
+
+function QuestForm({ quest, onDone }: { quest: Quest | undefined; onDone: () => void }) {
+  const { t } = useTranslation();
+  const actions = useActions();
+  const classes = useClasses();
+  const isEdit = quest !== undefined;
+  const rewardTouched = useRef(isEdit);
+
+  const {
+    register,
+    control,
+    handleSubmit,
+    setValue,
+    setError,
+    watch,
+    getValues,
+    formState: { errors },
+  } = useForm<FormValues>({ defaultValues: defaults(quest) });
+  const subtasks = useFieldArray({ control, name: 'subtasks' });
+
+  const difficulty = watch('difficulty');
+  const estimate = watch('estimateMinutes');
+  const range = REWARD_RANGES[difficulty];
+
+  const applySuggestion = (): void => {
+    const xp = suggestXp(getValues('difficulty'), parseEstimate(getValues('estimateMinutes')));
+    setValue('xpReward', xp);
+    setValue('creditReward', suggestCredits(xp));
+  };
+
+  // While creating, rewards follow difficulty and estimate until the user edits them.
+  useEffect(() => {
+    if (rewardTouched.current) return;
+    const xp = suggestXp(difficulty, parseEstimate(estimate));
+    setValue('xpReward', xp);
+    setValue('creditReward', suggestCredits(xp));
+  }, [difficulty, estimate, setValue]);
+
+  const submit = handleSubmit(async (values) => {
+    const parsed = questInputSchema.safeParse(toInput(values));
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues) {
+        const field = issue.path[0];
+        if (typeof field === 'string') {
+          setError(field as keyof FormValues, { message: t('quests.form.invalid') });
+        }
+      }
+      return;
+    }
+    const saved = isEdit
+      ? await actions.updateQuest(quest.id, parsed.data)
+      : await actions.createQuest(parsed.data);
+    if (saved) onDone();
+  });
+
+  const markTouched = (): void => {
+    rewardTouched.current = true;
+  };
+
+  return (
+    <form
+      id="quest-form"
+      onSubmit={(event) => void submit(event)}
+      noValidate
+      className="grid gap-4"
+    >
+      <Field label={t('quests.form.title')} htmlFor="quest-title" error={errors.title?.message}>
+        <Input
+          id="quest-title"
+          autoFocus
+          autoComplete="off"
+          maxLength={120}
+          placeholder={t('quests.form.titlePlaceholder')}
+          aria-invalid={errors.title ? true : undefined}
+          {...register('title', {
+            validate: (value) => value.trim().length > 0 || t('quests.form.titleRequired'),
+          })}
+        />
+      </Field>
+
+      <Field label={t('quests.form.description')} htmlFor="quest-description">
+        <Textarea id="quest-description" maxLength={2000} rows={2} {...register('description')} />
+      </Field>
+
+      <div className="grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-x-4">
+        <Field label={t('quests.form.type')} htmlFor="quest-type">
+          <Select
+            id="quest-type"
+            {...register('type', {
+              onChange: (event: { target: { value: string } }) => {
+                if (isEdit) return;
+                const type = event.target.value;
+                setValue(
+                  'recurrence',
+                  type === 'daily' || type === 'weekly' || type === 'monthly' ? type : 'none',
+                );
+              },
+            })}
+          >
+            {QUEST_TYPES.map((type) => (
+              <option key={type} value={type}>
+                {t(`quest.type.${type}`)}
+              </option>
+            ))}
+          </Select>
+        </Field>
+        <Field label={t('quests.form.recurrence')} htmlFor="quest-recurrence">
+          <Select id="quest-recurrence" {...register('recurrence')}>
+            {RECURRENCES.map((recurrence) => (
+              <option key={recurrence} value={recurrence}>
+                {t(`quest.recurrence.${recurrence}`)}
+              </option>
+            ))}
+          </Select>
+        </Field>
+        <Field label={t('quests.form.difficulty')} htmlFor="quest-difficulty">
+          <Select id="quest-difficulty" {...register('difficulty')}>
+            {DIFFICULTIES.map((item) => (
+              <option key={item} value={item}>
+                {t(`quest.difficulty.${item}`)}
+              </option>
+            ))}
+          </Select>
+        </Field>
+        <Field label={t('quests.form.priority')} htmlFor="quest-priority">
+          <Select id="quest-priority" {...register('priority')}>
+            {PRIORITIES.map((item) => (
+              <option key={item} value={item}>
+                {t(`quest.priority.${item}`)}
+              </option>
+            ))}
+          </Select>
+        </Field>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label={t('quests.form.estimate')} htmlFor="quest-estimate">
+          <Input
+            id="quest-estimate"
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={1440}
+            placeholder="60"
+            {...register('estimateMinutes')}
+          />
+        </Field>
+        <Field label={t('quests.form.deadline')} htmlFor="quest-deadline">
+          <Input id="quest-deadline" type="datetime-local" {...register('deadline')} />
+        </Field>
+      </div>
+
+      <fieldset className="rounded-[var(--sys-radius)] border border-line p-3">
+        <legend className="px-1 text-sm text-muted">{t('quests.form.reward')}</legend>
+        <div className="grid grid-cols-2 gap-3">
+          <Field
+            label="XP"
+            htmlFor="quest-xp"
+            error={errors.xpReward?.message}
+            hint={t('quests.form.rewardRange', { min: range.min, max: range.max })}
+          >
+            <Input
+              id="quest-xp"
+              type="number"
+              inputMode="numeric"
+              min={0}
+              max={5000}
+              aria-invalid={errors.xpReward ? true : undefined}
+              {...register('xpReward', { valueAsNumber: true, onChange: markTouched })}
+            />
+          </Field>
+          <Field
+            label="System Credits"
+            htmlFor="quest-credits"
+            error={errors.creditReward?.message}
+          >
+            <Input
+              id="quest-credits"
+              type="number"
+              inputMode="numeric"
+              min={0}
+              max={1000}
+              aria-invalid={errors.creditReward ? true : undefined}
+              {...register('creditReward', { valueAsNumber: true, onChange: markTouched })}
+            />
+          </Field>
+        </div>
+        <Button variant="ghost" size="sm" className="mt-2 -ml-2" onClick={applySuggestion}>
+          <Sparkles className="h-4 w-4" aria-hidden="true" />
+          {t('quests.form.suggestReward')}
+        </Button>
+      </fieldset>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label={t('quests.form.category')} htmlFor="quest-category">
+          <Input id="quest-category" maxLength={40} placeholder="SAT" {...register('category')} />
+        </Field>
+        <Field label={t('quests.form.status')} htmlFor="quest-status">
+          <Select
+            id="quest-status"
+            disabled={quest?.status === 'completed'}
+            {...register('status')}
+          >
+            {EDITABLE_STATUSES.map((status) => (
+              <option key={status} value={status}>
+                {t(`quest.status.${status}`)}
+              </option>
+            ))}
+          </Select>
+        </Field>
+        <Field
+          label={t('quests.form.attribute')}
+          htmlFor="quest-attribute"
+          hint={t('quests.form.attributeHint')}
+        >
+          <Select id="quest-attribute" {...register('attribute')}>
+            <option value="">{t('common.none')}</option>
+            {ATTRIBUTES.map((attribute) => (
+              <option key={attribute} value={attribute}>
+                {t(`attribute.${attribute}`)}
+              </option>
+            ))}
+          </Select>
+        </Field>
+        <Field label={t('quests.form.class')} htmlFor="quest-class">
+          <Select id="quest-class" {...register('classId')}>
+            <option value="">{t('common.none')}</option>
+            {classes.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.name}
+              </option>
+            ))}
+          </Select>
+        </Field>
+      </div>
+
+      <fieldset>
+        <legend className="mb-1.5 text-sm text-muted">{t('quests.form.subtasks')}</legend>
+        <ul className="flex flex-col gap-2">
+          {subtasks.fields.map((subtask, index) => (
+            <li key={subtask.id} className="flex items-center gap-2">
+              <Input
+                aria-label={t('quests.form.subtaskLabel', { number: index + 1 })}
+                maxLength={160}
+                {...register(`subtasks.${index}.title`)}
+              />
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label={t('quests.form.removeSubtask', { number: index + 1 })}
+                onClick={() => subtasks.remove(index)}
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            </li>
+          ))}
+        </ul>
+        <Button
+          variant="ghost"
+          size="sm"
+          className="mt-1 -ml-2"
+          disabled={subtasks.fields.length >= 50}
+          onClick={() => subtasks.append({ id: crypto.randomUUID(), title: '', done: false })}
+        >
+          <Plus className="h-4 w-4" aria-hidden="true" />
+          {t('quests.form.addSubtask')}
+        </Button>
+      </fieldset>
+
+      <Field
+        label={t('quests.form.tags')}
+        htmlFor="quest-tags"
+        hint={t('quests.form.tagsHint')}
+        error={errors.tags?.message}
+      >
+        <Input id="quest-tags" placeholder="math, sat" {...register('tags')} />
+      </Field>
+
+      <Field label={t('quests.form.notes')} htmlFor="quest-notes">
+        <Textarea id="quest-notes" maxLength={5000} rows={2} {...register('notes')} />
+      </Field>
+    </form>
+  );
+}
+
+/** Global create/edit quest window, opened from anywhere through the UI store. */
+export function QuestEditor() {
+  const { t } = useTranslation();
+  const editor = useUi((state) => state.questEditor);
+  const close = useUi((state) => state.closeQuestEditor);
+  const quests = useQuests();
+  const quest = editor?.questId ? quests.find((item) => item.id === editor.questId) : undefined;
+  const isEdit = quest !== undefined;
+
+  return (
+    <Dialog
+      open={editor !== null}
+      onOpenChange={(open) => !open && close()}
+      title={t(isEdit ? 'quests.editTitle' : 'quests.new')}
+      size="md"
+      footer={
+        <>
+          <Button variant="ghost" onClick={close}>
+            {t('common.cancel')}
+          </Button>
+          <Button variant="primary" type="submit" form="quest-form">
+            {t(isEdit ? 'common.save' : 'quests.create')}
+          </Button>
+        </>
+      }
+    >
+      {editor && <QuestForm key={editor.questId ?? 'new'} quest={quest} onDone={close} />}
+    </Dialog>
+  );
+}

@@ -1,0 +1,176 @@
+import type { AppSettings } from '@system/core';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
+import { HashRouter, Navigate, Route, Routes } from 'react-router';
+import { useSettings } from '@/data/queries';
+import { Onboarding } from '@/features/onboarding/Onboarding';
+import i18n from '@/i18n';
+import { Shell } from '@/shell/Shell';
+import { applyTheme, themeById } from '@/theme/themes';
+import { LevelUpOverlay } from '@/ui/LevelUpOverlay';
+import { BrandMark } from '@/ui/Sigils';
+import { Toasts } from '@/ui/Toasts';
+import { SECTIONS } from './sections';
+import { loadServices, ServicesContext, type Services } from './services';
+
+const DashboardPage = lazy(() =>
+  import('@/features/dashboard/DashboardPage').then((module) => ({
+    default: module.DashboardPage,
+  })),
+);
+const ProfilePage = lazy(() =>
+  import('@/features/profile/ProfilePage').then((module) => ({ default: module.ProfilePage })),
+);
+const QuestsPage = lazy(() =>
+  import('@/features/quests/QuestsPage').then((module) => ({ default: module.QuestsPage })),
+);
+const SettingsPage = lazy(() =>
+  import('@/features/settings/SettingsPage').then((module) => ({ default: module.SettingsPage })),
+);
+const LockedPage = lazy(() =>
+  import('@/features/locked/LockedPage').then((module) => ({ default: module.LockedPage })),
+);
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      // Local data: it only changes through our own actions (which invalidate), or in
+      // another tab (picked up when this one regains focus).
+      staleTime: Number.POSITIVE_INFINITY,
+      refetchOnWindowFocus: 'always',
+      retry: false,
+    },
+  },
+});
+
+function Splash({ message }: { message?: string }) {
+  return (
+    <div className="flex min-h-dvh flex-col items-center justify-center gap-5 px-6 text-center">
+      <BrandMark size={56} />
+      {message ? (
+        <p role="alert" className="max-w-md text-muted">
+          {message}
+        </p>
+      ) : (
+        <p className="anim-pulse font-display tracking-[0.22em] text-muted">SYSTEM</p>
+      )}
+    </div>
+  );
+}
+
+class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  override state = { failed: false };
+
+  static getDerivedStateFromError(): { failed: boolean } {
+    return { failed: true };
+  }
+
+  override componentDidCatch(error: unknown): void {
+    console.error(error);
+  }
+
+  override render(): ReactNode {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <div className="flex min-h-dvh flex-col items-center justify-center gap-4 px-6 text-center">
+        <BrandMark size={56} />
+        <p className="font-display text-xl">{i18n.t('error.title')}</p>
+        <p className="max-w-md text-muted">{i18n.t('error.body')}</p>
+        <button
+          type="button"
+          className="h-11 rounded-lg bg-primary px-4 font-semibold text-on-primary"
+          onClick={() => window.location.reload()}
+        >
+          {i18n.t('error.reload')}
+        </button>
+      </div>
+    );
+  }
+}
+
+/** Mirrors saved settings onto the document: theme, language, motion. */
+function useApplySettings(settings: AppSettings): void {
+  useEffect(() => {
+    applyTheme(themeById(settings.themeId));
+  }, [settings.themeId]);
+
+  useEffect(() => {
+    document.documentElement.lang = settings.language;
+    if (i18n.language !== settings.language) void i18n.changeLanguage(settings.language);
+  }, [settings.language]);
+
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const apply = (): void => {
+      document.documentElement.dataset.motion =
+        settings.motion === 'full' && query.matches ? 'reduced' : settings.motion;
+    };
+    apply();
+    query.addEventListener('change', apply);
+    return () => query.removeEventListener('change', apply);
+  }, [settings.motion]);
+}
+
+function Root() {
+  const settings = useSettings();
+  useApplySettings(settings);
+
+  if (!settings.onboardingCompleted) return <Onboarding />;
+
+  return (
+    <HashRouter>
+      <Routes>
+        <Route element={<Shell />}>
+          <Route index element={<DashboardPage />} />
+          <Route path="profile" element={<ProfilePage />} />
+          <Route path="quests" element={<QuestsPage />} />
+          <Route path="settings" element={<SettingsPage />} />
+          {SECTIONS.filter((section) => section.phase !== null).map((section) => (
+            <Route
+              key={section.id}
+              path={section.path.slice(1)}
+              element={<LockedPage section={section} />}
+            />
+          ))}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </HashRouter>
+  );
+}
+
+export function App() {
+  const [services, setServices] = useState<Services | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    loadServices().then(
+      (loaded) => active && setServices(loaded),
+      (error: unknown) => {
+        console.error(error);
+        if (active) setFailed(true);
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (failed) return <Splash message={i18n.t('error.storage')} />;
+  if (!services) return <Splash />;
+
+  return (
+    <ErrorBoundary>
+      <ServicesContext.Provider value={services}>
+        <QueryClientProvider client={queryClient}>
+          <Suspense fallback={<Splash />}>
+            <Root />
+          </Suspense>
+          <Toasts />
+          <LevelUpOverlay />
+        </QueryClientProvider>
+      </ServicesContext.Provider>
+    </ErrorBoundary>
+  );
+}

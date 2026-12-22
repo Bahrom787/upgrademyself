@@ -1,0 +1,380 @@
+{
+  "common": {
+    "add": "Add",
+    "back": "Back",
+    "cancel": "Cancel",
+    "close": "Close",
+    "delete": "Delete",
+    "done": "Done",
+    "next": "Next",
+    "none": "None",
+    "save": "Save",
+    "showMore": "Show more",
+    "skipToContent": "Skip to content",
+    "undo": "Undo"
+  },
+  "nav": {
+    "mainMenu": "Main menu",
+    "allSections": "All sections",
+    "more": "More",
+    "customize": "Customize menu",
+    "collapse": "Collapse menu",
+    "expand": "Expand menu",
+    "moveUp": "Move “{{name}}” up",
+    "moveDown": "Move “{{name}}” down",
+    "hide": "Hide “{{name}}”",
+    "show": "Show “{{name}}”",
+    "dashboard": "Dashboard",
+    "dashboardShort": "Home",
+    "profile": "Player profile",
+    "profileShort": "Profile",
+    "quests": "Quests",
+    "skills": "Skill tree",
+    "campaigns": "Campaigns",
+    "goals": "Goals",
+    "habits": "Habits",
+    "calendar": "Calendar",
+    "challenges": "Challenges",
+    "bosses": "Boss battles",
+    "inventory": "Inventory",
+    "shop": "Reward shop",
+    "achievements": "Achievements",
+    "focus": "Focus mode",
+    "projects": "Projects",
+    "library": "Library",
+    "knowledge": "Knowledge base",
+    "journal": "Journal",
+    "analytics": "Analytics",
+    "recovery": "Recovery mode",
+    "ai": "SYSTEM AI",
+    "notifications": "Notifications",
+    "settings": "Settings"
+  },
+  "player": {
+    "unnamed": "Player",
+    "levelFull": "Level {{level}}",
+    "levelShort": "Lv. {{level}}",
+    "xpToNext": "XP to level {{level}}",
+    "skillPoints": "Skill points",
+    "nextRank": "Rank {{rank}} at level {{level}}"
+  },
+  "rank": {
+    "description": {
+      "E": "The start of the road. The system is online.",
+      "D": "First steady results.",
+      "C": "A confident rhythm of growth.",
+      "B": "Skills are turning into mastery.",
+      "A": "High level: hard tasks are within reach.",
+      "S": "Exceptional results.",
+      "SS": "A level very few reach.",
+      "SSS": "The summit. Your next version."
+    }
+  },
+  "attribute": {
+    "knowledge": "Knowledge",
+    "logic": "Logic",
+    "creativity": "Creativity",
+    "focus": "Focus",
+    "organization": "Organization",
+    "communication": "Communication",
+    "technical": "Technical skills",
+    "wisdom": "Wisdom"
+  },
+  "quest": {
+    "type": {
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "main": "Main",
+      "side": "Side",
+      "hidden": "Hidden",
+      "project": "Project",
+      "learning": "Learning",
+      "habit": "Habit",
+      "recovery": "Recovery",
+      "challenge": "Challenge",
+      "custom": "Custom"
+    },
+    "difficulty": {
+      "easy": "Easy",
+      "normal": "Normal",
+      "hard": "Hard",
+      "expert": "Expert",
+      "legendary": "Legendary"
+    },
+    "priority": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "status": {
+      "draft": "Draft",
+      "available": "Available",
+      "in_progress": "In progress",
+      "paused": "Paused",
+      "completed": "Completed",
+      "postponed": "Postponed",
+      "archived": "Archived"
+    },
+    "recurrence": {
+      "none": "Does not repeat",
+      "daily": "Every day",
+      "weekly": "Every week",
+      "monthly": "Every month"
+    }
+  },
+  "quests": {
+    "lead": "Real tasks your character earns XP for. Missing one costs nothing.",
+    "new": "New quest",
+    "create": "Create quest",
+    "editTitle": "Edit quest",
+    "edit": "Edit “{{title}}”",
+    "delete": "Delete “{{title}}”",
+    "complete": "Complete “{{title}}”",
+    "completeShort": "Complete",
+    "undoCompletion": "Undo completion of “{{title}}”",
+    "undoCompletionShort": "Undo completion",
+    "moveTo": "Status of “{{title}}”",
+    "deadlinePassed": "deadline passed",
+    "subtaskProgress": "Subtasks done",
+    "searchPlaceholder": "Search by title, category or tag",
+    "scope": {
+      "active": "Active",
+      "completed": "Completed",
+      "draft": "Drafts",
+      "archived": "Archive",
+      "all": "All"
+    },
+    "filter": {
+      "scope": "Which quests to show",
+      "anyType": "Any type",
+      "anyDifficulty": "Any difficulty"
+    },
+    "view": {
+      "label": "View",
+      "list": "List",
+      "board": "Board"
+    },
+    "empty": {
+      "title": "No quests yet",
+      "hint": "Create your first quest — a real task for today. Completing it earns your character XP.",
+      "action": "Create first quest"
+    },
+    "noMatches": {
+      "title": "Nothing found",
+      "hint": "Change the search or filters."
+    },
+    "deleteConfirm": {
+      "title": "Delete this quest?",
+      "body": "The quest and its completion records will be deleted. XP and credits already earned stay."
+    },
+    "form": {
+      "title": "Title",
+      "titlePlaceholder": "For example: solve 20 SAT Math problems",
+      "titleRequired": "Enter a quest title.",
+      "invalid": "Check the value of this field.",
+      "description": "Description",
+      "type": "Type",
+      "recurrence": "Repeat",
+      "difficulty": "Difficulty",
+      "priority": "Priority",
+      "estimate": "Time estimate, min",
+      "deadline": "Deadline",
+      "reward": "Reward",
+      "rewardRange": "Usually {{min}}–{{max}} XP",
+      "suggestReward": "Suggest from difficulty and time",
+      "category": "Category",
+      "status": "Status",
+      "attribute": "Attribute",
+      "attributeHint": "XP from this quest counts toward this game attribute.",
+      "class": "Class",
+      "subtasks": "Subtasks",
+      "subtaskLabel": "Subtask {{number}}",
+      "addSubtask": "Add subtask",
+      "removeSubtask": "Remove subtask {{number}}",
+      "tags": "Tags",
+      "tagsHint": "Comma-separated, up to 12 tags.",
+      "notes": "Notes"
+    },
+    "allDone": {
+      "title": "No active quests",
+      "hint": "Create a new quest, or rest — skipping costs nothing."
+    }
+  },
+  "dashboard": {
+    "today": "Today",
+    "todayEmpty": "Nothing is scheduled for today. Repeating quests, quests in progress and quests due today appear here.",
+    "allQuests": "All quests",
+    "moreQuests_one": "{{count}} more quest",
+    "moreQuests_other": "{{count}} more quests",
+    "stats": "Quests completed",
+    "stat": {
+      "today": "today",
+      "week": "this week",
+      "total": "all time",
+      "totalXp": "total XP"
+    },
+    "recentXp": "Recent XP",
+    "recentXpEmpty": "No XP yet. Complete a quest and the record appears here.",
+    "available": "Available quests"
+  },
+  "profile": {
+    "lead": "The character is you. Everything here reflects what you did in real life.",
+    "identity": "Character",
+    "name": "Name",
+    "nickname": "Nickname",
+    "title": "Title",
+    "titleHint": "A free-form line under your name. Titles earned from achievements come later.",
+    "avatar": "Avatar",
+    "avatarOption": "Avatar {{number}}",
+    "save": "Save profile",
+    "saved": "Profile saved",
+    "classes": "Classes",
+    "classesHint": "Pick one or several. The star marks your primary class; a class grows from quests linked to it.",
+    "primaryClass": "Primary class",
+    "makePrimary": "Make “{{name}}” the primary class",
+    "makePrimaryShort": "Make primary",
+    "deleteClass": "Delete class “{{name}}”",
+    "customClassPlaceholder": "Custom class",
+    "attributes": "Attributes",
+    "attributesHint": "Game stats of completed quests: one point per 50 XP in an attribute. They are not a rating of your personality, ability or health.",
+    "history": "XP history",
+    "stat": {
+      "quests": "quests completed",
+      "totalXp": "total XP",
+      "credits": "System Credits",
+      "skillPoints": "skill points"
+    }
+  },
+  "ledger": {
+    "source": {
+      "quest": "Quest",
+      "manual": "Manual award",
+      "reversal": "Award reversed"
+    },
+    "reversed": "reversed",
+    "undo": "Undo the award for “{{title}}”"
+  },
+  "levelUp": {
+    "reached": "Level {{from}} → {{to}}",
+    "skillPoints_one": "+{{count}} skill point",
+    "skillPoints_other": "+{{count}} skill points",
+    "newRank": "New rank:",
+    "continue": "Continue"
+  },
+  "toast": {
+    "questCompleted": "QUEST COMPLETED",
+    "completionUndone": "Completion undone",
+    "alreadyCompleted": "This quest is already completed for this period",
+    "questDeleted": "Quest deleted",
+    "backupSaved": "Backup saved",
+    "backupRestored": "Data restored from backup",
+    "error": "The action failed",
+    "errorBody": "Nothing was changed. Try again."
+  },
+  "settings": {
+    "lead": "All settings are saved on this device.",
+    "saved": "Settings saved",
+    "general": "Language and time",
+    "language": "Language",
+    "timeZone": "Time zone",
+    "timeZoneHint": "Decides when a new day starts for daily quests.",
+    "theme": "Theme",
+    "motionAndSound": "Animation and sound",
+    "motion": {
+      "label": "Animation",
+      "hint": "If your system asks for reduced motion, animations are shortened automatically.",
+      "full": "Full",
+      "reduced": "Reduced",
+      "off": "Off"
+    },
+    "sound": {
+      "enabled": "Sound effects",
+      "volume": "Volume"
+    },
+    "progression": {
+      "title": "XP formula",
+      "hint": "XP to reach the next level: round(base × level^exponent). Your level is recalculated from total XP; the XP itself does not change.",
+      "base": "Base",
+      "exponent": "Exponent",
+      "skillPoints": "Skill points per level",
+      "preview": "XP needed between levels",
+      "invalid": "Base: 1 to 1,000,000. Exponent: 0 to 3. Points: a whole number from 0 to 100.",
+      "reset": "Restore defaults"
+    },
+    "data": {
+      "title": "Data",
+      "hint": "Your data lives only in this browser. Keep a backup: clearing browser data deletes the profile too.",
+      "export": "Save backup",
+      "import": "Restore from backup",
+      "wipe": "Delete all data",
+      "summary": {
+        "quests": "Quests",
+        "completions": "Completions",
+        "xp": "XP records",
+        "classes": "Classes",
+        "exportedAt": "Backup date"
+      },
+      "importConfirm": {
+        "title": "Replace current data?",
+        "body": "All data on this device will be replaced by the backup. Your current data is downloaded as a separate file first.",
+        "action": "Replace data"
+      },
+      "wipeConfirm": {
+        "title": "Delete all data?",
+        "body": "Profile, quests, XP and settings will be removed from this device. Save a backup first if you still need them.",
+        "check": "I understand the data cannot be recovered without a backup.",
+        "action": "Delete everything"
+      },
+      "error": {
+        "tooLarge": "This file is too large to be a backup.",
+        "not-a-snapshot": "This is not a SYSTEM backup file.",
+        "newer-version": "This backup was made by a newer version of the app. Update the app and try again.",
+        "invalid-records": "The file contains damaged records. Nothing was changed.",
+        "checksum-mismatch": "The file was modified or damaged: the checksum does not match. Nothing was changed."
+      }
+    }
+  },
+  "storage": {
+    "memoryWarning": "The browser denied persistent storage. Data will be lost when the tab closes — leave private mode or save a backup."
+  },
+  "onboarding": {
+    "step": "Step {{current}} of {{total}}",
+    "skip": "Skip setup",
+    "toDashboard": "Go to dashboard",
+    "firstQuest": "Create first quest",
+    "identity": {
+      "title": "Profile creation",
+      "lead": "What should the character be called? You can change everything later."
+    },
+    "classes": {
+      "title": "Character classes"
+    },
+    "theme": {
+      "title": "Appearance",
+      "lead": "The theme applies immediately. More options are in Settings."
+    },
+    "ready": {
+      "title": "SYSTEM READY",
+      "lead": "Profile created, level 1. Only completed real tasks give XP — start with one for today."
+    }
+  },
+  "locked": {
+    "body": "This section opens in phase {{phase}} — “{{name}}”.",
+    "note": "It is part of the architecture and roadmap but not built yet. There are no stubs or demo data here.",
+    "back": "Back to dashboard",
+    "phase": {
+      "2": "RPG core",
+      "3": "Life management",
+      "4": "SYSTEM AI",
+      "5": "Advanced RPG features"
+    }
+  },
+  "error": {
+    "title": "Something went wrong",
+    "body": "This screen could not be shown. Your data is safe — reload the app.",
+    "reload": "Reload",
+    "storage": "Local storage could not be opened. Reload the page; if that does not help, check that the browser is allowed to store data."
+  }
+}
