@@ -10,4 +10,7 @@ export * from './progression/ledger';
 export * from './progression/stats';
 export * from './quests/rewards';
 export * from './quests/service';
+export * from './skills/progress';
+export * from './skills/catalog';
+export * from './skills/service';
 export { MemoryStorage } from './storage/memory';

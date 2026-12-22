@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { Outlet, useLocation } from 'react-router';
 import { useServices } from '@/app/services';
 import { QuestEditor } from '@/features/quests/QuestEditor';
+import { SkillDetail } from '@/features/skills/SkillDetail';
+import { SkillEditor } from '@/features/skills/SkillEditor';
 import { Skeleton } from '@/ui/Panel';
 import { BottomNav, MobileTopBar } from './MobileNav';
 import { Sidebar } from './Sidebar';
@@ -58,6 +60,8 @@ export function Shell() {
       </div>
       <BottomNav />
       <QuestEditor />
+      <SkillDetail />
+      <SkillEditor />
     </div>
   );
 }

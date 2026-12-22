@@ -1,6 +1,7 @@
 import {
   BUILT_IN_CLASSES,
   builtInClassId,
+  buildSkillViews,
   deriveLedgerStats,
   getSettings,
   periodKey,
@@ -13,6 +14,8 @@ import {
   type PlayerSnapshot,
   type Quest,
   type QuestCompletion,
+  type Skill,
+  type SkillView,
   type XpTransaction,
 } from '@system/core';
 import { useSuspenseQuery } from '@tanstack/react-query';
@@ -28,6 +31,7 @@ export const queryKeys = {
   quests: ['quests'],
   completions: ['completions'],
   xpLedger: ['xpLedger'],
+  skills: ['skills'],
 } as const;
 
 export function useSettings(): AppSettings {
@@ -120,4 +124,19 @@ export function useActiveCompletions(now: Date): Map<string, QuestCompletion> {
     }
     return result;
   }, [quests, completions, timeZone, now]);
+}
+
+export function useSkills(): Skill[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.skills,
+    queryFn: () => storage.getAll('skills'),
+  }).data;
+}
+
+/** Skills with their level, XP and lock state, derived from the XP ledger. */
+export function useSkillViews(): SkillView[] {
+  const skills = useSkills();
+  const ledger = useXpLedger();
+  return useMemo(() => buildSkillViews(skills, ledger), [skills, ledger]);
 }

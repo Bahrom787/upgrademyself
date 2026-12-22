@@ -195,7 +195,11 @@
       "removeSubtask": "{{number}}-kichik vazifani oʻchirish",
       "tags": "Teglar",
       "tagsHint": "Vergul bilan, 12 tagacha.",
-      "notes": "Eslatmalar"
+      "notes": "Eslatmalar",
+      "skills": "Koʻnikmalar",
+      "skillsHint": "Kvest tajribasi tanlangan koʻnikmalar orasida teng boʻlinadi. Qahramon tajribasi oʻzgarmaydi.",
+      "addSkill": "Koʻnikma qoʻshish…",
+      "removeSkill": "“{{name}}” koʻnikmasini olib tashlash"
     },
     "allDone": {
       "title": "Faol kvestlar yoʻq",
@@ -245,6 +249,13 @@
       "totalXp": "jami XP",
       "credits": "System Credits",
       "skillPoints": "koʻnikma ochkolari"
+    },
+    "classProgress": {
+      "title": "Sinflar rivoji",
+      "empty": "Yuqorida kamida bitta sinf tanlang — uning rivoji shu yerda chiqadi.",
+      "skills": "Koʻnikmalar",
+      "useTitle": "Qahramon unvoni qilish",
+      "nextTitle": "“{{title}}” — {{level}}-darajada"
     }
   },
   "ledger": {
@@ -271,7 +282,9 @@
     "backupSaved": "Zaxira nusxa saqlandi",
     "backupRestored": "Maʼlumotlar nusxadan tiklandi",
     "error": "Amal bajarilmadi",
-    "errorBody": "Hech narsa oʻzgarmadi. Qayta urinib koʻring."
+    "errorBody": "Hech narsa oʻzgarmadi. Qayta urinib koʻring.",
+    "skillUp": "SKILL UP",
+    "skillUpBody": "{{name}} — {{level}}-daraja"
   },
   "settings": {
     "lead": "Barcha sozlamalar shu qurilmada saqlanadi.",
@@ -376,5 +389,92 @@
     "body": "Ekranni koʻrsatib boʻlmadi. Maʼlumotlar saqlangan — ilovani qayta yuklang.",
     "reload": "Qayta yuklash",
     "storage": "Mahalliy xotirani ochib boʻlmadi. Sahifani qayta yuklang; yordam bermasa, brauzerda maʼlumot saqlash taqiqlanmaganini tekshiring."
+  },
+  "skills": {
+    "lead": "Rivojlantirayotgan narsalaringiz xaritasi. Koʻnikma unga bogʻlangan kvestlar hisobiga oʻsadi.",
+    "summary": "Koʻnikmalar: {{total}}, rivojlanayotgani: {{started}}.",
+    "new": "Yangi koʻnikma",
+    "create": "Koʻnikma yaratish",
+    "editTitle": "Koʻnikmani tahrirlash",
+    "edit": "Oʻzgartirish",
+    "deleted": "Koʻnikma oʻchirildi",
+    "deleteConfirm": "Koʻnikma oʻchirilsinmi? Qahramonning olgan tajribasi saqlanadi.",
+    "search": "Koʻnikma qidirish",
+    "anyCategory": "Barcha turkumlar",
+    "view": {
+      "map": "Xarita",
+      "list": "Roʻyxat"
+    },
+    "export": "Daraxtni faylga saqlash",
+    "import": {
+      "action": "Daraxtni fayldan yuklash",
+      "invalid": "Bu SYSTEM koʻnikmalar daraxti fayli emas.",
+      "done_one": "{{count}} ta koʻnikma qoʻshildi",
+      "done_other": "{{count}} ta koʻnikma qoʻshildi",
+      "skipped_one": "{{count}} tasi xaritada bor edi va oʻtkazib yuborildi",
+      "skipped_other": "{{count}} tasi xaritada bor edi va oʻtkazib yuborildi"
+    },
+    "empty": {
+      "title": "Hozircha koʻnikmalar yoʻq",
+      "hint": "Boshlangʻich toʻplamni qoʻshing — dasturlash, taʼlim, karate, shaxsiy rivojlanish — yoki oʻz koʻnikmalaringizni yarating. Hammasini qayta nomlash, bogʻlash va oʻchirish mumkin."
+    },
+    "starter": {
+      "open": "Boshlangʻich toʻplam",
+      "title": "Boshlangʻich koʻnikmalar toʻplami",
+      "body": "Turkumlarni tanlang. Mavjud koʻnikmalar oʻzgarmaydi.",
+      "action": "Koʻnikmalarni qoʻshish",
+      "added_one": "{{count}} ta koʻnikma qoʻshildi",
+      "added_other": "{{count}} ta koʻnikma qoʻshildi"
+    },
+    "category": {
+      "programming": "Dasturlash",
+      "education": "Taʼlim",
+      "karate": "Karate",
+      "personal": "Shaxsiy rivojlanish"
+    },
+    "state": {
+      "locked": "Yopiq",
+      "available": "Mavjud",
+      "active": "Rivojlanmoqda"
+    },
+    "lockedNote": "Avval quyidagi koʻnikmalarni oʻzlashtirish tavsiya etiladi. Bu taqiq emas, maslahat: koʻnikmaga kvest bogʻlab bajarsangiz, tajriba hisobga olinadi.",
+    "links": "Bogʻlanishlar",
+    "requires": "Talab qiladi:",
+    "requirementMet": "bajarilgan",
+    "requirementUnmet": "1-daraja kerak",
+    "partOf": "Tarkibida:",
+    "includes": "Oʻz ichiga oladi:",
+    "quests": "Kvestlar",
+    "newQuest": "Koʻnikma uchun kvest",
+    "noQuests": "Bu koʻnikmaga hali kvest bogʻlanmagan.",
+    "history": "Rivojlanish tarixi",
+    "noHistory": "Hozircha tajriba yoʻq. Koʻnikmaga bogʻlangan kvestni bajaring.",
+    "map": {
+      "label": "Koʻnikmalar xaritasi",
+      "hint": "Koʻnikmalarni suring, gʻildirak yoki tugmalar bilan kattalashtiring. Talab belgilash uchun bir koʻnikmaning oʻng nuqtasidan boshqasining chap nuqtasiga torting; chiziqni olib tashlash uchun uni tanlab Delete tugmasini bosing."
+    },
+    "cycle": {
+      "title": "Bogʻlanish yaratilmadi",
+      "body": "Koʻnikmalar bir-birini aylana boʻylab talab qila olmaydi."
+    },
+    "form": {
+      "name": "Nomi",
+      "nameRequired": "Koʻnikma nomini kiriting.",
+      "categoryRequired": "Turkumni kiriting.",
+      "description": "Tavsif",
+      "category": "Turkum",
+      "categoryHint": "Roʻyxatdan tanlang yoki oʻzingiznikini yozing.",
+      "parent": "Qaysi koʻnikma tarkibida",
+      "parentHint": "Bu koʻnikma kiradigan kengroq koʻnikma.",
+      "prerequisites": "Talablar",
+      "prerequisitesHint": "Avval oʻzlashtirish kerak boʻlgan koʻnikmalar. Ungacha bu koʻnikma yopiq koʻrinadi.",
+      "noOtherSkills": "Hozircha boshqa koʻnikmalar yoʻq."
+    }
+  },
+  "classTitle": {
+    "novice": "{{name}}: yangi boshlovchi",
+    "adept": "{{name}}: adept",
+    "expert": "{{name}}: ekspert",
+    "master": "{{name}}: usta"
   }
 }

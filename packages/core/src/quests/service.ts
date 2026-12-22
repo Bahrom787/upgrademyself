@@ -23,6 +23,7 @@ import {
   type XpChange,
 } from '../progression/ledger';
 import { getSettings } from '../settings';
+import { deriveSkillXp, skillProgress } from '../skills/progress';
 import { newId, periodKey } from '../time';
 
 export class QuestNotFoundError extends Error {
@@ -135,6 +136,14 @@ export function isDoneNow(quest: Quest, now: Date, timeZone: string): boolean {
   return quest.lastCompletedPeriod === periodKey(quest.recurrence, now, timeZone);
 }
 
+export interface SkillChange {
+  skillId: string;
+  name: string;
+  xpGained: number;
+  levelBefore: number;
+  levelAfter: number;
+}
+
 export interface CompletionResult {
   /** `duplicate`: the quest was already completed for this period — nothing was granted. */
   outcome: 'completed' | 'duplicate';
@@ -142,6 +151,8 @@ export interface CompletionResult {
   completion: QuestCompletion;
   xp: XpChange | null;
   credits: number;
+  /** What each linked skill gained. Empty for duplicates and quests without skills. */
+  skills: SkillChange[];
 }
 
 export async function completeQuest(
@@ -159,11 +170,25 @@ export async function completeQuest(
 
     const [existing] = await tx.findBy('questCompletions', 'activeKey', activeKey);
     if (existing) {
-      return { outcome: 'duplicate', quest, completion: existing, xp: null, credits: 0 };
+      return {
+        outcome: 'duplicate',
+        quest,
+        completion: existing,
+        xp: null,
+        credits: 0,
+        skills: [],
+      };
     }
 
     const completionId = newId();
     const iso = now.toISOString();
+
+    // Only skills that still exist receive XP.
+    const linkedSkills = (
+      await Promise.all((quest.skillIds ?? []).map((id) => tx.get('skills', id)))
+    ).filter((skill) => skill !== undefined);
+    const skillXpBefore =
+      linkedSkills.length > 0 ? deriveSkillXp(await tx.getAll('xpTransactions')) : {};
 
     const xp = await awardXp(tx, {
       amount: quest.xpReward,
@@ -172,8 +197,21 @@ export async function completeQuest(
       idempotencyKey: `quest-completion:${completionId}`,
       attribute: quest.attribute,
       classId: quest.classId,
+      skillIds: linkedSkills.map((skill) => skill.id),
       note: quest.title,
       now,
+    });
+
+    const share = linkedSkills.length > 0 ? quest.xpReward / linkedSkills.length : 0;
+    const skills: SkillChange[] = linkedSkills.map((skill) => {
+      const before = skillXpBefore[skill.id] ?? 0;
+      return {
+        skillId: skill.id,
+        name: skill.name,
+        xpGained: share,
+        levelBefore: skillProgress(before).level,
+        levelAfter: skillProgress(before + share).level,
+      };
     });
 
     let currencyTransactionId: string | null = null;
@@ -218,6 +256,7 @@ export async function completeQuest(
       completion,
       xp,
       credits: quest.creditReward,
+      skills,
     };
   });
 }

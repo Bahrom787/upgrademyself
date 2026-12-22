@@ -18,6 +18,7 @@ import { Field, Input } from '@/ui/Field';
 import { PageHeader, Panel, PanelTitle } from '@/ui/Panel';
 import { Avatar, LevelSigil, RankBadge } from '@/ui/Sigils';
 import { XpBar } from '@/ui/XpBar';
+import { ClassProgress } from './ClassProgress';
 import { AvatarPicker, ClassPicker } from './pickers';
 import { Radar } from './Radar';
 
@@ -184,6 +185,11 @@ export function ProfilePage() {
           </Panel>
         </div>
       </div>
+
+      <Panel className="p-5">
+        <PanelTitle>{t('profile.classProgress.title')}</PanelTitle>
+        <ClassProgress />
+      </Panel>
 
       <Panel className="p-5">
         <PanelTitle>{t('profile.attributes')}</PanelTitle>

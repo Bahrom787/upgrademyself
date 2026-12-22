@@ -195,7 +195,11 @@
       "removeSubtask": "Remove subtask {{number}}",
       "tags": "Tags",
       "tagsHint": "Comma-separated, up to 12 tags.",
-      "notes": "Notes"
+      "notes": "Notes",
+      "skills": "Skills",
+      "skillsHint": "Quest XP is shared equally between the chosen skills. Character XP is not affected.",
+      "addSkill": "Add a skill…",
+      "removeSkill": "Remove skill “{{name}}”"
     },
     "allDone": {
       "title": "No active quests",
@@ -245,6 +249,13 @@
       "totalXp": "total XP",
       "credits": "System Credits",
       "skillPoints": "skill points"
+    },
+    "classProgress": {
+      "title": "Class progression",
+      "empty": "Choose at least one class above and its progress appears here.",
+      "skills": "Skills",
+      "useTitle": "Use as character title",
+      "nextTitle": "“{{title}}” at level {{level}}"
     }
   },
   "ledger": {
@@ -271,7 +282,9 @@
     "backupSaved": "Backup saved",
     "backupRestored": "Data restored from backup",
     "error": "The action failed",
-    "errorBody": "Nothing was changed. Try again."
+    "errorBody": "Nothing was changed. Try again.",
+    "skillUp": "SKILL UP",
+    "skillUpBody": "{{name}} — level {{level}}"
   },
   "settings": {
     "lead": "All settings are saved on this device.",
@@ -376,5 +389,92 @@
     "body": "This screen could not be shown. Your data is safe — reload the app.",
     "reload": "Reload",
     "storage": "Local storage could not be opened. Reload the page; if that does not help, check that the browser is allowed to store data."
+  },
+  "skills": {
+    "lead": "A map of what you are developing. A skill grows from the quests linked to it.",
+    "summary": "Skills: {{total}}, in progress: {{started}}.",
+    "new": "New skill",
+    "create": "Create skill",
+    "editTitle": "Edit skill",
+    "edit": "Edit",
+    "deleted": "Skill deleted",
+    "deleteConfirm": "Delete this skill? Character XP already earned stays.",
+    "search": "Search skills",
+    "anyCategory": "All categories",
+    "view": {
+      "map": "Map",
+      "list": "List"
+    },
+    "export": "Save the tree to a file",
+    "import": {
+      "action": "Load a tree from a file",
+      "invalid": "This is not a SYSTEM skill tree file.",
+      "done_one": "{{count}} skill added",
+      "done_other": "{{count}} skills added",
+      "skipped_one": "{{count}} was already on the map and was skipped",
+      "skipped_other": "{{count}} were already on the map and were skipped"
+    },
+    "empty": {
+      "title": "No skills yet",
+      "hint": "Add the starter set — programming, education, karate, personal growth — or create your own skills. Everything can be renamed, rewired and deleted."
+    },
+    "starter": {
+      "open": "Starter set",
+      "title": "Starter skill set",
+      "body": "Choose categories. Skills that already exist are left unchanged.",
+      "action": "Add skills",
+      "added_one": "{{count}} skill added",
+      "added_other": "{{count}} skills added"
+    },
+    "category": {
+      "programming": "Programming",
+      "education": "Education",
+      "karate": "Karate",
+      "personal": "Personal growth"
+    },
+    "state": {
+      "locked": "Locked",
+      "available": "Available",
+      "active": "In progress"
+    },
+    "lockedNote": "The skills below are recommended first. This is a hint, not a ban: link a quest to this skill, complete it, and the XP counts.",
+    "links": "Links",
+    "requires": "Requires:",
+    "requirementMet": "met",
+    "requirementUnmet": "needs level 1",
+    "partOf": "Part of:",
+    "includes": "Includes:",
+    "quests": "Quests",
+    "newQuest": "Quest for this skill",
+    "noQuests": "No quest is linked to this skill yet.",
+    "history": "Growth history",
+    "noHistory": "No XP yet. Complete a quest linked to this skill.",
+    "map": {
+      "label": "Skill map",
+      "hint": "Drag skills, zoom with the wheel or the buttons. Drag from the right dot of one skill to the left dot of another to set a requirement; select a line and press Delete to remove it."
+    },
+    "cycle": {
+      "title": "Link not created",
+      "body": "Skills cannot require each other in a loop."
+    },
+    "form": {
+      "name": "Name",
+      "nameRequired": "Enter a skill name.",
+      "categoryRequired": "Enter a category.",
+      "description": "Description",
+      "category": "Category",
+      "categoryHint": "Pick from the list or type your own.",
+      "parent": "Part of skill",
+      "parentHint": "A broader skill this one belongs to.",
+      "prerequisites": "Requirements",
+      "prerequisitesHint": "Skills worth learning first. Until then this skill is shown as locked.",
+      "noOtherSkills": "There are no other skills yet."
+    }
+  },
+  "classTitle": {
+    "novice": "{{name}}: novice",
+    "adept": "{{name}}: adept",
+    "expert": "{{name}}: expert",
+    "master": "{{name}}: master"
   }
 }

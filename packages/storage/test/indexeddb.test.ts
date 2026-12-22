@@ -9,6 +9,7 @@ import {
   type QuestInput,
 } from '@system/core';
 import { runStorageContract } from '@system/core/testing';
+import Dexie from 'dexie';
 import { describe, expect, it } from 'vitest';
 import { deleteDatabase, IndexedDbStorage, openStorage } from '../src';
 
@@ -96,5 +97,91 @@ describe('openStorage', () => {
     const opened = await openStorage(uniqueName());
     expect(opened.kind).toBe('indexeddb');
     opened.storage.close();
+  });
+});
+
+describe('migration from schema v1', () => {
+  it('upgrades a database created by 0.1.0 without losing data', async () => {
+    const name = uniqueName();
+
+    // Recreate the version-1 database exactly as 0.1.0 defined it.
+    const legacy = new Dexie(name);
+    legacy.version(1).stores({
+      characters: 'id',
+      classes: 'id',
+      quests: 'id, status, type',
+      questCompletions: 'id, questId, xpTransactionId, &activeKey',
+      xpTransactions: 'id, createdAt, &idempotencyKey',
+      currencyTransactions: 'id, createdAt, &idempotencyKey',
+      settings: 'id',
+    });
+    await legacy.open();
+    const iso = T0.toISOString();
+    await legacy.table('characters').put({
+      id: PLAYER_ID,
+      name: 'Bahrom',
+      nickname: '',
+      avatarId: 'sigil-1',
+      title: '',
+      primaryClassId: null,
+      classIds: [],
+      totalXp: 200,
+      credits: 40,
+      skillPointsSpent: 0,
+      createdAt: iso,
+      updatedAt: iso,
+    });
+    await legacy.table('quests').put({
+      id: 'q1',
+      ...input,
+      status: 'completed',
+      lastCompletedPeriod: null,
+      completedAt: iso,
+      createdAt: iso,
+      updatedAt: iso,
+    });
+    await legacy.table('quests').put({
+      id: 'q2',
+      ...input,
+      title: 'Still open',
+      status: 'available',
+      lastCompletedPeriod: null,
+      completedAt: null,
+      createdAt: iso,
+      updatedAt: iso,
+    });
+    await legacy.table('xpTransactions').put({
+      id: 'x1',
+      amount: 200,
+      sourceKind: 'quest',
+      sourceId: 'q1',
+      idempotencyKey: 'quest-completion:c1',
+      attribute: 'technical',
+      classId: null,
+      reversesId: null,
+      reversedById: null,
+      note: input.title,
+      createdAt: iso,
+    });
+    legacy.close();
+
+    const storage = new IndexedDbStorage(name);
+    await storage.open();
+    await initializeProfile(storage, T0);
+
+    expect(await storage.get('characters', PLAYER_ID)).toMatchObject({
+      name: 'Bahrom',
+      totalXp: 200,
+    });
+    expect((await storage.get('quests', 'q1'))?.skillIds).toEqual([]);
+    expect((await storage.get('xpTransactions', 'x1'))?.skillIds).toEqual([]);
+    expect(await storage.getAll('skills')).toEqual([]);
+
+    // The new engines run on the upgraded data.
+    const done = await completeQuest(storage, 'q2', T0);
+    expect(done.outcome).toBe('completed');
+    expect((await storage.get('characters', PLAYER_ID))?.totalXp).toBe(400);
+    storage.close();
+    await deleteDatabase(name);
   });
 });

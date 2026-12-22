@@ -125,6 +125,8 @@ export const questInputSchema = z.object({
   creditReward: z.number().int().min(0).max(1000),
   attribute: z.string().max(40).nullable(),
   classId: z.string().nullable(),
+  /** Skills this quest trains. Its XP is shared equally between them. (schema v2) */
+  skillIds: z.array(z.string()).max(8).default([]),
   subtasks: z.array(subtaskSchema).max(50),
   tags: z.array(z.string().trim().min(1).max(24)).max(12),
   notes: z.string().max(5000),
@@ -132,7 +134,32 @@ export const questInputSchema = z.object({
   estimateMinutes: z.number().int().min(1).max(1440).nullable(),
   recurrence: z.enum(RECURRENCES),
 });
-export type QuestInput = z.infer<typeof questInputSchema>;
+/** Input type: fields with defaults (e.g. skillIds) may be omitted. */
+export type QuestInput = z.input<typeof questInputSchema>;
+
+// ── Skills (schema v2) ───────────────────────────────────────────────────────
+
+export const skillInputSchema = z.object({
+  name: z.string().trim().min(1).max(60),
+  description: z.string().max(500),
+  /** A built-in category id (see SKILL_CATEGORIES) or any custom label. */
+  category: z.string().trim().min(1).max(40),
+  /** Hierarchy: the broader skill this one belongs to. */
+  parentId: z.string().nullable(),
+  /** Skills recommended first. A skill stays "locked" until they reach level 1 or it earns XP. */
+  prerequisiteIds: z.array(z.string()).max(16),
+  classId: z.string().nullable(),
+  /** Position on the skill map. */
+  position: z.object({ x: z.number().finite(), y: z.number().finite() }),
+});
+export type SkillInput = z.infer<typeof skillInputSchema>;
+
+export const skillSchema = skillInputSchema.extend({
+  id: z.string().min(1),
+  createdAt: isoDateTime,
+  updatedAt: isoDateTime,
+});
+export type Skill = z.infer<typeof skillSchema>;
 
 export const questSchema = questInputSchema.extend({
   id: z.string().min(1),
@@ -186,6 +213,8 @@ export const xpTransactionSchema = z.object({
   /** Snapshot of the quest's tags at award time, so stats can be derived from the ledger alone. */
   attribute: z.string().nullable(),
   classId: z.string().nullable(),
+  /** Skills that share this amount equally. (schema v2) */
+  skillIds: z.array(z.string()).default([]),
 });
 export type XpTransaction = z.infer<typeof xpTransactionSchema>;
 
@@ -229,10 +258,11 @@ export interface Tables {
   xpTransactions: XpTransaction;
   currencyTransactions: CurrencyTransaction;
   settings: AppSettings;
+  skills: Skill;
 }
 export type TableName = keyof Tables;
 
-export const tableSchemas: { [K in TableName]: z.ZodType<Tables[K]> } = {
+export const tableSchemas: { [K in TableName]: z.ZodType<Tables[K], unknown> } = {
   characters: characterSchema,
   classes: characterClassSchema,
   quests: questSchema,
@@ -240,4 +270,5 @@ export const tableSchemas: { [K in TableName]: z.ZodType<Tables[K]> } = {
   xpTransactions: xpTransactionSchema,
   currencyTransactions: currencyTransactionSchema,
   settings: appSettingsSchema,
+  skills: skillSchema,
 };

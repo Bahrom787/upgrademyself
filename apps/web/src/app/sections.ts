@@ -38,7 +38,7 @@ export const SECTIONS: readonly Section[] = [
   { id: 'dashboard', path: '/', icon: LayoutDashboard, phase: null },
   { id: 'profile', path: '/profile', icon: UserRound, phase: null },
   { id: 'quests', path: '/quests', icon: ScrollText, phase: null },
-  { id: 'skills', path: '/skills', icon: Share2, phase: 2 },
+  { id: 'skills', path: '/skills', icon: Share2, phase: null },
   { id: 'campaigns', path: '/campaigns', icon: MapIcon, phase: 3 },
   { id: 'goals', path: '/goals', icon: Target, phase: 3 },
   { id: 'habits', path: '/habits', icon: Repeat, phase: 3 },

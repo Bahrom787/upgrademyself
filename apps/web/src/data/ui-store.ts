@@ -29,10 +29,25 @@ interface UiState {
   showLevelUp: (event: LevelUpEvent) => void;
   closeLevelUp: () => void;
 
-  /** null = closed; questId null = creating a new quest. */
-  questEditor: { questId: string | null } | null;
-  openQuestEditor: (questId?: string) => void;
+  /** null = closed; questId null = creating a new quest (optionally pre-linked to skills). */
+  questEditor: { questId: string | null; presetSkillIds: string[] } | null;
+  openQuestEditor: (questId?: string, presetSkillIds?: string[]) => void;
   closeQuestEditor: () => void;
+
+  /** Skill details window. */
+  skillDetailId: string | null;
+  openSkillDetail: (skillId: string) => void;
+  closeSkillDetail: () => void;
+
+  /** null = closed; skillId null = creating a new skill. */
+  skillEditor: { skillId: string | null } | null;
+  openSkillEditor: (skillId?: string) => void;
+  closeSkillEditor: () => void;
+
+  /** Skills that just gained a level — the skill map plays their animation once. */
+  recentSkillUps: string[];
+  markSkillUps: (skillIds: string[]) => void;
+  clearSkillUps: () => void;
 }
 
 const MAX_TOASTS = 4;
@@ -53,6 +68,21 @@ export const useUi = create<UiState>((set) => ({
   closeLevelUp: () => set({ levelUp: null }),
 
   questEditor: null,
-  openQuestEditor: (questId) => set({ questEditor: { questId: questId ?? null } }),
+  openQuestEditor: (questId, presetSkillIds) =>
+    set({ questEditor: { questId: questId ?? null, presetSkillIds: presetSkillIds ?? [] } }),
   closeQuestEditor: () => set({ questEditor: null }),
+
+  skillDetailId: null,
+  openSkillDetail: (skillId) => set({ skillDetailId: skillId }),
+  closeSkillDetail: () => set({ skillDetailId: null }),
+
+  skillEditor: null,
+  openSkillEditor: (skillId) =>
+    set({ skillEditor: { skillId: skillId ?? null }, skillDetailId: null }),
+  closeSkillEditor: () => set({ skillEditor: null }),
+
+  recentSkillUps: [],
+  markSkillUps: (skillIds) =>
+    set((state) => ({ recentSkillUps: [...new Set([...state.recentSkillUps, ...skillIds])] })),
+  clearSkillUps: () => set({ recentSkillUps: [] }),
 }));

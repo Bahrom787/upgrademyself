@@ -1,0 +1,374 @@
+{
+  "format": "system-personal-evolution",
+  "schemaVersion": 1,
+  "exportedAt": "2026-03-10T05:02:00.000Z",
+  "checksum": "55984b9ca4b042778c9cef97e81fc013c67e427260b2e0956b2d8c858e6a1dd8",
+  "tables": {
+    "characters": [
+      {
+        "id": "player",
+        "name": "Bahrom",
+        "nickname": "bahrom",
+        "avatarId": "sigil-1",
+        "title": "Future ML Engineer",
+        "primaryClassId": "class-developer",
+        "classIds": ["class-developer", "class-custom-5bb78215-6d85-4c2f-abdd-8bb25b710992"],
+        "totalXp": 180,
+        "credits": 36,
+        "skillPointsSpent": 0,
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:01:00.000Z"
+      }
+    ],
+    "classes": [
+      {
+        "id": "class-ai-specialist",
+        "name": "AI Specialist",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-architect",
+        "name": "Architect",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-creator",
+        "name": "Creator",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-custom-5bb78215-6d85-4c2f-abdd-8bb25b710992",
+        "name": "Robotics",
+        "builtIn": false,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-developer",
+        "name": "Developer",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-engineer",
+        "name": "Engineer",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-entrepreneur",
+        "name": "Entrepreneur",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-explorer",
+        "name": "Explorer",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-linguist",
+        "name": "Linguist",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-martial-artist",
+        "name": "Martial Artist",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-ml-engineer",
+        "name": "ML Engineer",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-researcher",
+        "name": "Researcher",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-scholar",
+        "name": "Scholar",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-strategist",
+        "name": "Strategist",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "quests": [
+      {
+        "title": "Отменённый квест",
+        "description": "",
+        "category": "SAT",
+        "type": "learning",
+        "difficulty": "normal",
+        "priority": "medium",
+        "status": "available",
+        "xpReward": 80,
+        "creditReward": 15,
+        "attribute": "logic",
+        "classId": null,
+        "subtasks": [
+          {
+            "id": "s1",
+            "title": "Часть 1",
+            "done": true
+          }
+        ],
+        "tags": [],
+        "notes": "",
+        "deadline": null,
+        "estimateMinutes": 60,
+        "recurrence": "none",
+        "id": "01daf88d-84bd-4ca6-ac36-d668f5ac9b78",
+        "lastCompletedPeriod": null,
+        "completedAt": null,
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:01:00.000Z"
+      },
+      {
+        "title": "Открытый квест",
+        "description": "",
+        "category": "SAT",
+        "type": "learning",
+        "difficulty": "normal",
+        "priority": "medium",
+        "status": "in_progress",
+        "xpReward": 80,
+        "creditReward": 15,
+        "attribute": "logic",
+        "classId": null,
+        "subtasks": [],
+        "tags": ["math"],
+        "notes": "",
+        "deadline": null,
+        "estimateMinutes": 60,
+        "recurrence": "none",
+        "id": "2315fe64-e04c-4aad-94c2-0f7356edd352",
+        "lastCompletedPeriod": null,
+        "completedAt": null,
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "title": "Английский 20 минут",
+        "description": "",
+        "category": "SAT",
+        "type": "daily",
+        "difficulty": "normal",
+        "priority": "medium",
+        "status": "available",
+        "xpReward": 30,
+        "creditReward": 6,
+        "attribute": "communication",
+        "classId": null,
+        "subtasks": [],
+        "tags": [],
+        "notes": "",
+        "deadline": null,
+        "estimateMinutes": 60,
+        "recurrence": "daily",
+        "id": "53053d7d-2b20-4d7a-9c77-1590114529b6",
+        "lastCompletedPeriod": "2026-03-10",
+        "completedAt": "2026-03-10T05:00:00.000Z",
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "title": "SAT Math: 20 задач",
+        "description": "",
+        "category": "SAT",
+        "type": "learning",
+        "difficulty": "normal",
+        "priority": "medium",
+        "status": "completed",
+        "xpReward": 150,
+        "creditReward": 30,
+        "attribute": "logic",
+        "classId": "class-developer",
+        "subtasks": [],
+        "tags": [],
+        "notes": "",
+        "deadline": null,
+        "estimateMinutes": 60,
+        "recurrence": "none",
+        "id": "75011971-a007-4d85-836a-b9de58a22133",
+        "lastCompletedPeriod": null,
+        "completedAt": "2026-03-10T05:00:00.000Z",
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "questCompletions": [
+      {
+        "id": "05b42caa-872e-4d31-97fd-739dea55a8bc",
+        "questId": "53053d7d-2b20-4d7a-9c77-1590114529b6",
+        "periodKey": "2026-03-10",
+        "activeKey": "53053d7d-2b20-4d7a-9c77-1590114529b6:2026-03-10",
+        "xpTransactionId": "4beaf67a-4ccb-48fe-8539-6e0f1cd5ebe7",
+        "currencyTransactionId": "c33799a4-1b5f-437c-962f-b5a7fe60ebae",
+        "statusBefore": "available",
+        "completedAt": "2026-03-10T05:00:00.000Z",
+        "undoneAt": null
+      },
+      {
+        "id": "934276ae-7091-48ea-aa1e-3a41e2dc1f52",
+        "questId": "01daf88d-84bd-4ca6-ac36-d668f5ac9b78",
+        "periodKey": "once",
+        "activeKey": "undone:934276ae-7091-48ea-aa1e-3a41e2dc1f52",
+        "xpTransactionId": "bf8e7eb0-c048-404b-941e-f1cd02601366",
+        "currencyTransactionId": "71d19b5a-b055-410f-a207-971086172149",
+        "statusBefore": "available",
+        "completedAt": "2026-03-10T05:00:00.000Z",
+        "undoneAt": "2026-03-10T05:01:00.000Z"
+      },
+      {
+        "id": "aeaedafa-25f9-4f3b-b3f6-4727fa3693be",
+        "questId": "75011971-a007-4d85-836a-b9de58a22133",
+        "periodKey": "once",
+        "activeKey": "75011971-a007-4d85-836a-b9de58a22133:once",
+        "xpTransactionId": "1f3ddebc-05a1-4e6a-9b05-cba56f117fe2",
+        "currencyTransactionId": "a917a454-4622-4215-b496-3031c67e8414",
+        "statusBefore": "available",
+        "completedAt": "2026-03-10T05:00:00.000Z",
+        "undoneAt": null
+      }
+    ],
+    "xpTransactions": [
+      {
+        "id": "1f3ddebc-05a1-4e6a-9b05-cba56f117fe2",
+        "amount": 150,
+        "sourceKind": "quest",
+        "sourceId": "75011971-a007-4d85-836a-b9de58a22133",
+        "idempotencyKey": "quest-completion:aeaedafa-25f9-4f3b-b3f6-4727fa3693be",
+        "attribute": "logic",
+        "classId": "class-developer",
+        "reversesId": null,
+        "reversedById": null,
+        "note": "SAT Math: 20 задач",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "4beaf67a-4ccb-48fe-8539-6e0f1cd5ebe7",
+        "amount": 30,
+        "sourceKind": "quest",
+        "sourceId": "53053d7d-2b20-4d7a-9c77-1590114529b6",
+        "idempotencyKey": "quest-completion:05b42caa-872e-4d31-97fd-739dea55a8bc",
+        "attribute": "communication",
+        "classId": null,
+        "reversesId": null,
+        "reversedById": null,
+        "note": "Английский 20 минут",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "7aecf8a7-8d0c-43f2-adfc-0e5b3e9255ea",
+        "amount": -80,
+        "sourceKind": "reversal",
+        "sourceId": "bf8e7eb0-c048-404b-941e-f1cd02601366",
+        "idempotencyKey": "reversal:bf8e7eb0-c048-404b-941e-f1cd02601366",
+        "attribute": "logic",
+        "classId": null,
+        "reversesId": "bf8e7eb0-c048-404b-941e-f1cd02601366",
+        "reversedById": null,
+        "note": "Отменённый квест",
+        "createdAt": "2026-03-10T05:01:00.000Z"
+      },
+      {
+        "id": "bf8e7eb0-c048-404b-941e-f1cd02601366",
+        "amount": 80,
+        "sourceKind": "quest",
+        "sourceId": "01daf88d-84bd-4ca6-ac36-d668f5ac9b78",
+        "idempotencyKey": "quest-completion:934276ae-7091-48ea-aa1e-3a41e2dc1f52",
+        "attribute": "logic",
+        "classId": null,
+        "reversesId": null,
+        "reversedById": "7aecf8a7-8d0c-43f2-adfc-0e5b3e9255ea",
+        "note": "Отменённый квест",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "currencyTransactions": [
+      {
+        "id": "71d19b5a-b055-410f-a207-971086172149",
+        "amount": 15,
+        "sourceKind": "quest",
+        "sourceId": "01daf88d-84bd-4ca6-ac36-d668f5ac9b78",
+        "idempotencyKey": "quest-completion:934276ae-7091-48ea-aa1e-3a41e2dc1f52",
+        "reversesId": null,
+        "reversedById": "c8d6fce4-7639-4473-b311-5132a78c6ec3",
+        "note": "Отменённый квест",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "a917a454-4622-4215-b496-3031c67e8414",
+        "amount": 30,
+        "sourceKind": "quest",
+        "sourceId": "75011971-a007-4d85-836a-b9de58a22133",
+        "idempotencyKey": "quest-completion:aeaedafa-25f9-4f3b-b3f6-4727fa3693be",
+        "reversesId": null,
+        "reversedById": null,
+        "note": "SAT Math: 20 задач",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "c33799a4-1b5f-437c-962f-b5a7fe60ebae",
+        "amount": 6,
+        "sourceKind": "quest",
+        "sourceId": "53053d7d-2b20-4d7a-9c77-1590114529b6",
+        "idempotencyKey": "quest-completion:05b42caa-872e-4d31-97fd-739dea55a8bc",
+        "reversesId": null,
+        "reversedById": null,
+        "note": "Английский 20 минут",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "c8d6fce4-7639-4473-b311-5132a78c6ec3",
+        "amount": -15,
+        "sourceKind": "reversal",
+        "sourceId": "71d19b5a-b055-410f-a207-971086172149",
+        "idempotencyKey": "reversal:71d19b5a-b055-410f-a207-971086172149",
+        "reversesId": "71d19b5a-b055-410f-a207-971086172149",
+        "reversedById": null,
+        "note": "Отменённый квест",
+        "createdAt": "2026-03-10T05:01:00.000Z"
+      }
+    ],
+    "settings": [
+      {
+        "id": "app",
+        "onboardingCompleted": true,
+        "language": "ru",
+        "timeZone": "Asia/Tashkent",
+        "themeId": "shadow-purple",
+        "motion": "full",
+        "sound": {
+          "enabled": true,
+          "volume": 0.4
+        },
+        "sidebar": {
+          "collapsed": false,
+          "order": [],
+          "hidden": []
+        },
+        "progression": {
+          "xpBase": 1000,
+          "xpExponent": 1.35,
+          "skillPointsPerLevel": 1
+        },
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      }
+    ]
+  }
+}

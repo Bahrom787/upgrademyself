@@ -4,7 +4,11 @@
  */
 import type { TableName, Tables } from './model';
 
-export const SCHEMA_VERSION = 1;
+/**
+ * 1 — initial tables.
+ * 2 — `skills` table; `skillIds` on quests and XP transactions.
+ */
+export const SCHEMA_VERSION = 2;
 
 export interface TableSpec {
   /** Non-unique secondary indexes. */
@@ -22,9 +26,16 @@ export const TABLE_SPECS: { readonly [K in TableName]: TableSpec } = {
   xpTransactions: { indexes: ['createdAt'], unique: ['idempotencyKey'] },
   currencyTransactions: { indexes: ['createdAt'], unique: ['idempotencyKey'] },
   settings: { indexes: [], unique: [] },
+  skills: { indexes: ['category'], unique: [] },
 };
 
 export const TABLE_NAMES = Object.keys(TABLE_SPECS) as TableName[];
+
+/** Tables that existed in each schema version — needed to verify old backups. */
+export const TABLES_BY_VERSION: Readonly<Record<number, readonly TableName[]>> = {
+  1: TABLE_NAMES.filter((name) => name !== 'skills'),
+  2: TABLE_NAMES,
+};
 
 export class UniqueConstraintError extends Error {
   constructor(
