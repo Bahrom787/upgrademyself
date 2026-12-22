@@ -1608,5 +1608,52 @@
   },
   "notify": {
     "level": "{{level}}-darajaga erishildi"
+  },
+  "analytics": {
+    "lead": "Tanlangan muddatda nima qilingani. Raqamlar sizni emas, ishlarni tasvirlaydi: dam olish kunlari — rejaning bir qismi, magʻlubiyat emas.",
+    "rangeLabel": "Muddat",
+    "range": {
+      "7": "7 kun",
+      "30": "30 kun",
+      "90": "90 kun",
+      "365": "Yil"
+    },
+    "before_one": "oldingi {{count}} kunga nisbatan",
+    "before_other": "oldingi {{count}} kunga nisbatan",
+    "total": {
+      "xp": "Tajriba",
+      "quests": "Kvestlar",
+      "focusMinutes": "Fokus daqiqalari",
+      "habitMarks": "Odat belgilari",
+      "activeDays": "Faol kunlar"
+    },
+    "per": {
+      "day": "kunlar boʻyicha",
+      "week": "haftalar boʻyicha"
+    },
+    "column": {
+      "day": "Kun",
+      "week": "Hafta"
+    },
+    "unit": {
+      "quests": "kvest",
+      "minutes": "daq",
+      "marks": "belgi"
+    },
+    "overTime": "Vaqt boʻyicha",
+    "showTable": "Jadval koʻrinishida",
+    "showCharts": "Grafik koʻrinishida",
+    "bySource": "Tajriba qayerdan keldi",
+    "byWeekday": "Hafta kunlari boʻyicha oʻrtacha tajriba",
+    "byWeekdayHint": "Qaysi kunlar maktab va mashgʻulot bilan band, qaysilarida kuch qolishini koʻrsatadi.",
+    "bySkill": "Oʻsgan koʻnikmalar",
+    "byAttribute": "Xususiyatlar",
+    "attributeHint": "Bajarilgan ishlarning oʻyin koʻrsatkichlari. Bu shaxs, qobiliyat yoki sogʻliq bahosi emas.",
+    "nothing": "Bu muddatda yozuvlar yoʻq.",
+    "noSkills": "Bu muddatda koʻnikmalarga tajriba tushmadi. Kvestga koʻnikma bogʻlang — u shu yerda koʻrinadi.",
+    "empty": {
+      "title": "Hozircha hisoblaydigan narsa yoʻq",
+      "hint": "Grafiklar birinchi bajarilgan kvest, odat belgisi yoki fokus sessiyasidan keyin paydo boʻladi."
+    }
   }
 }

@@ -80,6 +80,11 @@ const ShopPage = lazy(() =>
 const InventoryPage = lazy(() =>
   import('@/features/rpg/ShopPage').then((module) => ({ default: module.InventoryPage })),
 );
+const AnalyticsPage = lazy(() =>
+  import('@/features/analytics/AnalyticsPage').then((module) => ({
+    default: module.AnalyticsPage,
+  })),
+);
 const AiPage = lazy(() =>
   import('@/features/ai/AiPage').then((module) => ({ default: module.AiPage })),
 );
@@ -200,6 +205,7 @@ function Root() {
           <Route path="habits" element={<HabitsPage />} />
           <Route path="upgrades" element={<UpgradesPage />} />
           <Route path="ai" element={<AiPage />} />
+          <Route path="analytics" element={<AnalyticsPage />} />
           <Route path="achievements" element={<AchievementsPage />} />
           <Route path="notifications" element={<NotificationsPage />} />
           <Route path="challenges" element={<ChallengesPage />} />

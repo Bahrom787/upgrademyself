@@ -119,9 +119,12 @@ test('every menu section opens a screen', async ({ page }, testInfo) => {
     await expect(page.getByRole('heading', { name, level: 1 })).toBeVisible();
     await expect(page.locator('#main')).not.toContainText('Раздел откроется на этапе');
   }
-  await links.filter({ hasText: 'Аналитика' }).click();
-  await expect(page.getByRole('heading', { name: 'Аналитика', level: 1 })).toBeVisible();
-  await expect(page.locator('#main')).toContainText('Раздел откроется на этапе');
+  // No section is a placeholder any more.
+  for (const name of ['Аналитика', 'Испытания', 'Инвентарь']) {
+    await links.filter({ hasText: name }).click();
+    await expect(page.getByRole('heading', { name, level: 1 })).toBeVisible();
+    await expect(page.locator('#main')).not.toContainText('Раздел откроется на этапе');
+  }
 });
 
 test('the menu can be collapsed, reordered and trimmed, and remembers it', async ({
