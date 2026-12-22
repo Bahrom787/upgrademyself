@@ -203,7 +203,9 @@
       "goal": "Maqsad",
       "campaign": "Kampaniya",
       "stage": "Kampaniya bosqichi",
-      "project": "Loyiha"
+      "project": "Loyiha",
+      "boss": "Boss",
+      "bossHint": "Bajarilgan kvest bossga oʻz tajribasiga teng zarba beradi."
     },
     "allDone": {
       "title": "Faol kvestlar yoʻq",
@@ -275,7 +277,11 @@
       "habit": "Odat",
       "focus": "Fokus",
       "reading": "Oʻqish va oʻrganish",
-      "journal": "Kundalik"
+      "journal": "Kundalik",
+      "challenge": "Sinov",
+      "boss": "Boss ustidan gʻalaba",
+      "achievement": "Yutuq",
+      "purchase": "Doʻkondagi xarid"
     },
     "reversed": "bekor qilindi",
     "undo": "“{{title}}” uchun tajribani bekor qilish"
@@ -307,7 +313,13 @@
     "focusTooShort": "Sessiya saqlandi. Tajriba {{minutes}} daqiqadan boshlab beriladi.",
     "readingLogged": "Jarayon yozib qoʻyildi",
     "bookFinished": "Material oʻtildi",
-    "journalSaved": "Yozuv saqlandi"
+    "journalSaved": "Yozuv saqlandi",
+    "achievement": "ACHIEVEMENT UNLOCKED",
+    "challengeDone": "CHALLENGE COMPLETE",
+    "bossDefeated": "BOSS DEFEATED",
+    "rewardBought": "Mukofot sotib olindi",
+    "achievementsMany_one": "{{count}} ta yutuq olindi, +{{credits}} SC",
+    "achievementsMany_other": "{{count}} ta yutuq olindi, +{{credits}} SC"
   },
   "settings": {
     "lead": "Barcha sozlamalar shu qurilmada saqlanadi.",
@@ -1439,5 +1451,162 @@
       "parts": "Yuboriladi:",
       "agree": "Roziman, yuborish"
     }
+  },
+  "achievements": {
+    "lead": "Yutuqlar qilingan ishlar boʻyicha hisoblanadi — ularni sotib olib ham, yoʻqotib ham boʻlmaydi. Seriyalar yoʻq: ketma-ket kunlar emas, umumiy son hisoblanadi.",
+    "count": "{{total}} tadan {{earned}} tasi olingan"
+  },
+  "notifications": {
+    "lead": "Tizimda nima boʻldi: yangi darajalar, yutuqlar, gʻalabalar. Faqat shu qurilmada saqlanadi.",
+    "readAll": "Hammasini oʻqilgan deb belgilash",
+    "clearRead": "Oʻqilganlarni oʻchirish",
+    "read": "Oʻqildi",
+    "delete": "«{{title}}» bildirishnomasini oʻchirish",
+    "kind": {
+      "achievement": "Yutuq",
+      "level": "Daraja",
+      "boss": "Boss yengildi",
+      "challenge": "Sinov oʻtildi",
+      "shop": "Doʻkon",
+      "system": "Tizim"
+    },
+    "empty": {
+      "title": "Bildirishnomalar yoʻq",
+      "hint": "Yangi darajalar, yutuqlar va bosslar ustidan gʻalabalar shu yerda koʻrinadi."
+    },
+    "unread_one": "{{count}} ta oʻqilmagan bildirishnoma",
+    "unread_other": "{{count}} ta oʻqilmagan bildirishnoma"
+  },
+  "challenges": {
+    "lead": "Bir necha kunlik maqsad. Uddalansa — mukofot. Uddalanmasa — hech narsa yoʻqolmaydi, qaytadan boshlash mumkin.",
+    "new": "Oʻz sinovim",
+    "start": "Sinovni boshlash",
+    "templates": "Tayyor sinovlar",
+    "claim": "Mukofotni olish",
+    "delete": "«{{title}}» sinovini oʻchirish",
+    "endedHint": "Vaqt tugadi. Hech narsa yoʻqolmadi — xuddi shunisini qayta boshlash mumkin.",
+    "daysLeft_one": "{{count}} kun qoldi",
+    "daysLeft_other": "{{count}} kun qoldi",
+    "state": {
+      "active": "Davom etmoqda",
+      "reached": "Maqsadga yetildi",
+      "completed": "Oʻtildi",
+      "ended": "Tugadi",
+      "upcoming": "Tez orada"
+    },
+    "metric": {
+      "quests": "Bajarilgan kvestlar",
+      "focusMinutes": "Fokus daqiqalari",
+      "habitMarks": "Odat belgilari",
+      "readingUnits": "Kutubxonada oʻtilgani",
+      "xp": "Olingan tajriba"
+    },
+    "template": {
+      "quests-5": "Bir haftada 5 ta kvest",
+      "focus-120": "Bir haftada 120 daqiqa fokus",
+      "habits-10": "Bir haftada 10 ta odat belgisi",
+      "reading-100": "Ikki haftada 100 sahifa",
+      "xp-1000": "Ikki haftada 1000 XP"
+    },
+    "form": {
+      "title": "Nomi",
+      "metric": "Nima hisoblansin",
+      "target": "Nechta",
+      "days": "Necha kunda",
+      "invalid": "Nom, 1 dan boshlab son va 1 dan 90 kungacha muddat kerak",
+      "hint": "Sinov bugun boshlanadi. Mukofotni ilova belgilaydi — u muddatga bogʻliq."
+    },
+    "empty": {
+      "title": "Hozircha sinovlar yoʻq",
+      "hint": "Tayyorini tanlang yoki oʻzingiznikini oʻylab toping: bir-ikki haftalik bajarsa boʻladigan maqsad."
+    }
+  },
+  "bosses": {
+    "lead": "Boss — katta haqiqiy voqea: imtihon, olimpiada, reliz. Unga bajarilgan kvestlar zarba beradi.",
+    "new": "Yangi boss",
+    "create": "Boss yaratish",
+    "editTitle": "Bossni oʻzgartirish",
+    "edit": "«{{name}}»ni oʻzgartirish",
+    "delete": "«{{name}}»ni oʻchirish",
+    "questFor": "Bossga qarshi kvest",
+    "finish": "Soʻnggi zarba",
+    "hpLabel": "«{{name}}» bossining sogʻligʻi",
+    "hp": "Sogʻliq: {{max}} dan {{hp}}",
+    "quests_one": "{{count}} ta kvest",
+    "quests_other": "{{count}} ta kvest",
+    "leftHint": "Voqea kuni oʻtib ketdi. Hech narsa yoʻqolmadi: qayta jang qilish uchun sanani oʻzgartiring.",
+    "state": {
+      "fighting": "Jang ketmoqda",
+      "ready": "Soʻnggi zarba qoldi",
+      "defeated": "Yengildi",
+      "left": "Ketdi"
+    },
+    "sigil": {
+      "gate": "Darvoza",
+      "tower": "Minora",
+      "storm": "Boʻron",
+      "maze": "Labirint",
+      "summit": "Choʻqqi"
+    },
+    "form": {
+      "name": "Boss nomi",
+      "invalid": "Nom va 50 dan 50 000 gacha sogʻliq kerak",
+      "hp": "Sogʻliq",
+      "deadline": "Voqea kuni",
+      "sigil": "Belgi",
+      "hint": "Sogʻliq — bajarilishi kerak boʻlgan kvestlarning umumiy tajribasi. Gʻalaba mukofoti — sogʻliqning beshdan biri, uni ilova belgilaydi."
+    },
+    "empty": {
+      "title": "Hozircha bosslar yoʻq",
+      "hint": "Eng yaqin katta voqeani boss deb atab, tayyorgarlik kvestlarini unga bogʻlang."
+    }
+  },
+  "shop": {
+    "lead": "Oʻzingizga oʻzingiz belgilaydigan mukofotlar — kvestlar bilan topilgan System Credits evaziga.",
+    "rule": "Bu yerda haqiqiy pul, tasodifiy sovgʻalar va lutbokslar yoʻq. Kreditlar faqat ish bilan topiladi.",
+    "new": "Yangi mukofot",
+    "editTitle": "Mukofotni oʻzgartirish",
+    "edit": "«{{name}}»ni oʻzgartirish",
+    "delete": "«{{name}}»ni doʻkondan olib tashlash",
+    "buy": "Sotib olish",
+    "buyNamed": "«{{name}}»ni sotib olish",
+    "missing_one": "{{count}} kredit yetmaydi",
+    "missing_other": "{{count}} kredit yetmaydi",
+    "form": {
+      "name": "Mukofot",
+      "invalid": "Nom va 1 dan boshlab narx kerak",
+      "price": "Narxi, System Credits",
+      "priceHint": "Oddiy kvest 10–20 kredit beradi."
+    },
+    "idea": {
+      "episode": "Serialning bir qismi",
+      "game": "Bir soat oʻyin",
+      "walk": "Ishsiz sayr",
+      "treat": "Sevimli taom",
+      "music": "Musiqa bilan oqshom",
+      "friends": "Doʻstlar bilan uchrashuv"
+    },
+    "empty": {
+      "title": "Doʻkon boʻsh",
+      "hint": "Ular uchun ishlash yoqimli boʻlgan mukofotlarni qoʻshing. Bir nechta gʻoya:"
+    }
+  },
+  "inventory": {
+    "lead": "Sotib olingan mukofotlar. Xohlaganingizda ishlating — yoki ishlatilmagan boʻlsa, qaytaring.",
+    "use": "Ishlatish",
+    "useNamed": "«{{name}}»ni ishlatish",
+    "refundNamed": "«{{name}}»ni qaytarish",
+    "refund_one": "{{count}} kreditga qaytarish",
+    "refund_other": "{{count}} kreditga qaytarish",
+    "history": "Tarix",
+    "used": "ishlatildi",
+    "refunded": "qaytarildi",
+    "empty": {
+      "title": "Inventar boʻsh",
+      "hint": "Doʻkondagi mukofotlar shu yerda koʻrinadi."
+    }
+  },
+  "notify": {
+    "level": "{{level}}-darajaga erishildi"
   }
 }

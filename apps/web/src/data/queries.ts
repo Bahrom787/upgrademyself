@@ -11,10 +11,18 @@ import {
   type Campaign,
   type Character,
   type CharacterClass,
+  type AchievementStats,
+  type AchievementUnlock,
+  achievementStats,
   type AiConversation,
   type AiMemory,
   type AiMessage,
   type AiProvider,
+  type AppNotification,
+  type Boss,
+  type Challenge,
+  type InventoryItem,
+  type ShopItem,
   type Book,
   type BookView,
   buildBookViews,
@@ -78,6 +86,13 @@ export const queryKeys = {
   aiConversations: ['aiConversations'],
   aiMessages: ['aiMessages'],
   aiMemories: ['aiMemories'],
+  achievementUnlocks: ['achievementUnlocks'],
+  achievementStats: ['achievementStats'],
+  notifications: ['notifications'],
+  challenges: ['challenges'],
+  bosses: ['bosses'],
+  shopItems: ['shopItems'],
+  inventoryItems: ['inventoryItems'],
 } as const;
 
 export function useSettings(): AppSettings {
@@ -428,5 +443,72 @@ export function useAiMemories(): AiMemory[] {
     queryKey: queryKeys.aiMemories,
     queryFn: async () =>
       (await storage.getAll('aiMemories')).sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
+  }).data;
+}
+
+export function useAchievementUnlocks(): AchievementUnlock[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.achievementUnlocks,
+    queryFn: () => storage.getAll('achievementUnlocks'),
+  }).data;
+}
+
+/** The numbers achievements are measured against, straight from the database. */
+export function useAchievementStats(): AchievementStats {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.achievementStats,
+    queryFn: () => storage.transaction((tx) => achievementStats(tx)),
+  }).data;
+}
+
+/** Notifications, newest first. */
+export function useNotifications(): AppNotification[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.notifications,
+    queryFn: async () =>
+      (await storage.getAll('notifications')).sort((a, b) =>
+        b.createdAt.localeCompare(a.createdAt),
+      ),
+  }).data;
+}
+
+export function useChallenges(): Challenge[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.challenges,
+    queryFn: async () =>
+      (await storage.getAll('challenges')).sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+  }).data;
+}
+
+export function useBosses(): Boss[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.bosses,
+    queryFn: async () =>
+      (await storage.getAll('bosses')).sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
+  }).data;
+}
+
+export function useShopItems(): ShopItem[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.shopItems,
+    queryFn: async () => (await storage.getAll('shopItems')).sort((a, b) => a.price - b.price),
+  }).data;
+}
+
+/** Everything ever bought, newest first. */
+export function useInventory(): InventoryItem[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.inventoryItems,
+    queryFn: async () =>
+      (await storage.getAll('inventoryItems')).sort((a, b) =>
+        b.purchasedAt.localeCompare(a.purchasedAt),
+      ),
   }).data;
 }

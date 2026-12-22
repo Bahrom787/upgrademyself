@@ -33,6 +33,7 @@ export interface QuestPreset {
   projectItemId?: string;
   /** A saved quest form to start from. */
   template?: QuestInput;
+  bossId?: string;
 }
 
 /** What a new calendar event starts with. */

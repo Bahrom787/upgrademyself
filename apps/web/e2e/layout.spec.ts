@@ -20,6 +20,12 @@ const PAGES = [
   '/#/journal',
   '/#/upgrades',
   '/#/ai',
+  '/#/achievements',
+  '/#/notifications',
+  '/#/challenges',
+  '/#/bosses',
+  '/#/shop',
+  '/#/inventory',
   '/#/analytics',
 ];
 
@@ -108,11 +114,14 @@ test('every menu section opens a screen', async ({ page }, testInfo) => {
   await expect(links).toHaveCount(23);
   await links.filter({ hasText: 'Дерево навыков' }).click();
   await expect(page.locator('#main')).toContainText('Навыков пока нет');
-  for (const name of ['Аналитика', 'Боссы', 'Достижения']) {
+  for (const name of ['Боссы', 'Достижения', 'Магазин наград', 'Уведомления']) {
     await links.filter({ hasText: name }).click();
     await expect(page.getByRole('heading', { name, level: 1 })).toBeVisible();
-    await expect(page.locator('#main')).toContainText('Раздел откроется на этапе');
+    await expect(page.locator('#main')).not.toContainText('Раздел откроется на этапе');
   }
+  await links.filter({ hasText: 'Аналитика' }).click();
+  await expect(page.getByRole('heading', { name: 'Аналитика', level: 1 })).toBeVisible();
+  await expect(page.locator('#main')).toContainText('Раздел откроется на этапе');
 });
 
 test('the menu can be collapsed, reordered and trimmed, and remembers it', async ({

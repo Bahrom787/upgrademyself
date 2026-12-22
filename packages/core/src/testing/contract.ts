@@ -27,6 +27,7 @@ function quest(id: string, overrides: Partial<Quest> = {}): Quest {
     campaignId: null,
     stageId: null,
     projectId: null,
+    bossId: null,
     subtasks: [],
     tags: [],
     notes: '',

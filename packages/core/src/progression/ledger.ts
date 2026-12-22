@@ -249,3 +249,50 @@ export async function reverseCredits(
   await tx.put('characters', { ...character, credits: balance, updatedAt: now.toISOString() });
   return { transaction: reversal, duplicate: false, balance };
 }
+
+export class InsufficientCreditsError extends Error {
+  constructor(
+    readonly needed: number,
+    readonly balance: number,
+  ) {
+    super(`Needs ${needed} credits, ${balance} available`);
+    this.name = 'InsufficientCreditsError';
+  }
+}
+
+/**
+ * Spends credits: a negative ledger entry. The balance can never go below zero.
+ * Reversing the entry (a refund) gives the credits back.
+ */
+export async function spendCredits(tx: StorageTx, input: AwardCreditsInput): Promise<CreditChange> {
+  assertAmount(input.amount);
+  const character = await requireCharacter(tx);
+  const [existing] = await tx.findBy(
+    'currencyTransactions',
+    'idempotencyKey',
+    input.idempotencyKey,
+  );
+  if (existing) return { transaction: existing, duplicate: true, balance: character.credits };
+  if (input.amount > character.credits) {
+    throw new InsufficientCreditsError(input.amount, character.credits);
+  }
+  const transaction: CurrencyTransaction = {
+    id: newId(),
+    amount: -input.amount,
+    sourceKind: input.sourceKind,
+    sourceId: input.sourceId,
+    idempotencyKey: input.idempotencyKey,
+    reversesId: null,
+    reversedById: null,
+    note: input.note,
+    createdAt: input.now.toISOString(),
+  };
+  const balance = character.credits - input.amount;
+  await tx.put('currencyTransactions', transaction);
+  await tx.put('characters', {
+    ...character,
+    credits: balance,
+    updatedAt: input.now.toISOString(),
+  });
+  return { transaction, duplicate: false, balance };
+}

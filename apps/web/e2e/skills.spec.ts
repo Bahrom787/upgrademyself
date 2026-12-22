@@ -364,7 +364,9 @@ test('a database created by version 0.1.0 is upgraded in place', async ({ page }
   await page.goto('/');
   await expect(page.getByTestId('player-name')).toHaveText('Bahrom');
   await expect(page.getByTestId('xp-into-level')).toHaveText('80');
-  await expect(page.getByTestId('credits')).toHaveText('16');
+  // 16 from the old ledger plus 10 for "First Quest": work done before achievements
+  // existed is counted on the first launch of the new version.
+  await expect(page.getByTestId('credits')).toHaveText('26');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'aurora');
 
   // Old quests work with the new skill engine.

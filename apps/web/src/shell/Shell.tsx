@@ -7,6 +7,7 @@ import { useNow } from '@/data/use-now';
 import { CampaignEditor } from '@/features/campaigns/CampaignEditor';
 import { EventEditor } from '@/features/calendar/EventEditor';
 import { FocusWatcher } from '@/features/focus/FocusWatcher';
+import { AchievementSync } from '@/features/rpg/AchievementSync';
 import { GoalEditor } from '@/features/goals/GoalEditor';
 import { HabitEditor } from '@/features/habits/HabitEditor';
 import { ProjectEditor } from '@/features/projects/ProjectEditor';
@@ -94,6 +95,7 @@ export function Shell() {
       <EventEditor />
       <ProjectEditor />
       <FocusWatcher />
+      <AchievementSync />
     </div>
   );
 }

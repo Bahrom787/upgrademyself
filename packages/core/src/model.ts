@@ -144,6 +144,8 @@ export const questInputSchema = z.object({
   stageId: z.string().nullable().default(null),
   /** IT project this quest belongs to. (schema v5) */
   projectId: z.string().nullable().default(null),
+  /** Boss this quest deals damage to when it is completed. (schema v9) */
+  bossId: z.string().nullable().default(null),
   subtasks: z.array(subtaskSchema).max(50),
   tags: z.array(z.string().trim().min(1).max(24)).max(12),
   notes: z.string().max(5000),
@@ -787,6 +789,125 @@ export const AI_CONTEXT_PARTS = [
 ] as const;
 export type AiContextPart = (typeof AI_CONTEXT_PARTS)[number];
 
+// ── Advanced RPG (schema v9) ─────────────────────────────────────────────────
+
+/** An achievement that has been earned. Achievements are never taken back. */
+export const achievementUnlockSchema = z.object({
+  /** The achievement's id from the catalogue. */
+  id: z.string().min(1),
+  unlockedAt: isoDateTime,
+});
+export type AchievementUnlock = z.infer<typeof achievementUnlockSchema>;
+
+export const NOTIFICATION_KINDS = [
+  'achievement',
+  'level',
+  'boss',
+  'challenge',
+  'shop',
+  'system',
+] as const;
+export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
+
+export const notificationSchema = z.object({
+  id: z.string().min(1),
+  kind: z.enum(NOTIFICATION_KINDS),
+  title: z.string().max(120),
+  body: z.string().max(300),
+  /**
+   * In-app path to open, e.g. `/achievements`, or empty. Never a full address: backups are
+   * untrusted, so a link that could leave the app (or run a script) is rejected outright.
+   */
+  link: z
+    .string()
+    .max(120)
+    .regex(/^(\/[A-Za-z0-9_\-/]*)?$/)
+    .refine((value) => !value.startsWith('//')),
+  createdAt: isoDateTime,
+  readAt: isoDateTime.nullable(),
+});
+export type AppNotification = z.infer<typeof notificationSchema>;
+
+export const CHALLENGE_METRICS = [
+  'quests',
+  'focusMinutes',
+  'habitMarks',
+  'readingUnits',
+  'xp',
+] as const;
+export type ChallengeMetric = (typeof CHALLENGE_METRICS)[number];
+
+export const challengeInputSchema = z.object({
+  title: z.string().trim().min(1).max(120),
+  metric: z.enum(CHALLENGE_METRICS),
+  target: z.number().int().min(1).max(100_000),
+  /** First and last local day, inclusive. */
+  startDay: localDay,
+  endDay: localDay,
+  xpReward: z.number().int().min(0).max(500),
+});
+export type ChallengeInput = z.infer<typeof challengeInputSchema>;
+
+export const challengeSchema = challengeInputSchema.extend({
+  id: z.string().min(1),
+  /** Set when the reward was claimed. An unfinished challenge simply ends — nothing is lost. */
+  completedAt: isoDateTime.nullable(),
+  xpTransactionId: z.string().nullable(),
+  createdAt: isoDateTime,
+});
+export type Challenge = z.infer<typeof challengeSchema>;
+
+export const bossInputSchema = z.object({
+  name: z.string().trim().min(1).max(80),
+  description: z.string().max(1000),
+  /** Health: the XP of linked quests that has to be earned to defeat it. */
+  maxHp: z.number().int().min(50).max(50_000),
+  /** The day of the real event (exam, release…), or null. */
+  deadline: localDay.nullable(),
+  sigil: z.string().max(20),
+});
+export type BossInput = z.infer<typeof bossInputSchema>;
+
+export const bossSchema = bossInputSchema.extend({
+  id: z.string().min(1),
+  defeatedAt: isoDateTime.nullable(),
+  xpTransactionId: z.string().nullable(),
+  currencyTransactionId: z.string().nullable(),
+  createdAt: isoDateTime,
+  updatedAt: isoDateTime,
+});
+export type Boss = z.infer<typeof bossSchema>;
+
+export const shopItemInputSchema = z.object({
+  name: z.string().trim().min(1).max(80),
+  description: z.string().max(300),
+  /** Price in System Credits. */
+  price: z.number().int().min(1).max(100_000),
+});
+export type ShopItemInput = z.infer<typeof shopItemInputSchema>;
+
+export const shopItemSchema = shopItemInputSchema.extend({
+  id: z.string().min(1),
+  archived: z.boolean(),
+  createdAt: isoDateTime,
+  updatedAt: isoDateTime,
+});
+export type ShopItem = z.infer<typeof shopItemSchema>;
+
+/** A reward bought in the shop, waiting to be used. */
+export const inventoryItemSchema = z.object({
+  id: z.string().min(1),
+  shopItemId: z.string().min(1),
+  /** Name and price at the time of purchase. */
+  name: z.string().max(80),
+  price: z.number().int().min(1),
+  currencyTransactionId: z.string().min(1),
+  purchasedAt: isoDateTime,
+  usedAt: isoDateTime.nullable(),
+  refundedAt: isoDateTime.nullable(),
+});
+export type InventoryItem = z.infer<typeof inventoryItemSchema>;
+
 // ── Ledgers ──────────────────────────────────────────────────────────────────
 
 export const LEDGER_SOURCES = [
@@ -799,6 +920,10 @@ export const LEDGER_SOURCES = [
   'focus',
   'reading',
   'journal',
+  'challenge',
+  'boss',
+  'achievement',
+  'purchase',
 ] as const;
 export type LedgerSourceKind = (typeof LEDGER_SOURCES)[number];
 
@@ -927,6 +1052,12 @@ export interface Tables {
   aiConversations: AiConversation;
   aiMessages: AiMessage;
   aiMemories: AiMemory;
+  achievementUnlocks: AchievementUnlock;
+  notifications: AppNotification;
+  challenges: Challenge;
+  bosses: Boss;
+  shopItems: ShopItem;
+  inventoryItems: InventoryItem;
 }
 export type TableName = keyof Tables;
 
@@ -958,4 +1089,10 @@ export const tableSchemas: { [K in TableName]: z.ZodType<Tables[K], unknown> } =
   aiConversations: aiConversationSchema,
   aiMessages: aiMessageSchema,
   aiMemories: aiMemorySchema,
+  achievementUnlocks: achievementUnlockSchema,
+  notifications: notificationSchema,
+  challenges: challengeSchema,
+  bosses: bossSchema,
+  shopItems: shopItemSchema,
+  inventoryItems: inventoryItemSchema,
 };
