@@ -56,6 +56,8 @@ test('the menu can be collapsed, reordered and trimmed, and remembers it', async
   await sidebar.getByRole('button', { name: 'Скрыть «Боссы»' }).click();
   await sidebar.getByRole('button', { name: 'Готово' }).click();
   await sidebar.getByRole('button', { name: 'Свернуть меню' }).click();
+  // The button flips only after the change is committed — then it is safe to restart.
+  await expect(sidebar.getByRole('button', { name: 'Развернуть меню' })).toBeVisible();
 
   await page.reload();
   await expect(sidebar.getByRole('button', { name: 'Развернуть меню' })).toBeVisible();

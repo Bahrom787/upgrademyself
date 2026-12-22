@@ -10,6 +10,8 @@ test('theme, language and motion settings persist after a restart', async ({ pag
   await page.getByLabel('Язык').selectOption('en');
   await expect(page.getByRole('heading', { name: 'Settings', level: 1 })).toBeVisible();
   await page.getByLabel('Animation', { exact: true }).selectOption('off');
+  // Applied to the document only after the setting is committed.
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'off');
 
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'matrix-green');
