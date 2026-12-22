@@ -9,6 +9,7 @@ import { EventEditor } from '@/features/calendar/EventEditor';
 import { FocusWatcher } from '@/features/focus/FocusWatcher';
 import { HoloBackdrop } from '@/features/appearance/HoloBackdrop';
 import { AchievementSync } from '@/features/rpg/AchievementSync';
+import { UpdateNotice } from '@/features/settings/AppPanel';
 import { CommandPalette } from './CommandPalette';
 import { GoalEditor } from '@/features/goals/GoalEditor';
 import { HabitEditor } from '@/features/habits/HabitEditor';
@@ -99,6 +100,7 @@ export function Shell() {
       <FocusWatcher />
       <AchievementSync />
       <CommandPalette />
+      <UpdateNotice />
       <HoloBackdrop />
     </div>
   );

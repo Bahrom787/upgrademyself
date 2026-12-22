@@ -1740,5 +1740,25 @@
       "muted": "Ikkinchi darajali matn panellarga qoʻshilib ketyapti.",
       "primary": "Asosiy rang panellarda yomon koʻrinadi: tugmalar va shkalalar yoʻqolib qoladi."
     }
+  },
+  "app": {
+    "title": "Ilova",
+    "update": "Hozir yangilash",
+    "updateReady": "Yangi versiya mavjud",
+    "updateHint": "Yangilanish sozlamalardagi tugma orqali qoʻllanadi. Maʼlumotlar joyida qoladi.",
+    "install": "Ilova sifatida oʻrnatish",
+    "installed": "Oʻrnatilgan ilova sifatida ishlayapti.",
+    "installHint": "Brauzer menyusi orqali oʻrnatish mumkin: «Ilovani oʻrnatish» yoki «Bosh ekranga qoʻshish».",
+    "offline": {
+      "ready": "Tarmoqsiz ishlashga tayyor: ilovaning barcha fayllari qurilmada saqlangan.",
+      "preparing": "Tarmoqsiz ishlash uchun ilova fayllari saqlanmoqda…",
+      "unsupported": "Bu rejimda tarmoqsiz ishlash mavjud emas (ishlab chiqish rejimi yoki qoʻllab-quvvatlamaydigan brauzer).",
+      "hint": "Maʼlumotlar baribir faqat qurilmada saqlanadi. Tarmoq faqat tashqi serverdagi SYSTEM AI va GitHub repozitoriysini koʻrish uchun kerak."
+    },
+    "storage": {
+      "persisted": "Brauzer qurilmada joy kam boʻlsa ham maʼlumotlarni oʻzi tozalamaslikka vaʼda berdi.",
+      "best": "Joy yetishmasa, brauzer sayt maʼlumotlarini tozalashi mumkin. Zaxira nusxalar oling.",
+      "request": "Tozalamaslikni soʻrash"
+    }
   }
 }
