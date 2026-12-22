@@ -8,8 +8,9 @@ import type { TableName, Tables } from './model';
  * 1 — initial tables.
  * 2 — `skills` table; `skillIds` on quests and XP transactions.
  * 3 — `goals` and `campaigns` tables; `goalId`, `campaignId`, `stageId` on quests.
+ * 4 — `habits`, `habitCompletions`, `focusSessions` tables; `recovery` in settings.
  */
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 
 export interface TableSpec {
   /** Non-unique secondary indexes. */
@@ -30,15 +31,32 @@ export const TABLE_SPECS: { readonly [K in TableName]: TableSpec } = {
   skills: { indexes: ['category'], unique: [] },
   goals: { indexes: ['status'], unique: [] },
   campaigns: { indexes: ['status'], unique: [] },
+  habits: { indexes: ['status'], unique: [] },
+  habitCompletions: { indexes: ['habitId', 'dayKey', 'xpTransactionId'], unique: ['activeKey'] },
+  focusSessions: { indexes: ['startedAt'], unique: [] },
 };
 
 export const TABLE_NAMES = Object.keys(TABLE_SPECS) as TableName[];
 
 /** Tables that existed in each schema version — needed to verify old backups. */
+const ADDED_IN: Readonly<Record<number, readonly TableName[]>> = {
+  2: ['skills'],
+  3: ['goals', 'campaigns'],
+  4: ['habits', 'habitCompletions', 'focusSessions'],
+};
+
+function tablesOf(version: number): TableName[] {
+  const later = Object.entries(ADDED_IN)
+    .filter(([added]) => Number(added) > version)
+    .flatMap(([, names]) => names);
+  return TABLE_NAMES.filter((name) => !later.includes(name));
+}
+
 export const TABLES_BY_VERSION: Readonly<Record<number, readonly TableName[]>> = {
-  1: TABLE_NAMES.filter((name) => !['skills', 'goals', 'campaigns'].includes(name)),
-  2: TABLE_NAMES.filter((name) => !['goals', 'campaigns'].includes(name)),
-  3: TABLE_NAMES,
+  1: tablesOf(1),
+  2: tablesOf(2),
+  3: tablesOf(3),
+  4: tablesOf(4),
 };
 
 export class UniqueConstraintError extends Error {

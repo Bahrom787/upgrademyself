@@ -1,9 +1,13 @@
 import { Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Outlet, useLocation } from 'react-router';
+import { Link, Outlet, useLocation } from 'react-router';
 import { useServices } from '@/app/services';
+import { useRecovering } from '@/data/queries';
+import { useNow } from '@/data/use-now';
 import { CampaignEditor } from '@/features/campaigns/CampaignEditor';
+import { FocusWatcher } from '@/features/focus/FocusWatcher';
 import { GoalEditor } from '@/features/goals/GoalEditor';
+import { HabitEditor } from '@/features/habits/HabitEditor';
 import { QuestEditor } from '@/features/quests/QuestEditor';
 import { SkillDetail } from '@/features/skills/SkillDetail';
 import { SkillEditor } from '@/features/skills/SkillEditor';
@@ -28,6 +32,7 @@ export function Shell() {
   const { t } = useTranslation();
   const { storageKind } = useServices();
   const location = useLocation();
+  const recovering = useRecovering(useNow());
 
   return (
     <div className="flex min-h-dvh">
@@ -48,6 +53,17 @@ export function Shell() {
             {t('storage.memoryWarning')}
           </p>
         )}
+        {recovering && location.pathname !== '/recovery' && (
+          <p
+            className="border-b border-success/40 bg-success/10 px-4 py-2 text-sm"
+            data-testid="recovery-banner"
+          >
+            {t('recovery.banner')}{' '}
+            <Link to="/recovery" className="text-primary underline-offset-4 hover:underline">
+              {t('nav.recovery')}
+            </Link>
+          </p>
+        )}
         <main
           id="main"
           tabIndex={-1}
@@ -66,6 +82,8 @@ export function Shell() {
       <SkillEditor />
       <GoalEditor />
       <CampaignEditor />
+      <HabitEditor />
+      <FocusWatcher />
     </div>
   );
 }

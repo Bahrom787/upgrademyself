@@ -270,7 +270,9 @@
       "manual": "Manual award",
       "reversal": "Award reversed",
       "goal": "Goal",
-      "campaign": "Campaign"
+      "campaign": "Campaign",
+      "habit": "Habit",
+      "focus": "Focus"
     },
     "reversed": "reversed",
     "undo": "Undo the award for “{{title}}”"
@@ -295,7 +297,11 @@
     "skillUpBody": "{{name}} — level {{level}}",
     "stagePassed": "STAGE CLEARED",
     "goalAchieved": "GOAL ACHIEVED",
-    "campaignCompleted": "CAMPAIGN COMPLETED"
+    "campaignCompleted": "CAMPAIGN COMPLETED",
+    "habitDone": "Habit done",
+    "focusDone": "Focus session finished",
+    "focusDoneBody": "{{minutes}} min of work — +{{xp}} XP",
+    "focusTooShort": "Session saved. XP starts at {{minutes}} minutes."
   },
   "settings": {
     "lead": "All settings are saved on this device.",
@@ -641,6 +647,126 @@
       "addStage": "Add stage",
       "addChapter": "Add chapter",
       "chapterDefault": "Chapter {{number}}"
+    }
+  },
+  "habits": {
+    "lead": "Small regular actions. Missing a day costs nothing: there are no streaks or penalties, only what you did counts.",
+    "new": "New habit",
+    "create": "Create habit",
+    "editTitle": "Edit habit",
+    "edit": "Edit “{{title}}”",
+    "delete": "Delete “{{title}}”",
+    "deleted": "Habit deleted",
+    "complete": "Mark “{{title}}” as done today",
+    "completeShort": "Mark as done",
+    "undo": "Clear today’s mark for “{{title}}”",
+    "undoShort": "Clear mark",
+    "partial": "Partly done",
+    "everyDay": "Every day",
+    "timesPerWeek_one": "{{count}} time a week",
+    "timesPerWeek_other": "{{count}} times a week",
+    "week": "This week: {{done}} of {{goal}}",
+    "total_one": "{{count}} mark in total",
+    "total_other": "{{count}} marks in total",
+    "historyLabel": "Marks in the last {{days}} days: {{count}}",
+    "status": {
+      "active": "Active",
+      "paused": "Paused",
+      "archived": "Archived"
+    },
+    "empty": {
+      "title": "No habits yet",
+      "hint": "Create your own or pick from the examples. Start with one or two — they are easier to keep."
+    },
+    "deleteConfirm": {
+      "title": "Delete this habit?",
+      "body": "The habit leaves the list. XP you already earned stays."
+    },
+    "form": {
+      "title": "Name",
+      "titleRequired": "Name the habit",
+      "schedule": "When to do it",
+      "fixed": "On set weekdays",
+      "flexible": "A few times a week",
+      "days": "Weekdays",
+      "daysRequired": "Pick at least one day",
+      "weeklyTarget": "Times a week",
+      "xp": "XP per completion",
+      "xpHint": "From 0 to 200. A partial completion earns half.",
+      "xpInvalid": "XP is a number from 0 to 200"
+    },
+    "starter": {
+      "open": "Examples",
+      "title": "Example habits",
+      "body": "Tick the ones that fit you. You can edit or delete any of them later.",
+      "action": "Add selected",
+      "items": {
+        "reading": "Reading",
+        "english": "English",
+        "review": "Reviewing what I learned",
+        "projects": "Working on projects",
+        "sat": "SAT preparation",
+        "planning": "Plan for tomorrow",
+        "prayer": "Prayer (namaz)",
+        "rest": "Rest away from screens",
+        "sleep": "Sleep on schedule"
+      }
+    }
+  },
+  "focus": {
+    "lead": "One task, one timer. XP comes from minutes of real work — up to {{cap}} minutes per session, so breaks beat marathons.",
+    "presets": "Presets",
+    "minutes": "Work, minutes",
+    "breakMinutes": "Break, minutes",
+    "task": "Task",
+    "taskHint": "Session XP goes to this task’s skills. The task itself stays open.",
+    "noTask": "No task",
+    "quiet": "Hide notifications during the session",
+    "invalid": "Work is 1 to 180 minutes, the break is 0 to 60.",
+    "start": "Start session",
+    "resume": "Resume",
+    "finish": "Finish",
+    "discard": "Cancel without saving",
+    "skipBreak": "End break",
+    "fullscreen": "Full screen",
+    "paused": "Paused",
+    "phase": {
+      "focus": "Work",
+      "break": "Break"
+    },
+    "earning": "Earned so far: +{{xp}} XP",
+    "indicator": "Focus session running, {{time}} left",
+    "history": "Session history",
+    "historyEmpty": "Finished sessions will appear here.",
+    "todaySummary": "Today: sessions — {{count}}, minutes — {{minutes}}",
+    "minutesShort": "{{count}} min"
+  },
+  "recovery": {
+    "lead": "Illness, tiredness, a hard week — all part of the road. Turn this on and the system will wait.",
+    "until": "Back after",
+    "untilHint": "Optional. The mode turns itself off the day after this date.",
+    "untilInvalid": "Pick today or a future date",
+    "shiftDeadlines": "Move quest deadlines that fall in this period to the day I return",
+    "note": "Note to self",
+    "noteHint": "Optional. Stored only on this device.",
+    "start": "Turn on recovery mode",
+    "end": "Back to work",
+    "started": "Recovery mode is on",
+    "shifted_one": "Moved the deadline of {{count}} quest",
+    "shifted_other": "Moved the deadlines of {{count}} quests",
+    "active": "Recovery mode is on",
+    "activeUntil": "Recovery mode is on until {{date}}",
+    "activeBody": "Nothing expires or resets. Quests and habits wait; you can still tick something off if you feel like it.",
+    "banner": "Recovery mode is on: tasks wait, progress is kept.",
+    "dashboard": "Today is for rest. Your tasks will wait, and your progress is kept.",
+    "promises": {
+      "title": "What stays in place",
+      "xp": "All the XP you earned",
+      "rank": "Level and rank",
+      "achievements": "Skills, goals and campaigns",
+      "habits": "Habit history — there are no streaks to break here",
+      "penalties": "No penalties for missed days",
+      "judgement": "No scores or reminders about “lost time”"
     }
   }
 }

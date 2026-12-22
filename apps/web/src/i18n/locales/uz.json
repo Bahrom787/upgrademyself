@@ -270,7 +270,9 @@
       "manual": "Qoʻlda qoʻshilgan",
       "reversal": "Bekor qilingan",
       "goal": "Maqsad",
-      "campaign": "Kampaniya"
+      "campaign": "Kampaniya",
+      "habit": "Odat",
+      "focus": "Fokus"
     },
     "reversed": "bekor qilindi",
     "undo": "“{{title}}” uchun tajribani bekor qilish"
@@ -295,7 +297,11 @@
     "skillUpBody": "{{name}} — {{level}}-daraja",
     "stagePassed": "STAGE CLEARED",
     "goalAchieved": "GOAL ACHIEVED",
-    "campaignCompleted": "CAMPAIGN COMPLETED"
+    "campaignCompleted": "CAMPAIGN COMPLETED",
+    "habitDone": "Odat bajarildi",
+    "focusDone": "Fokus sessiyasi yakunlandi",
+    "focusDoneBody": "{{minutes}} daqiqa ish — +{{xp}} XP",
+    "focusTooShort": "Sessiya saqlandi. Tajriba {{minutes}} daqiqadan boshlab beriladi."
   },
   "settings": {
     "lead": "Barcha sozlamalar shu qurilmada saqlanadi.",
@@ -641,6 +647,126 @@
       "addStage": "Bosqich qoʻshish",
       "addChapter": "Bob qoʻshish",
       "chapterDefault": "{{number}}-bob"
+    }
+  },
+  "habits": {
+    "lead": "Kichik muntazam harakatlar. Kun oʻtkazib yuborilsa, hech narsa yoʻqolmaydi: seriya ham, jarima ham yoʻq, faqat bajarilgani hisoblanadi.",
+    "new": "Yangi odat",
+    "create": "Odat yaratish",
+    "editTitle": "Odatni oʻzgartirish",
+    "edit": "«{{title}}»ni oʻzgartirish",
+    "delete": "«{{title}}»ni oʻchirish",
+    "deleted": "Odat oʻchirildi",
+    "complete": "«{{title}}»ni bugun bajarildi deb belgilash",
+    "completeShort": "Bajarildi deb belgilash",
+    "undo": "«{{title}}»ning bugungi belgisini olib tashlash",
+    "undoShort": "Belgini olib tashlash",
+    "partial": "Qisman bajarildi",
+    "everyDay": "Har kuni",
+    "timesPerWeek_one": "Haftada {{count}} marta",
+    "timesPerWeek_other": "Haftada {{count}} marta",
+    "week": "Bu hafta: {{goal}} tadan {{done}} tasi",
+    "total_one": "jami {{count}} ta belgi",
+    "total_other": "jami {{count}} ta belgi",
+    "historyLabel": "Oxirgi {{days}} kundagi belgilar: {{count}}",
+    "status": {
+      "active": "Faol",
+      "paused": "Pauzada",
+      "archived": "Arxivda"
+    },
+    "empty": {
+      "title": "Hozircha odatlar yoʻq",
+      "hint": "Oʻzingiznikini yarating yoki namunalardan tanlang. Bir-ikkitasidan boshlang — shunda davom ettirish osonroq."
+    },
+    "deleteConfirm": {
+      "title": "Odat oʻchirilsinmi?",
+      "body": "Odat roʻyxatdan olib tashlanadi. Olingan tajriba saqlanib qoladi."
+    },
+    "form": {
+      "title": "Nomi",
+      "titleRequired": "Odatga nom bering",
+      "schedule": "Qachon bajariladi",
+      "fixed": "Hafta kunlari boʻyicha",
+      "flexible": "Haftada bir necha marta",
+      "days": "Hafta kunlari",
+      "daysRequired": "Kamida bitta kunni tanlang",
+      "weeklyTarget": "Haftada necha marta",
+      "xp": "Bajarish uchun tajriba",
+      "xpHint": "0 dan 200 gacha. Qisman bajarilsa, yarmi beriladi.",
+      "xpInvalid": "Tajriba — 0 dan 200 gacha son"
+    },
+    "starter": {
+      "open": "Namunalar",
+      "title": "Odat namunalari",
+      "body": "Sizga mos keladiganlarini belgilang. Keyin istalganini oʻzgartirish yoki oʻchirish mumkin.",
+      "action": "Tanlanganlarni qoʻshish",
+      "items": {
+        "reading": "Kitob oʻqish",
+        "english": "Ingliz tili",
+        "review": "Oʻtilganlarni takrorlash",
+        "projects": "Loyihalar ustida ishlash",
+        "sat": "SATga tayyorgarlik",
+        "planning": "Ertangi kun rejasi",
+        "prayer": "Namoz",
+        "rest": "Ekransiz dam olish",
+        "sleep": "Rejim boʻyicha uyqu"
+      }
+    }
+  },
+  "focus": {
+    "lead": "Bitta vazifa, bitta taymer. Tajriba haqiqiy ish daqiqalari uchun beriladi — bir sessiyada {{cap}} daqiqagacha, shuning uchun tanaffus marafondan foydaliroq.",
+    "presets": "Tayyor rejimlar",
+    "minutes": "Ish, daqiqa",
+    "breakMinutes": "Tanaffus, daqiqa",
+    "task": "Vazifa",
+    "taskHint": "Sessiya tajribasi shu vazifaning koʻnikmalariga boradi. Vazifaning oʻzi yopilmaydi.",
+    "noTask": "Vazifasiz",
+    "quiet": "Sessiya vaqtida bildirishnomalarni koʻrsatmaslik",
+    "invalid": "Ish — 1 dan 180 daqiqagacha, tanaffus — 0 dan 60 gacha.",
+    "start": "Sessiyani boshlash",
+    "resume": "Davom ettirish",
+    "finish": "Yakunlash",
+    "discard": "Saqlamasdan bekor qilish",
+    "skipBreak": "Tanaffusni tugatish",
+    "fullscreen": "Toʻliq ekran",
+    "paused": "Pauza",
+    "phase": {
+      "focus": "Ish",
+      "break": "Tanaffus"
+    },
+    "earning": "Hozirgacha: +{{xp}} XP",
+    "indicator": "Fokus sessiyasi davom etmoqda, {{time}} qoldi",
+    "history": "Sessiyalar tarixi",
+    "historyEmpty": "Yakunlangan sessiyalar shu yerda koʻrinadi.",
+    "todaySummary": "Bugun: sessiyalar — {{count}}, daqiqalar — {{minutes}}",
+    "minutesShort": "{{count}} daq"
+  },
+  "recovery": {
+    "lead": "Kasallik, charchoq, ogʻir hafta — bular ham yoʻlning bir qismi. Rejimni yoqing, tizim kutib turadi.",
+    "until": "Qaytish sanasi",
+    "untilHint": "Ixtiyoriy. Rejim shu sanadan keyingi kuni oʻzi oʻchadi.",
+    "untilInvalid": "Bugungi yoki kelajakdagi sanani tanlang",
+    "shiftDeadlines": "Shu davrga toʻgʻri keladigan kvest muddatlarini qaytish kuniga koʻchirish",
+    "note": "Oʻzim uchun eslatma",
+    "noteHint": "Ixtiyoriy. Faqat shu qurilmada saqlanadi.",
+    "start": "Tiklanish rejimini yoqish",
+    "end": "Ishga qaytish",
+    "started": "Tiklanish rejimi yoqildi",
+    "shifted_one": "{{count}} ta kvest muddati koʻchirildi",
+    "shifted_other": "{{count}} ta kvest muddati koʻchirildi",
+    "active": "Tiklanish rejimi yoqilgan",
+    "activeUntil": "Tiklanish rejimi {{date}} gacha yoqilgan",
+    "activeBody": "Hech narsa kuymaydi va nolga tushmaydi. Kvestlar va odatlar kutib turadi; xohlasangiz, hozir ham biror narsani belgilashingiz mumkin.",
+    "banner": "Tiklanish rejimi yoqilgan: vazifalar kutadi, natijalar saqlangan.",
+    "dashboard": "Bugun — dam olish kuni. Vazifalar hech qayerga ketmaydi, natijalar saqlangan.",
+    "promises": {
+      "title": "Nima joyida qoladi",
+      "xp": "Toʻplangan barcha tajriba",
+      "rank": "Daraja va rank",
+      "achievements": "Koʻnikmalar, maqsadlar va kampaniyalar",
+      "habits": "Odatlar tarixi — bu yerda «uzilib qoladigan» seriyalar yoʻq",
+      "penalties": "Oʻtkazib yuborilgan kunlar uchun jarima yoʻq",
+      "judgement": "Baholash ham, «yoʻqotilgan vaqt» haqida eslatmalar ham yoʻq"
     }
   }
 }

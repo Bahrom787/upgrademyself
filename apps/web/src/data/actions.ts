@@ -12,6 +12,9 @@ import type {
   EditableStatus,
   Goal,
   GoalInput,
+  Habit,
+  HabitInput,
+  HabitStatus,
   Quest,
   QuestInput,
   SettingsPatch,
@@ -335,6 +338,79 @@ export function useActions() {
           });
         }
       },
+
+      createHabit: (input: HabitInput) =>
+        attempt(() => core.createHabit(storage, input, new Date())),
+      updateHabit: (id: string, patch: Partial<HabitInput> & { status?: HabitStatus }) =>
+        attempt(() => core.updateHabit(storage, id, patch, new Date())),
+      async deleteHabit(habit: Habit): Promise<void> {
+        const done = await attempt(async () => {
+          await core.deleteHabit(storage, habit.id);
+          return true;
+        });
+        if (done) {
+          ui().pushToast({
+            kind: 'info',
+            title: t('habits.deleted'),
+            body: habit.title,
+            durationMs: 3500,
+          });
+        }
+      },
+      async undoHabit(completionId: string): Promise<void> {
+        const result = await attempt(() =>
+          core.undoHabitCompletion(storage, completionId, new Date()),
+        );
+        if (result?.outcome === 'undone') sound('undo');
+      },
+      async completeHabit(habit: Habit, partial = false): Promise<void> {
+        const result = await attempt(() =>
+          core.completeHabit(storage, habit.id, new Date(), partial),
+        );
+        if (result?.outcome !== 'completed' || !result.completion) return;
+        const completionId = result.completion.id;
+        ui().pushToast({
+          kind: 'reward',
+          title: t('toast.habitDone'),
+          body: `${habit.title} — +${result.xp?.transaction.amount ?? 0} XP`,
+          action: {
+            label: t('common.undo'),
+            run: () =>
+              void core.undoHabitCompletion(storage, completionId, new Date()).then(refresh),
+          },
+          durationMs: 5000,
+        });
+        celebrate(result.xp);
+      },
+
+      /** Records a finished focus session. Safe to call twice for the same run. */
+      async finishFocus(input: core.FinishFocusInput): Promise<void> {
+        const result = await attempt(() => core.finishFocusSession(storage, input, new Date()));
+        if (result?.outcome !== 'recorded') return;
+        const earned = result.xp?.transaction.amount ?? 0;
+        ui().pushToast({
+          kind: earned > 0 ? 'reward' : 'info',
+          title: t('toast.focusDone'),
+          body:
+            earned > 0
+              ? t('toast.focusDoneBody', { minutes: result.session.focusedMinutes, xp: earned })
+              : t('toast.focusTooShort', { minutes: core.FOCUS_MIN_MINUTES }),
+          durationMs: 7000,
+        });
+        celebrate(result.xp);
+      },
+
+      async startRecovery(input: core.StartRecoveryInput): Promise<boolean> {
+        const result = await attempt(() => core.startRecovery(storage, input, new Date()));
+        if (!result) return false;
+        ui().pushToast({
+          kind: 'success',
+          title: t('recovery.started'),
+          body: result.shifted > 0 ? t('recovery.shifted', { count: result.shifted }) : undefined,
+        });
+        return true;
+      },
+      endRecovery: () => attempt(() => core.endRecovery(storage, new Date())),
 
       createSkill: (input: SkillInput) =>
         attempt(() => core.createSkill(storage, input, new Date())),

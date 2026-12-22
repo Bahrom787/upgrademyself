@@ -16,4 +16,7 @@ export * from './skills/service';
 export * from './goals/service';
 export * from './campaigns/service';
 export * from './campaigns/templates';
+export * from './habits/service';
+export * from './focus/service';
+export * from './recovery';
 export { MemoryStorage } from './storage/memory';

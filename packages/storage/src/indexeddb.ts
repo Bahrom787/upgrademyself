@@ -77,6 +77,23 @@ const MIGRATIONS: readonly Migration[] = [
         });
     },
   },
+  {
+    // Habits, focus sessions, recovery mode.
+    version: 4,
+    stores: {
+      habits: storeDefinition('habits'),
+      habitCompletions: storeDefinition('habitCompletions'),
+      focusSessions: storeDefinition('focusSessions'),
+    },
+    upgrade: async (tx) => {
+      await tx
+        .table('settings')
+        .toCollection()
+        .modify((settings: { recovery?: unknown }) => {
+          settings.recovery ??= { active: false, startedAt: null, until: null, note: '' };
+        });
+    },
+  },
 ];
 
 function isConstraintError(error: unknown): boolean {

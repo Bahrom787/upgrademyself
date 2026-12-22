@@ -302,9 +302,74 @@ export const campaignSchema = campaignInputSchema.extend({
 });
 export type Campaign = z.infer<typeof campaignSchema>;
 
+// ── Habits (schema v4) ───────────────────────────────────────────────────────
+
+export const HABIT_STATUSES = ['active', 'paused', 'archived'] as const;
+export type HabitStatus = (typeof HABIT_STATUSES)[number];
+
+export const habitInputSchema = z.object({
+  title: z.string().trim().min(1).max(120),
+  notes: z.string().max(1000),
+  /** ISO weekdays (1 = Monday … 7 = Sunday) the habit is planned for. */
+  days: z.array(z.number().int().min(1).max(7)).min(1).max(7),
+  /** Flexible schedule: "N times a week, any days". Overrides `days` when set. */
+  weeklyTarget: z.number().int().min(1).max(7).nullable(),
+  /** XP for one full completion. A partial completion gives half. */
+  xpReward: z.number().int().min(0).max(200),
+  skillIds: z.array(z.string()).max(8),
+  goalId: z.string().nullable(),
+});
+export type HabitInput = z.infer<typeof habitInputSchema>;
+
+export const habitSchema = habitInputSchema.extend({
+  id: z.string().min(1),
+  status: z.enum(HABIT_STATUSES),
+  createdAt: isoDateTime,
+  updatedAt: isoDateTime,
+});
+export type Habit = z.infer<typeof habitSchema>;
+
+export const habitCompletionSchema = z.object({
+  id: z.string().min(1),
+  habitId: z.string().min(1),
+  /** Local calendar day, YYYY-MM-DD. */
+  dayKey: z.string().min(1),
+  /** `${habitId}:${dayKey}` while active, `undone:${id}` afterwards — unique. */
+  activeKey: z.string().min(1),
+  partial: z.boolean(),
+  xpTransactionId: z.string().min(1),
+  completedAt: isoDateTime,
+  undoneAt: isoDateTime.nullable(),
+});
+export type HabitCompletion = z.infer<typeof habitCompletionSchema>;
+
+// ── Focus sessions (schema v4) ───────────────────────────────────────────────
+
+export const focusSessionSchema = z.object({
+  id: z.string().min(1),
+  questId: z.string().nullable(),
+  /** Title of the task at the time, kept for history. */
+  label: z.string().max(160),
+  plannedMinutes: z.number().int().min(1).max(600),
+  /** Minutes actually spent focusing (pauses excluded). */
+  focusedMinutes: z.number().int().min(0).max(600),
+  startedAt: isoDateTime,
+  endedAt: isoDateTime,
+  xpTransactionId: z.string().nullable(),
+});
+export type FocusSession = z.infer<typeof focusSessionSchema>;
+
 // ── Ledgers ──────────────────────────────────────────────────────────────────
 
-export const LEDGER_SOURCES = ['quest', 'manual', 'reversal', 'goal', 'campaign'] as const;
+export const LEDGER_SOURCES = [
+  'quest',
+  'manual',
+  'reversal',
+  'goal',
+  'campaign',
+  'habit',
+  'focus',
+] as const;
 export type LedgerSourceKind = (typeof LEDGER_SOURCES)[number];
 
 const ledgerBase = {
@@ -357,6 +422,16 @@ export const appSettingsSchema = z.object({
     xpExponent: z.number().min(0).max(3),
     skillPointsPerLevel: z.number().int().min(0).max(100),
   }),
+  /** Recovery mode: a planned rest. Nothing is ever lost or penalised while it is on. (v4) */
+  recovery: z
+    .object({
+      active: z.boolean(),
+      startedAt: isoDateTime.nullable(),
+      /** Planned return; recovery ends by itself once this moment has passed. */
+      until: isoDateTime.nullable(),
+      note: z.string().max(1000),
+    })
+    .default({ active: false, startedAt: null, until: null, note: '' }),
   updatedAt: isoDateTime,
 });
 export type AppSettings = z.infer<typeof appSettingsSchema>;
@@ -374,6 +449,9 @@ export interface Tables {
   skills: Skill;
   goals: Goal;
   campaigns: Campaign;
+  habits: Habit;
+  habitCompletions: HabitCompletion;
+  focusSessions: FocusSession;
 }
 export type TableName = keyof Tables;
 
@@ -388,4 +466,7 @@ export const tableSchemas: { [K in TableName]: z.ZodType<Tables[K], unknown> } =
   skills: skillSchema,
   goals: goalSchema,
   campaigns: campaignSchema,
+  habits: habitSchema,
+  habitCompletions: habitCompletionSchema,
+  focusSessions: focusSessionSchema,
 };
