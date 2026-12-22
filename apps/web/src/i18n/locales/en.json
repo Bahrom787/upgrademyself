@@ -230,7 +230,21 @@
     "available": "Available quests",
     "campaigns": "Campaigns",
     "goals": "Main goals",
-    "allGoals": "All goals"
+    "allGoals": "All goals",
+    "widget": {
+      "today": "Today",
+      "bosses": "Bosses",
+      "challenges": "Challenges",
+      "campaigns": "Campaigns",
+      "goals": "Main goals",
+      "stats": "Quests completed",
+      "recent": "Recent XP"
+    },
+    "editor": {
+      "open": "Customize the home screen",
+      "title": "Home screen blocks",
+      "hint": "Change the order and hide what you do not need. On a wide screen “Today” takes the large column and the rest sit beside it in the chosen order."
+    }
   },
   "profile": {
     "lead": "The character is you. Everything here reflects what you did in real life.",
@@ -382,6 +396,18 @@
         "invalid-records": "The file contains damaged records. Nothing was changed.",
         "checksum-mismatch": "The file was modified or damaged: the checksum does not match. Nothing was changed."
       }
+    },
+    "backdrop": {
+      "label": "Backdrop",
+      "hint": "The live backdrop answers the mouse and draws nothing while it is still. On phones and with animations off it stays static.",
+      "off": "No grid",
+      "static": "Grid",
+      "interactive": "Live grid"
+    },
+    "fullscreen": {
+      "enter": "Go fullscreen",
+      "exit": "Exit fullscreen",
+      "hint": "F11 and the command in search (Ctrl K) work too."
     }
   },
   "storage": {
@@ -1654,6 +1680,65 @@
     "empty": {
       "title": "Nothing to count yet",
       "hint": "Charts appear after the first completed quest, habit mark or focus session."
+    }
+  },
+  "palette": {
+    "open": "Search and commands",
+    "label": "Commands",
+    "placeholder": "Where to go or what to do…",
+    "empty": "Nothing found. Try another word.",
+    "group": {
+      "do": "Actions",
+      "go": "Sections",
+      "quest": "Quests",
+      "theme": "Themes"
+    },
+    "newQuest": "New quest",
+    "newHabit": "New habit",
+    "newGoal": "New goal",
+    "newEvent": "New calendar event",
+    "soundOff": "Turn sound off",
+    "soundOn": "Turn sound on",
+    "fullscreen": "Fullscreen: enter or exit",
+    "theme": "Theme: {{name}}"
+  },
+  "themeEditor": {
+    "own": "Your themes",
+    "ownHint": "Build your own theme from the current one: seven colours, corner radius, glow and blur. The rest is derived so that text stays readable.",
+    "create": "Create from the current theme",
+    "import": "Import a theme",
+    "imported": "Theme added",
+    "importFailed": "The file did not fit",
+    "importFailedBody": "This is not a SYSTEM theme file, or it contains values that are not allowed.",
+    "title": "Your theme",
+    "name": "Name",
+    "defaultName": "{{name}} — mine",
+    "save": "Save and apply",
+    "edit": "Edit the theme “{{name}}”",
+    "export": "Download the theme “{{name}}”",
+    "delete": "Delete the theme “{{name}}”",
+    "color": {
+      "bg": "Background",
+      "panel": "Panels",
+      "line": "Lines",
+      "fg": "Text",
+      "muted": "Secondary text",
+      "primary": "Primary",
+      "accent": "Accent"
+    },
+    "radius": "Corner radius",
+    "glow": "Glow",
+    "blur": "Glass blur",
+    "sample": {
+      "title": "System window",
+      "text": "This is how regular and secondary text look.",
+      "button": "Button"
+    },
+    "problem": {
+      "blocking": "The text is almost invisible on this background. Add contrast between text and background — the theme cannot be saved like this.",
+      "fg": "The text is hard to read: add contrast between text and panels.",
+      "muted": "Secondary text blends into the panels.",
+      "primary": "The primary colour is hard to see on panels: buttons and bars will get lost."
     }
   }
 }

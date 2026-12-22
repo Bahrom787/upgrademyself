@@ -194,6 +194,12 @@ const MIGRATIONS: readonly Migration[] = [
         });
     },
   },
+  {
+    // `appearance` in settings. Stored settings get the defaults when read, so there is
+    // nothing to rewrite — the entry exists to keep database and schema versions in step.
+    version: 10,
+    stores: {},
+  },
 ];
 
 function isConstraintError(error: unknown): boolean {

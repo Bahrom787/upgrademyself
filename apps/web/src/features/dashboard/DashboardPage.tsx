@@ -7,7 +7,7 @@ import {
   type Language,
 } from '@system/core';
 import { ArrowRight, Coins, HeartPulse, Plus, Timer, Zap } from 'lucide-react';
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { formatDateTime, formatNumber } from '@/data/format';
@@ -39,6 +39,12 @@ import { SigilFrame } from '@/ui/Cosmetics';
 import { EmptyState, Panel, PanelTitle } from '@/ui/Panel';
 import { Avatar, LevelSigil, RankBadge } from '@/ui/Sigils';
 import { XpBar } from '@/ui/XpBar';
+import {
+  BossesWidget,
+  ChallengesWidget,
+  DashboardLayout,
+  type DashboardWidgetId,
+} from './DashboardLayout';
 
 const UPCOMING_LIMIT = 4;
 const PRIORITY_RANK = { critical: 0, high: 1, medium: 2, low: 3 } as const;
@@ -115,6 +121,241 @@ export function DashboardPage() {
     };
   }, [completions, now, settings.timeZone, today]);
 
+  const widgets: Record<DashboardWidgetId, ReactNode> = {
+    today: (
+      <Panel className="p-4 sm:p-5">
+        <PanelTitle
+          aside={
+            <span className="flex min-w-0 flex-wrap items-center justify-end gap-1">
+              <Link
+                to="/recovery"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted hover:bg-fg/5 hover:text-fg"
+                aria-label={t('nav.recovery')}
+                title={t('nav.recovery')}
+              >
+                <HeartPulse className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/focus"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2 text-sm text-muted hover:bg-fg/5 hover:text-fg"
+              >
+                <Timer className="h-4 w-4" aria-hidden="true" />
+                <span className="max-sm:sr-only">{t('nav.focus')}</span>
+              </Link>
+              <Button variant="primary" size="sm" onClick={() => openQuestEditor()}>
+                <Plus className="h-4 w-4" aria-hidden="true" />
+                {t('quests.new')}
+              </Button>
+            </span>
+          }
+        >
+          {t('dashboard.today')}
+        </PanelTitle>
+        {recovering ? (
+          <p
+            className="rounded-lg border border-success/40 bg-success/10 px-3 py-3 text-sm"
+            data-testid="dashboard-rest"
+          >
+            {t('recovery.dashboard')}
+          </p>
+        ) : (
+          <>
+            {schedule.length > 0 && (
+              <Link
+                to="/calendar"
+                className="mb-4 flex flex-wrap gap-1.5 rounded-lg border border-line/70 p-2 text-sm hover:border-primary/60"
+                data-testid="today-schedule"
+                aria-label={t('calendar.todayLink')}
+              >
+                {schedule.map((item) => (
+                  <span
+                    key={item.event.id}
+                    className="inline-flex max-w-full items-center gap-1.5 rounded-md border-l-[3px] px-2 py-0.5"
+                    style={{ borderColor: CATEGORY_COLOR[item.event.category] }}
+                  >
+                    <span className="shrink-0 tabular-nums text-muted">
+                      {item.event.allDay ? t('calendar.allDay') : timeRange(item)}
+                    </span>
+                    <span className="truncate">{item.event.title}</span>
+                  </span>
+                ))}
+              </Link>
+            )}
+            {habitsToday.length > 0 && (
+              <ul className="mb-4 grid gap-2 sm:grid-cols-2" data-testid="today-habits">
+                {habitsToday.map((view) => (
+                  <li key={view.habit.id} className="sys-window flex items-center gap-3 p-2 pr-3">
+                    <HabitCheck view={view} />
+                    <span className="min-w-0 flex-1 break-words text-sm">{view.habit.title}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {todayQuests.length === 0 ? (
+              quests.length === 0 ? (
+                <EmptyState title={t('quests.empty.title')} hint={t('quests.empty.hint')} />
+              ) : (
+                <p className="text-sm text-muted">{t('dashboard.todayEmpty')}</p>
+              )
+            ) : (
+              <ul className="flex flex-col gap-2" data-testid="today-quests">
+                {todayQuests.map((quest) => (
+                  <li key={quest.id}>
+                    <QuestCard
+                      quest={quest}
+                      completion={activeCompletions.get(quest.id)}
+                      now={now}
+                      compact
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {upcoming.length > 0 && (
+              <>
+                <h3 className="mb-2 mt-5 font-sans text-sm font-medium text-muted">
+                  {t('dashboard.available')}
+                </h3>
+                <ul className="flex flex-col gap-2" data-testid="available-quests">
+                  {upcoming.slice(0, UPCOMING_LIMIT).map((quest) => (
+                    <li key={quest.id}>
+                      <QuestCard quest={quest} completion={undefined} now={now} compact />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </>
+        )}
+
+        <Link
+          to="/quests"
+          className="mt-4 inline-flex items-center gap-1.5 text-sm text-primary underline-offset-4 hover:underline"
+        >
+          {hiddenUpcoming > 0
+            ? t('dashboard.moreQuests', { count: hiddenUpcoming })
+            : t('dashboard.allQuests')}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </Panel>
+    ),
+    bosses: <BossesWidget />,
+    challenges: <ChallengesWidget />,
+    campaigns:
+      campaigns.length > 0 ? (
+        <Panel className="p-4 sm:p-5" data-testid="dashboard-campaigns">
+          <PanelTitle>{t('dashboard.campaigns')}</PanelTitle>
+          <ul className="flex flex-col gap-3">
+            {campaigns.map((campaign) => {
+              const progress = campaignProgress(campaign, quests);
+              return (
+                <li key={campaign.id}>
+                  <Link to={`/campaigns/${campaign.id}`} className="group block">
+                    <span className="flex items-baseline justify-between gap-3">
+                      <span className="min-w-0 truncate font-medium group-hover:text-primary">
+                        {campaign.title}
+                      </span>
+                      <span className="shrink-0 text-sm tabular-nums text-muted">
+                        {progress.done} / {progress.total}
+                      </span>
+                    </span>
+                    <span className="mt-1.5 block">
+                      <ProgressBar fraction={progress.fraction} label={campaign.title} />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </Panel>
+      ) : null,
+    goals:
+      mainGoals.length > 0 ? (
+        <Panel className="p-4 sm:p-5" data-testid="dashboard-goals">
+          <PanelTitle
+            aside={
+              <Link to="/goals" className="text-sm text-primary underline-offset-4 hover:underline">
+                {t('dashboard.allGoals')}
+              </Link>
+            }
+          >
+            {t('dashboard.goals')}
+          </PanelTitle>
+          <ul className="flex flex-col gap-3">
+            {mainGoals.map((goal) => {
+              const progress = goalProgress(goal, quests, allGoals);
+              return (
+                <li key={goal.id}>
+                  <span className="flex items-baseline justify-between gap-3">
+                    <span className="min-w-0 truncate">{goal.title}</span>
+                    <span className="shrink-0 text-sm tabular-nums text-muted">
+                      {Math.round(progress.fraction * 100)}%
+                    </span>
+                  </span>
+                  <span className="mt-1.5 block">
+                    <ProgressBar fraction={progress.fraction} label={goal.title} />
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </Panel>
+      ) : null,
+    stats: (
+      <Panel className="p-4 sm:p-5">
+        <PanelTitle>{t('dashboard.stats')}</PanelTitle>
+        <dl className="grid grid-cols-2 gap-3">
+          {(
+            [
+              ['dashboard.stat.today', stats.today],
+              ['dashboard.stat.week', stats.week],
+              ['dashboard.stat.total', stats.total],
+              ['dashboard.stat.totalXp', progress.totalXp],
+            ] as const
+          ).map(([key, value]) => (
+            <div key={key} className="rounded-xl border border-line/70 p-3">
+              <dd className="font-display text-2xl font-semibold tabular-nums">
+                {formatNumber(value, language)}
+              </dd>
+              <dt className="mt-0.5 text-sm text-muted">{t(key)}</dt>
+            </div>
+          ))}
+        </dl>
+      </Panel>
+    ),
+    recent: (
+      <Panel className="p-4 sm:p-5">
+        <PanelTitle>{t('dashboard.recentXp')}</PanelTitle>
+        {ledger.length === 0 ? (
+          <p className="text-sm text-muted">{t('dashboard.recentXpEmpty')}</p>
+        ) : (
+          <ul className="flex flex-col divide-y divide-line/60">
+            {ledger.slice(0, 6).map((entry) => (
+              <li key={entry.id} className="flex items-baseline gap-3 py-2 text-sm">
+                <span className="min-w-0 flex-1 truncate">
+                  {entry.note || t(`ledger.source.${entry.sourceKind}`)}
+                </span>
+                <span className="shrink-0 text-xs text-muted">
+                  {formatDateTime(entry.createdAt, language, settings.timeZone)}
+                </span>
+                <span
+                  className={cn(
+                    'w-16 shrink-0 text-right font-display font-semibold tabular-nums',
+                    entry.amount >= 0 ? 'text-primary' : 'text-muted',
+                  )}
+                >
+                  {entry.amount >= 0 ? '+' : '−'}
+                  {Math.abs(entry.amount)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Panel>
+    ),
+  };
+
   return (
     <div className="flex flex-col gap-4">
       <Panel marked className="p-5 sm:p-6" aria-label={t('nav.profile')}>
@@ -175,239 +416,7 @@ export function DashboardPage() {
         </div>
       </Panel>
 
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
-        <Panel className="p-4 sm:p-5">
-          <PanelTitle
-            aside={
-              <span className="flex min-w-0 flex-wrap items-center justify-end gap-1">
-                <Link
-                  to="/recovery"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted hover:bg-fg/5 hover:text-fg"
-                  aria-label={t('nav.recovery')}
-                  title={t('nav.recovery')}
-                >
-                  <HeartPulse className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  to="/focus"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2 text-sm text-muted hover:bg-fg/5 hover:text-fg"
-                >
-                  <Timer className="h-4 w-4" aria-hidden="true" />
-                  <span className="max-sm:sr-only">{t('nav.focus')}</span>
-                </Link>
-                <Button variant="primary" size="sm" onClick={() => openQuestEditor()}>
-                  <Plus className="h-4 w-4" aria-hidden="true" />
-                  {t('quests.new')}
-                </Button>
-              </span>
-            }
-          >
-            {t('dashboard.today')}
-          </PanelTitle>
-          {recovering ? (
-            <p
-              className="rounded-lg border border-success/40 bg-success/10 px-3 py-3 text-sm"
-              data-testid="dashboard-rest"
-            >
-              {t('recovery.dashboard')}
-            </p>
-          ) : (
-            <>
-              {schedule.length > 0 && (
-                <Link
-                  to="/calendar"
-                  className="mb-4 flex flex-wrap gap-1.5 rounded-lg border border-line/70 p-2 text-sm hover:border-primary/60"
-                  data-testid="today-schedule"
-                  aria-label={t('calendar.todayLink')}
-                >
-                  {schedule.map((item) => (
-                    <span
-                      key={item.event.id}
-                      className="inline-flex max-w-full items-center gap-1.5 rounded-md border-l-[3px] px-2 py-0.5"
-                      style={{ borderColor: CATEGORY_COLOR[item.event.category] }}
-                    >
-                      <span className="shrink-0 tabular-nums text-muted">
-                        {item.event.allDay ? t('calendar.allDay') : timeRange(item)}
-                      </span>
-                      <span className="truncate">{item.event.title}</span>
-                    </span>
-                  ))}
-                </Link>
-              )}
-              {habitsToday.length > 0 && (
-                <ul className="mb-4 grid gap-2 sm:grid-cols-2" data-testid="today-habits">
-                  {habitsToday.map((view) => (
-                    <li key={view.habit.id} className="sys-window flex items-center gap-3 p-2 pr-3">
-                      <HabitCheck view={view} />
-                      <span className="min-w-0 flex-1 break-words text-sm">{view.habit.title}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {todayQuests.length === 0 ? (
-                quests.length === 0 ? (
-                  <EmptyState title={t('quests.empty.title')} hint={t('quests.empty.hint')} />
-                ) : (
-                  <p className="text-sm text-muted">{t('dashboard.todayEmpty')}</p>
-                )
-              ) : (
-                <ul className="flex flex-col gap-2" data-testid="today-quests">
-                  {todayQuests.map((quest) => (
-                    <li key={quest.id}>
-                      <QuestCard
-                        quest={quest}
-                        completion={activeCompletions.get(quest.id)}
-                        now={now}
-                        compact
-                      />
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              {upcoming.length > 0 && (
-                <>
-                  <h3 className="mb-2 mt-5 font-sans text-sm font-medium text-muted">
-                    {t('dashboard.available')}
-                  </h3>
-                  <ul className="flex flex-col gap-2" data-testid="available-quests">
-                    {upcoming.slice(0, UPCOMING_LIMIT).map((quest) => (
-                      <li key={quest.id}>
-                        <QuestCard quest={quest} completion={undefined} now={now} compact />
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
-            </>
-          )}
-
-          <Link
-            to="/quests"
-            className="mt-4 inline-flex items-center gap-1.5 text-sm text-primary underline-offset-4 hover:underline"
-          >
-            {hiddenUpcoming > 0
-              ? t('dashboard.moreQuests', { count: hiddenUpcoming })
-              : t('dashboard.allQuests')}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </Panel>
-
-        <div className="flex flex-col gap-4">
-          {campaigns.length > 0 && (
-            <Panel className="p-4 sm:p-5" data-testid="dashboard-campaigns">
-              <PanelTitle>{t('dashboard.campaigns')}</PanelTitle>
-              <ul className="flex flex-col gap-3">
-                {campaigns.map((campaign) => {
-                  const progress = campaignProgress(campaign, quests);
-                  return (
-                    <li key={campaign.id}>
-                      <Link to={`/campaigns/${campaign.id}`} className="group block">
-                        <span className="flex items-baseline justify-between gap-3">
-                          <span className="min-w-0 truncate font-medium group-hover:text-primary">
-                            {campaign.title}
-                          </span>
-                          <span className="shrink-0 text-sm tabular-nums text-muted">
-                            {progress.done} / {progress.total}
-                          </span>
-                        </span>
-                        <span className="mt-1.5 block">
-                          <ProgressBar fraction={progress.fraction} label={campaign.title} />
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </Panel>
-          )}
-
-          {mainGoals.length > 0 && (
-            <Panel className="p-4 sm:p-5" data-testid="dashboard-goals">
-              <PanelTitle
-                aside={
-                  <Link
-                    to="/goals"
-                    className="text-sm text-primary underline-offset-4 hover:underline"
-                  >
-                    {t('dashboard.allGoals')}
-                  </Link>
-                }
-              >
-                {t('dashboard.goals')}
-              </PanelTitle>
-              <ul className="flex flex-col gap-3">
-                {mainGoals.map((goal) => {
-                  const progress = goalProgress(goal, quests, allGoals);
-                  return (
-                    <li key={goal.id}>
-                      <span className="flex items-baseline justify-between gap-3">
-                        <span className="min-w-0 truncate">{goal.title}</span>
-                        <span className="shrink-0 text-sm tabular-nums text-muted">
-                          {Math.round(progress.fraction * 100)}%
-                        </span>
-                      </span>
-                      <span className="mt-1.5 block">
-                        <ProgressBar fraction={progress.fraction} label={goal.title} />
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </Panel>
-          )}
-
-          <Panel className="p-4 sm:p-5">
-            <PanelTitle>{t('dashboard.stats')}</PanelTitle>
-            <dl className="grid grid-cols-2 gap-3">
-              {(
-                [
-                  ['dashboard.stat.today', stats.today],
-                  ['dashboard.stat.week', stats.week],
-                  ['dashboard.stat.total', stats.total],
-                  ['dashboard.stat.totalXp', progress.totalXp],
-                ] as const
-              ).map(([key, value]) => (
-                <div key={key} className="rounded-xl border border-line/70 p-3">
-                  <dd className="font-display text-2xl font-semibold tabular-nums">
-                    {formatNumber(value, language)}
-                  </dd>
-                  <dt className="mt-0.5 text-sm text-muted">{t(key)}</dt>
-                </div>
-              ))}
-            </dl>
-          </Panel>
-
-          <Panel className="p-4 sm:p-5">
-            <PanelTitle>{t('dashboard.recentXp')}</PanelTitle>
-            {ledger.length === 0 ? (
-              <p className="text-sm text-muted">{t('dashboard.recentXpEmpty')}</p>
-            ) : (
-              <ul className="flex flex-col divide-y divide-line/60">
-                {ledger.slice(0, 6).map((entry) => (
-                  <li key={entry.id} className="flex items-baseline gap-3 py-2 text-sm">
-                    <span className="min-w-0 flex-1 truncate">
-                      {entry.note || t(`ledger.source.${entry.sourceKind}`)}
-                    </span>
-                    <span className="shrink-0 text-xs text-muted">
-                      {formatDateTime(entry.createdAt, language, settings.timeZone)}
-                    </span>
-                    <span
-                      className={cn(
-                        'w-16 shrink-0 text-right font-display font-semibold tabular-nums',
-                        entry.amount >= 0 ? 'text-primary' : 'text-muted',
-                      )}
-                    >
-                      {entry.amount >= 0 ? '+' : '−'}
-                      {Math.abs(entry.amount)}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Panel>
-        </div>
-      </div>
+      <DashboardLayout widgets={widgets} />
     </div>
   );
 }

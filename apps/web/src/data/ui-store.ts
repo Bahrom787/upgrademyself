@@ -46,6 +46,10 @@ export interface EventPreset {
 }
 
 interface UiState {
+  /** Command palette (Ctrl/Cmd+K). */
+  paletteOpen: boolean;
+  setPaletteOpen: (open: boolean) => void;
+
   toasts: Toast[];
   pushToast: (toast: Omit<Toast, 'id' | 'durationMs'> & { durationMs?: number }) => void;
   dismissToast: (id: string) => void;
@@ -99,6 +103,9 @@ interface UiState {
 const MAX_TOASTS = 4;
 
 export const useUi = create<UiState>((set) => ({
+  paletteOpen: false,
+  setPaletteOpen: (paletteOpen) => set({ paletteOpen }),
+
   toasts: [],
   quiet: false,
   setQuiet: (quiet) => set({ quiet }),

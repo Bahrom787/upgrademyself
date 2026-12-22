@@ -1,4 +1,5 @@
 import {
+  BACKDROP_MODES,
   LANGUAGES,
   MOTION_MODES,
   parseSnapshot,
@@ -7,7 +8,7 @@ import {
   type Snapshot,
   type SnapshotSummary,
 } from '@system/core';
-import { Download, RotateCcw, Trash2, Upload } from 'lucide-react';
+import { Download, Maximize, Minimize, RotateCcw, Trash2, Upload } from 'lucide-react';
 import { useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useServices } from '@/app/services';
@@ -20,6 +21,13 @@ import { Button } from '@/ui/Button';
 import { Dialog } from '@/ui/Dialog';
 import { Field, Input, Select } from '@/ui/Field';
 import { PageHeader, Panel, PanelTitle } from '@/ui/Panel';
+import {
+  fullscreenSupported,
+  toggleFullscreen,
+  useFullscreen,
+} from '@/features/appearance/fullscreen';
+import { CustomThemes } from '@/features/appearance/ThemeEditor';
+import { customToTheme } from '@/theme/themes';
 import { ThemePicker } from './ThemePicker';
 
 const MAX_BACKUP_BYTES = 50 * 1024 * 1024;
@@ -310,6 +318,7 @@ export function SettingsPage() {
   const { t } = useTranslation();
   const settings = useSettings();
   const actions = useActions();
+  const fullscreen = useFullscreen();
   const zones = useMemo(() => timeZones(settings.timeZone), [settings.timeZone]);
 
   return (
@@ -359,7 +368,9 @@ export function SettingsPage() {
         <ThemePicker
           value={settings.themeId}
           onChange={(themeId) => void actions.saveSettings({ themeId })}
+          extra={settings.appearance.customThemes.map(customToTheme)}
         />
+        <CustomThemes />
       </Panel>
 
       <Panel className="p-5">
@@ -380,6 +391,29 @@ export function SettingsPage() {
               {MOTION_MODES.map((mode) => (
                 <option key={mode} value={mode}>
                   {t(`settings.motion.${mode}`)}
+                </option>
+              ))}
+            </Select>
+          </Field>
+          <Field
+            label={t('settings.backdrop.label')}
+            htmlFor="settings-backdrop"
+            hint={t('settings.backdrop.hint')}
+          >
+            <Select
+              id="settings-backdrop"
+              value={settings.appearance.backdrop}
+              onChange={(event) => {
+                // Read now: by the time the save runs, React has put the old value back.
+                const backdrop = event.target.value as (typeof BACKDROP_MODES)[number];
+                void actions.saveSettings((current) => ({
+                  appearance: { ...current.appearance, backdrop },
+                }));
+              }}
+            >
+              {BACKDROP_MODES.map((mode) => (
+                <option key={mode} value={mode}>
+                  {t(`settings.backdrop.${mode}`)}
                 </option>
               ))}
             </Select>
@@ -417,6 +451,19 @@ export function SettingsPage() {
               />
             </label>
           </div>
+          {fullscreenSupported() && (
+            <div>
+              <Button onClick={() => void toggleFullscreen()}>
+                {fullscreen ? (
+                  <Minimize className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <Maximize className="h-4 w-4" aria-hidden="true" />
+                )}
+                {t(fullscreen ? 'settings.fullscreen.exit' : 'settings.fullscreen.enter')}
+              </Button>
+              <p className="mt-1.5 text-sm text-muted">{t('settings.fullscreen.hint')}</p>
+            </div>
+          )}
         </div>
       </Panel>
 

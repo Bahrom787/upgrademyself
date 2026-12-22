@@ -15,8 +15,9 @@ import type { TableName, Tables } from './model';
  * 8 — `aiProviders`, `aiConversations`, `aiMessages`, `aiMemories` tables; `ai` in settings.
  * 9 — `achievementUnlocks`, `notifications`, `challenges`, `bosses`, `shopItems`,
  *     `inventoryItems` tables; `bossId` on quests.
+ * 10 — `appearance` in settings (own themes, backdrop, Dashboard layout). No new tables.
  */
-export const SCHEMA_VERSION = 9;
+export const SCHEMA_VERSION = 10;
 
 export interface TableSpec {
   /** Non-unique secondary indexes. */
@@ -93,6 +94,7 @@ export const TABLES_BY_VERSION: Readonly<Record<number, readonly TableName[]>> =
   7: tablesOf(7),
   8: tablesOf(8),
   9: tablesOf(9),
+  10: tablesOf(10),
 };
 
 export class UniqueConstraintError extends Error {

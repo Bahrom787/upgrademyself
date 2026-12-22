@@ -1,4 +1,4 @@
-import { LayoutDashboard, Lock, Menu, Plus, ScrollText, UserRound } from 'lucide-react';
+import { LayoutDashboard, Lock, Menu, Plus, ScrollText, Search, UserRound } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink } from 'react-router';
@@ -47,6 +47,7 @@ export function BottomNav() {
   const unread = useNotifications().filter((item) => item.readAt === null).length;
   const openQuestEditor = useUi((state) => state.openQuestEditor);
   const [menuOpen, setMenuOpen] = useState(false);
+  const setPaletteOpen = useUi((state) => state.setPaletteOpen);
   const sections = orderedSections(settings.sidebar.order).filter(
     (section) => !settings.sidebar.hidden.includes(section.id),
   );
@@ -98,6 +99,17 @@ export function BottomNav() {
       </nav>
 
       <Dialog open={menuOpen} onOpenChange={setMenuOpen} title={t('nav.allSections')}>
+        <button
+          type="button"
+          className="mb-3 flex h-11 w-full items-center gap-2 rounded-xl border border-line px-3 text-sm text-muted"
+          onClick={() => {
+            setMenuOpen(false);
+            setPaletteOpen(true);
+          }}
+        >
+          <Search className="h-[18px] w-[18px]" aria-hidden="true" />
+          {t('palette.open')}
+        </button>
         <ul className="grid grid-cols-2 gap-2 min-[420px]:grid-cols-3">
           {sections.map((section) => {
             const Icon = section.icon;
