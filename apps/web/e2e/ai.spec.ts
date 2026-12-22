@@ -225,6 +225,7 @@ test('AI: an outside provider gets nothing until the user agrees', async ({ page
   await dialog.getByLabel('Ключ API').fill('e2e-test-key');
   await dialog.getByLabel('Модель').fill('qwen/qwen3-coder');
   await dialog.getByRole('button', { name: 'Сохранить' }).click();
+  await expect(dialog).toBeHidden();
   await expect(page.getByTestId('ai-provider')).toContainText('внешний сервер');
 
   await page.getByLabel('Сообщение').fill('Привет');

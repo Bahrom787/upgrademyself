@@ -69,10 +69,16 @@
 - ⬜ Автоматические сводки по расписанию, сжатие длинных диалогов, вызов инструментов (tool calling)
 - ⬜ Чтение документов и заметок моделью
 
-## Phase 5 — Advanced RPG Features ⬜
+## Phase 5 — Advanced RPG Features 🟡
 
-Inventory · Reward Shop · Boss Battles · Challenges · Achievements · Analytics ·
-Notification Center
+- ✅ Achievement Engine: 32 достижения, считаются по сделанному, без серий
+- ✅ Boss Battles: урон от привязанных квестов, финальный удар, без штрафа за пропуск
+- ✅ Challenges: готовые и свои, пять метрик, награда один раз
+- ✅ Reward Shop и Inventory: свои награды за System Credits, возврат неиспользованных
+- ✅ Notification Center: уровни, достижения, боссы, испытания
+- ✅ Титулы, рамки, эмблемы и коллекция — через улучшения за очки навыков (0.7.0)
+- ⬜ Analytics: графики опыта, квестов, фокуса, привычек и навыков
+- ⬜ Напоминания и системные уведомления (нужны PWA или настольная сборка)
 
 ## Phase 6 — Customization 🟡
 

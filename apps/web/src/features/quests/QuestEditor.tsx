@@ -22,6 +22,7 @@ import {
   useCampaigns,
   useClasses,
   useGoals,
+  useBosses,
   useCosmetics,
   useProjects,
   useQuestTemplates,
@@ -56,6 +57,7 @@ interface FormValues {
   campaignId: string;
   stageId: string;
   projectId: string;
+  bossId: string;
   subtasks: { id: string; title: string; done: boolean }[];
 }
 
@@ -84,6 +86,7 @@ function defaults(quest: Quest | undefined, preset: QuestPreset): FormValues {
       campaignId: form.campaignId ?? '',
       stageId: form.stageId ?? '',
       projectId: form.projectId ?? '',
+      bossId: form.bossId ?? '',
       subtasks: form.subtasks,
     };
   }
@@ -111,6 +114,7 @@ function defaults(quest: Quest | undefined, preset: QuestPreset): FormValues {
       campaignId: preset.campaignId ?? '',
       stageId: preset.stageId ?? '',
       projectId: preset.projectId ?? '',
+      bossId: preset.bossId ?? '',
       subtasks: [],
     };
   }
@@ -136,6 +140,7 @@ function defaults(quest: Quest | undefined, preset: QuestPreset): FormValues {
     campaignId: quest.campaignId ?? '',
     stageId: quest.stageId ?? '',
     projectId: quest.projectId ?? '',
+    bossId: quest.bossId ?? '',
     subtasks: quest.subtasks,
   };
 }
@@ -175,6 +180,7 @@ function toInput(values: FormValues): QuestInput {
     campaignId: values.campaignId || null,
     stageId: (values.campaignId && values.stageId) || null,
     projectId: values.projectId || null,
+    bossId: values.bossId || null,
     subtasks: values.subtasks
       .map((subtask) => ({ ...subtask, title: subtask.title.trim() }))
       .filter((subtask) => subtask.title.length > 0),
@@ -197,6 +203,7 @@ function QuestForm({
   const goals = useGoals().filter((goal) => goal.status !== 'archived');
   const campaigns = useCampaigns().filter((campaign) => campaign.status !== 'archived');
   const projects = useProjects().filter((project) => project.status !== 'archived');
+  const bosses = useBosses().filter((boss) => boss.defeatedAt === null);
   const isEdit = quest !== undefined;
   // A template brings its own rewards; they are not recalculated behind the user's back.
   const rewardTouched = useRef(isEdit || preset.template !== undefined);
@@ -495,8 +502,24 @@ function QuestForm({
         </Field>
       )}
 
-      {(goals.length > 0 || campaigns.length > 0 || projects.length > 0) && (
+      {(goals.length > 0 || campaigns.length > 0 || projects.length > 0 || bosses.length > 0) && (
         <div className="grid gap-4 sm:grid-cols-2">
+          {bosses.length > 0 && (
+            <Field
+              label={t('quests.form.boss')}
+              htmlFor="quest-boss"
+              hint={t('quests.form.bossHint')}
+            >
+              <Select id="quest-boss" {...register('bossId')}>
+                <option value="">{t('common.none')}</option>
+                {bosses.map((boss) => (
+                  <option key={boss.id} value={boss.id}>
+                    {boss.name}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+          )}
           {projects.length > 0 && (
             <Field label={t('quests.form.project')} htmlFor="quest-project">
               <Select id="quest-project" {...register('projectId')}>

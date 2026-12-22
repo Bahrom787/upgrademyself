@@ -66,7 +66,8 @@ test.describe('quests and XP', () => {
 
     await done.getByRole('button', { name: /^Отменить завершение/ }).click();
     await expect(page.getByTestId('xp-into-level')).toHaveText('0');
-    await expect(page.getByTestId('credits')).toHaveText('0');
+    // The quest's own credits are taken back; the 10 for the "First Quest" achievement stay.
+    await expect(page.getByTestId('credits')).toHaveText('10');
     expect(problems).toEqual([]);
   });
 

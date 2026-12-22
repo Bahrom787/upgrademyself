@@ -203,7 +203,9 @@
       "goal": "Goal",
       "campaign": "Campaign",
       "stage": "Campaign stage",
-      "project": "Project"
+      "project": "Project",
+      "boss": "Boss",
+      "bossHint": "A completed quest deals damage to the boss equal to its XP."
     },
     "allDone": {
       "title": "No active quests",
@@ -275,7 +277,11 @@
       "habit": "Habit",
       "focus": "Focus",
       "reading": "Reading and study",
-      "journal": "Journal"
+      "journal": "Journal",
+      "challenge": "Challenge",
+      "boss": "Boss victory",
+      "achievement": "Achievement",
+      "purchase": "Shop purchase"
     },
     "reversed": "reversed",
     "undo": "Undo the award for “{{title}}”"
@@ -307,7 +313,13 @@
     "focusTooShort": "Session saved. XP starts at {{minutes}} minutes.",
     "readingLogged": "Progress saved",
     "bookFinished": "Material finished",
-    "journalSaved": "Entry saved"
+    "journalSaved": "Entry saved",
+    "achievement": "ACHIEVEMENT UNLOCKED",
+    "challengeDone": "CHALLENGE COMPLETE",
+    "bossDefeated": "BOSS DEFEATED",
+    "rewardBought": "Reward bought",
+    "achievementsMany_one": "{{count}} achievement earned, +{{credits}} SC",
+    "achievementsMany_other": "{{count}} achievements earned, +{{credits}} SC"
   },
   "settings": {
     "lead": "All settings are saved on this device.",
@@ -1439,5 +1451,162 @@
       "parts": "This will be sent:",
       "agree": "I agree, send"
     }
+  },
+  "achievements": {
+    "lead": "Achievements are counted from what you did — they cannot be bought or lost. There are no streaks: totals count, not days in a row.",
+    "count": "{{earned}} of {{total}} earned"
+  },
+  "notifications": {
+    "lead": "What happened in the system: new levels, achievements, victories. Stored only on this device.",
+    "readAll": "Mark all as read",
+    "clearRead": "Delete read ones",
+    "read": "Read",
+    "delete": "Delete the notification “{{title}}”",
+    "kind": {
+      "achievement": "Achievement",
+      "level": "Level",
+      "boss": "Boss defeated",
+      "challenge": "Challenge complete",
+      "shop": "Shop",
+      "system": "System"
+    },
+    "empty": {
+      "title": "No notifications",
+      "hint": "New levels, achievements and boss victories will appear here."
+    },
+    "unread_one": "{{count}} unread notification",
+    "unread_other": "{{count}} unread notifications"
+  },
+  "challenges": {
+    "lead": "A goal for a few days. Reach it — get a reward. Miss it — nothing is lost, you can start again.",
+    "new": "Custom challenge",
+    "start": "Start the challenge",
+    "templates": "Ready-made challenges",
+    "claim": "Claim the reward",
+    "delete": "Delete the challenge “{{title}}”",
+    "endedHint": "Time is up. Nothing was lost — you can start the same one again.",
+    "daysLeft_one": "{{count}} day left",
+    "daysLeft_other": "{{count}} days left",
+    "state": {
+      "active": "Running",
+      "reached": "Target reached",
+      "completed": "Complete",
+      "ended": "Ended",
+      "upcoming": "Soon"
+    },
+    "metric": {
+      "quests": "Quests completed",
+      "focusMinutes": "Focus minutes",
+      "habitMarks": "Habit marks",
+      "readingUnits": "Library progress",
+      "xp": "XP earned"
+    },
+    "template": {
+      "quests-5": "5 quests in a week",
+      "focus-120": "120 focus minutes in a week",
+      "habits-10": "10 habit marks in a week",
+      "reading-100": "100 pages in two weeks",
+      "xp-1000": "1000 XP in two weeks"
+    },
+    "form": {
+      "title": "Title",
+      "metric": "What to count",
+      "target": "How many",
+      "days": "In how many days",
+      "invalid": "A title, a number from 1 and a length of 1 to 90 days are needed",
+      "hint": "The challenge starts today. The reward is set by the app — it depends on the length."
+    },
+    "empty": {
+      "title": "No challenges yet",
+      "hint": "Pick a ready-made one or make your own: a doable goal for a week or two."
+    }
+  },
+  "bosses": {
+    "lead": "A boss is a big real event: an exam, an olympiad, a release. Completed quests deal damage to it.",
+    "new": "New boss",
+    "create": "Create boss",
+    "editTitle": "Edit boss",
+    "edit": "Edit “{{name}}”",
+    "delete": "Delete “{{name}}”",
+    "questFor": "Quest against the boss",
+    "finish": "Final blow",
+    "hpLabel": "Health of the boss “{{name}}”",
+    "hp": "Health: {{hp}} of {{max}}",
+    "quests_one": "{{count}} quest",
+    "quests_other": "{{count}} quests",
+    "leftHint": "The day of the event has passed. Nothing was lost: change the date to fight again.",
+    "state": {
+      "fighting": "In battle",
+      "ready": "One blow left",
+      "defeated": "Defeated",
+      "left": "Left"
+    },
+    "sigil": {
+      "gate": "Gate",
+      "tower": "Tower",
+      "storm": "Storm",
+      "maze": "Maze",
+      "summit": "Summit"
+    },
+    "form": {
+      "name": "Boss name",
+      "invalid": "A name and health from 50 to 50,000 are needed",
+      "hp": "Health",
+      "deadline": "Day of the event",
+      "sigil": "Sigil",
+      "hint": "Health is the total XP of the quests that have to be done. The reward for winning is a fifth of the health, set by the app."
+    },
+    "empty": {
+      "title": "No bosses yet",
+      "hint": "Make your next big event a boss and link the preparation quests to it."
+    }
+  },
+  "shop": {
+    "lead": "Rewards you set for yourself — for System Credits earned by quests.",
+    "rule": "There is no real money, no random prizes and no loot boxes here. Credits are earned only by doing things.",
+    "new": "New reward",
+    "editTitle": "Edit reward",
+    "edit": "Edit “{{name}}”",
+    "delete": "Remove “{{name}}” from the shop",
+    "buy": "Buy",
+    "buyNamed": "Buy “{{name}}”",
+    "missing_one": "{{count}} credit short",
+    "missing_other": "{{count}} credits short",
+    "form": {
+      "name": "Reward",
+      "invalid": "A name and a price from 1 are needed",
+      "price": "Price, System Credits",
+      "priceHint": "An ordinary quest brings 10–20 credits."
+    },
+    "idea": {
+      "episode": "An episode of a series",
+      "game": "An hour of a game",
+      "walk": "A walk with nothing to do",
+      "treat": "Favourite food",
+      "music": "An evening with music",
+      "friends": "Meeting friends"
+    },
+    "empty": {
+      "title": "The shop is empty",
+      "hint": "Add rewards that are worth working for. A few ideas:"
+    }
+  },
+  "inventory": {
+    "lead": "Rewards you bought. Use one when you feel like it — or return it while it is unused.",
+    "use": "Use",
+    "useNamed": "Use “{{name}}”",
+    "refundNamed": "Return “{{name}}”",
+    "refund_one": "Return for {{count}} credit",
+    "refund_other": "Return for {{count}} credits",
+    "history": "History",
+    "used": "used",
+    "refunded": "returned",
+    "empty": {
+      "title": "The inventory is empty",
+      "hint": "Rewards from the shop will appear here."
+    }
+  },
+  "notify": {
+    "level": "Level {{level}} reached"
   }
 }

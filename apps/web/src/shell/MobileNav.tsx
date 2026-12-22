@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink } from 'react-router';
 import { orderedSections } from '@/app/sections';
-import { usePlayer, useSettings } from '@/data/queries';
+import { useNotifications, usePlayer, useSettings } from '@/data/queries';
 import { useUi } from '@/data/ui-store';
 import { cn } from '@/ui/cn';
 import { Dialog } from '@/ui/Dialog';
@@ -44,6 +44,7 @@ const tab =
 export function BottomNav() {
   const { t } = useTranslation();
   const settings = useSettings();
+  const unread = useNotifications().filter((item) => item.readAt === null).length;
   const openQuestEditor = useUi((state) => state.openQuestEditor);
   const [menuOpen, setMenuOpen] = useState(false);
   const sections = orderedSections(settings.sidebar.order).filter(
@@ -81,8 +82,16 @@ export function BottomNav() {
             <UserRound className="h-5 w-5" aria-hidden="true" />
             <span className="truncate">{t('nav.profileShort')}</span>
           </NavLink>
-          <button type="button" className={tab} onClick={() => setMenuOpen(true)}>
+          <button type="button" className={cn(tab, 'relative')} onClick={() => setMenuOpen(true)}>
             <Menu className="h-5 w-5" aria-hidden="true" />
+            {unread > 0 && (
+              <span
+                className="absolute right-[calc(50%-1.25rem)] top-1.5 h-2.5 w-2.5 rounded-full bg-accent"
+                data-testid="unread-dot"
+              >
+                <span className="sr-only">{t('notifications.unread', { count: unread })}</span>
+              </span>
+            )}
             <span className="truncate">{t('nav.more')}</span>
           </button>
         </div>
@@ -113,6 +122,11 @@ export function BottomNav() {
                       className="absolute right-2 top-2 h-3 w-3 opacity-70"
                       aria-hidden="true"
                     />
+                  )}
+                  {section.id === 'notifications' && unread > 0 && (
+                    <span className="absolute right-2 top-2 rounded-full bg-accent px-1.5 text-xs font-semibold tabular-nums text-on-primary">
+                      {unread > 99 ? '99+' : unread}
+                    </span>
                   )}
                 </NavLink>
               </li>

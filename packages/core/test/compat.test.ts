@@ -9,6 +9,7 @@ import {
   campaignProgress,
   completeQuest,
   createSkill,
+  evaluateAchievements,
   exportSnapshot,
   getSettings,
   goalProgress,
@@ -29,6 +30,7 @@ import v4 from './fixtures/backup-v4.json';
 import v5 from './fixtures/backup-v5.json';
 import v6 from './fixtures/backup-v6.json';
 import v7 from './fixtures/backup-v7.json';
+import v8 from './fixtures/backup-v8.json';
 import { T0 } from './helpers';
 
 describe('schema v1 backups', () => {
@@ -314,5 +316,35 @@ describe('schema v7 backups', () => {
       activeProviderId: null,
       remoteConsent: false,
     });
+  });
+});
+
+describe('schema v8 backups', () => {
+  it('are accepted, upgraded and keep AI conversations and their applied suggestions', async () => {
+    const parsed = await parseSnapshot(JSON.parse(JSON.stringify(v8)));
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+    expect(v8.schemaVersion).toBe(8);
+    expect(parsed.summary).toMatchObject({
+      aiProviders: 1,
+      aiConversations: 1,
+      aiMessages: 2,
+      aiMemories: 1,
+      achievementUnlocks: 0,
+      notifications: 0,
+      bosses: 0,
+      shopItems: 0,
+    });
+    expect(parsed.snapshot.tables.quests.every((quest) => quest.bossId === null)).toBe(true);
+
+    const storage = new MemoryStorage();
+    await importSnapshot(storage, parsed.snapshot);
+    const messages = await storage.getAll('aiMessages');
+    expect(
+      messages.flatMap((message) => message.actions.map((action) => action.status)).sort(),
+    ).toEqual(['applied', 'pending']);
+    // Work done before achievements existed counts toward them after the upgrade.
+    const earned = await evaluateAchievements(storage, T0);
+    expect(earned.map((item) => item.id)).toContain('quests-1');
   });
 });

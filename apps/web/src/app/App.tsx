@@ -58,6 +58,28 @@ const KnowledgePage = lazy(() =>
 const JournalPage = lazy(() =>
   import('@/features/journal/JournalPage').then((module) => ({ default: module.JournalPage })),
 );
+const AchievementsPage = lazy(() =>
+  import('@/features/rpg/AchievementsPage').then((module) => ({
+    default: module.AchievementsPage,
+  })),
+);
+const NotificationsPage = lazy(() =>
+  import('@/features/rpg/NotificationsPage').then((module) => ({
+    default: module.NotificationsPage,
+  })),
+);
+const ChallengesPage = lazy(() =>
+  import('@/features/rpg/ChallengesPage').then((module) => ({ default: module.ChallengesPage })),
+);
+const BossesPage = lazy(() =>
+  import('@/features/rpg/BossesPage').then((module) => ({ default: module.BossesPage })),
+);
+const ShopPage = lazy(() =>
+  import('@/features/rpg/ShopPage').then((module) => ({ default: module.ShopPage })),
+);
+const InventoryPage = lazy(() =>
+  import('@/features/rpg/ShopPage').then((module) => ({ default: module.InventoryPage })),
+);
 const AiPage = lazy(() =>
   import('@/features/ai/AiPage').then((module) => ({ default: module.AiPage })),
 );
@@ -178,6 +200,12 @@ function Root() {
           <Route path="habits" element={<HabitsPage />} />
           <Route path="upgrades" element={<UpgradesPage />} />
           <Route path="ai" element={<AiPage />} />
+          <Route path="achievements" element={<AchievementsPage />} />
+          <Route path="notifications" element={<NotificationsPage />} />
+          <Route path="challenges" element={<ChallengesPage />} />
+          <Route path="bosses" element={<BossesPage />} />
+          <Route path="shop" element={<ShopPage />} />
+          <Route path="inventory" element={<InventoryPage />} />
           <Route path="library" element={<LibraryPage />} />
           <Route path="knowledge" element={<KnowledgePage />} />
           <Route path="journal" element={<JournalPage />} />

@@ -13,8 +13,10 @@ import type { TableName, Tables } from './model';
  * 6 — `books`, `readingSessions`, `notes`, `journalEntries` tables; `journal` in settings.
  * 7 — `upgrades`, `upgradePurchases`, `questTemplates` tables; `cosmetics` on the character.
  * 8 — `aiProviders`, `aiConversations`, `aiMessages`, `aiMemories` tables; `ai` in settings.
+ * 9 — `achievementUnlocks`, `notifications`, `challenges`, `bosses`, `shopItems`,
+ *     `inventoryItems` tables; `bossId` on quests.
  */
-export const SCHEMA_VERSION = 8;
+export const SCHEMA_VERSION = 9;
 
 export interface TableSpec {
   /** Non-unique secondary indexes. */
@@ -52,6 +54,12 @@ export const TABLE_SPECS: { readonly [K in TableName]: TableSpec } = {
   aiConversations: { indexes: ['updatedAt'], unique: [] },
   aiMessages: { indexes: ['conversationId'], unique: [] },
   aiMemories: { indexes: [], unique: [] },
+  achievementUnlocks: { indexes: [], unique: [] },
+  notifications: { indexes: ['createdAt'], unique: [] },
+  challenges: { indexes: [], unique: [] },
+  bosses: { indexes: [], unique: [] },
+  shopItems: { indexes: [], unique: [] },
+  inventoryItems: { indexes: ['shopItemId'], unique: [] },
 };
 
 export const TABLE_NAMES = Object.keys(TABLE_SPECS) as TableName[];
@@ -65,6 +73,7 @@ const ADDED_IN: Readonly<Record<number, readonly TableName[]>> = {
   6: ['books', 'readingSessions', 'notes', 'journalEntries'],
   7: ['upgrades', 'upgradePurchases', 'questTemplates'],
   8: ['aiProviders', 'aiConversations', 'aiMessages', 'aiMemories'],
+  9: ['achievementUnlocks', 'notifications', 'challenges', 'bosses', 'shopItems', 'inventoryItems'],
 };
 
 function tablesOf(version: number): TableName[] {
@@ -83,6 +92,7 @@ export const TABLES_BY_VERSION: Readonly<Record<number, readonly TableName[]>> =
   6: tablesOf(6),
   7: tablesOf(7),
   8: tablesOf(8),
+  9: tablesOf(9),
 };
 
 export class UniqueConstraintError extends Error {

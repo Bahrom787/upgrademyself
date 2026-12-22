@@ -64,6 +64,9 @@ export function backupFilename(now: Date): string {
   return `system-backup-${stamp}.json`;
 }
 
+/** Shared by every component: achievements are evaluated strictly one at a time. */
+let achievementQueue: Promise<void> = Promise.resolve();
+
 export function useActions() {
   const { storage } = useServices();
   const queryClient = useQueryClient();
@@ -84,12 +87,55 @@ export function useActions() {
       try {
         const result = await action();
         await refresh();
+        // Counted in the background: the action's own result must not wait for it.
+        void announceAchievements();
         return result;
       } catch (error) {
         console.error(error);
         ui().pushToast({ kind: 'error', title: t('toast.error'), body: t('toast.errorBody') });
         await refresh();
         return undefined;
+      }
+    }
+
+    /** Records achievements the last action has just earned and says so. */
+    function announceAchievements(): Promise<void> {
+      // One evaluation at a time, so two quick actions never count the same thing twice.
+      achievementQueue = achievementQueue.then(evaluateAndAnnounce);
+      return achievementQueue;
+    }
+
+    async function evaluateAndAnnounce(): Promise<void> {
+      try {
+        const earned = await core.evaluateAchievements(storage, new Date());
+        const language = settings()?.language ?? 'ru';
+        const name = (def: (typeof earned)[number]) =>
+          def.name[language === 'en' ? 0 : language === 'ru' ? 1 : 2];
+        if (earned.length > 3) {
+          // Many at once (for example right after an update): one summary, not a wall of toasts.
+          ui().pushToast({
+            kind: 'reward',
+            title: t('toast.achievement'),
+            body: t('toast.achievementsMany', {
+              count: earned.length,
+              credits: earned.reduce((sum, def) => sum + def.credits, 0),
+            }),
+            durationMs: 7000,
+          });
+        } else {
+          for (const def of earned) {
+            ui().pushToast({
+              kind: 'reward',
+              title: t('toast.achievement'),
+              body: `${name(def)} — +${def.credits} SC`,
+              durationMs: 7000,
+            });
+          }
+        }
+        if (earned.length > 0) await refresh();
+      } catch (error) {
+        // Achievements are a bonus: a failure here must never break the action itself.
+        console.error(error);
       }
     }
 
@@ -141,6 +187,17 @@ export function useActions() {
     /** Level-up window when a reward crossed a level, otherwise the completion sound. */
     function celebrate(xp: core.XpChange | null): void {
       if (xp && xp.levelDelta > 0) {
+        void core
+          .notify(
+            storage,
+            {
+              kind: 'level',
+              title: t('notify.level', { level: xp.after.level }),
+              link: '/profile',
+            },
+            new Date(),
+          )
+          .then(refresh, () => undefined);
         sound('levelUp');
         ui().showLevelUp({
           from: xp.before.level,
@@ -179,6 +236,8 @@ export function useActions() {
     return {
       completeQuest,
       undoCompletion,
+      /** Counts achievements already earned by existing data, e.g. after an update. */
+      syncAchievements: announceAchievements,
 
       createQuest: (input: QuestInput) =>
         attempt(() => core.createQuest(storage, input, new Date())),
@@ -354,6 +413,85 @@ export function useActions() {
           });
         }
       },
+
+      // ── Notifications ──
+      markNotificationsRead: (id: string | null) =>
+        attempt(async () => {
+          await core.markNotificationsRead(storage, id, new Date());
+          return true;
+        }),
+      deleteNotifications: (id: string | null) =>
+        attempt(async () => {
+          await core.deleteNotifications(storage, id);
+          return true;
+        }),
+
+      // ── Challenges ──
+      createChallenge: (input: core.ChallengeInput) =>
+        attempt(() => core.createChallenge(storage, input, new Date())),
+      deleteChallenge: (id: string) =>
+        attempt(async () => {
+          await core.deleteChallenge(storage, id);
+          return true;
+        }),
+      async claimChallenge(challenge: core.Challenge, data: core.ChallengeData): Promise<void> {
+        const result = await attempt(() =>
+          core.claimChallenge(storage, challenge.id, data, new Date()),
+        );
+        if (!result?.xp) return;
+        ui().pushToast({
+          kind: 'reward',
+          title: t('toast.challengeDone'),
+          body: `${challenge.title} — +${result.xp.transaction.amount} XP`,
+        });
+        celebrate(result.xp);
+      },
+
+      // ── Bosses ──
+      createBoss: (input: core.BossInput) =>
+        attempt(() => core.createBoss(storage, input, new Date())),
+      updateBoss: (id: string, patch: Partial<core.BossInput>) =>
+        attempt(() => core.updateBoss(storage, id, patch, new Date())),
+      deleteBoss: (id: string) =>
+        attempt(async () => {
+          await core.deleteBoss(storage, id, new Date());
+          return true;
+        }),
+      async defeatBoss(boss: core.Boss): Promise<void> {
+        const result = await attempt(() => core.defeatBoss(storage, boss.id, new Date()));
+        if (!result?.xp) return;
+        ui().pushToast({
+          kind: 'reward',
+          title: t('toast.bossDefeated'),
+          body: `${boss.name} — +${result.xp.transaction.amount} XP`,
+        });
+        celebrate(result.xp);
+      },
+
+      // ── Reward shop ──
+      saveShopItem: (id: string | null, input: core.ShopItemInput) =>
+        attempt(() => core.saveShopItem(storage, id, input, new Date())),
+      deleteShopItem: (id: string) =>
+        attempt(async () => {
+          await core.deleteShopItem(storage, id);
+          return true;
+        }),
+      async buyShopItem(item: core.ShopItem): Promise<void> {
+        const bought = await attempt(() => core.buyShopItem(storage, item.id, new Date()));
+        if (bought) {
+          sound('complete');
+          ui().pushToast({
+            kind: 'success',
+            title: t('toast.rewardBought'),
+            body: item.name,
+            durationMs: 4000,
+          });
+        }
+      },
+      useInventoryItem: (id: string) =>
+        attempt(() => core.useInventoryItem(storage, id, new Date())),
+      refundInventoryItem: (id: string) =>
+        attempt(() => core.refundInventoryItem(storage, id, new Date())),
 
       // ── SYSTEM AI ──
       async saveAiProvider(

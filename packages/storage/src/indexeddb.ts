@@ -174,6 +174,26 @@ const MIGRATIONS: readonly Migration[] = [
         });
     },
   },
+  {
+    // Achievements, notifications, challenges, bosses, reward shop.
+    version: 9,
+    stores: {
+      achievementUnlocks: storeDefinition('achievementUnlocks'),
+      notifications: storeDefinition('notifications'),
+      challenges: storeDefinition('challenges'),
+      bosses: storeDefinition('bosses'),
+      shopItems: storeDefinition('shopItems'),
+      inventoryItems: storeDefinition('inventoryItems'),
+    },
+    upgrade: async (tx) => {
+      await tx
+        .table('quests')
+        .toCollection()
+        .modify((quest: { bossId?: unknown }) => {
+          quest.bossId ??= null;
+        });
+    },
+  },
 ];
 
 function isConstraintError(error: unknown): boolean {

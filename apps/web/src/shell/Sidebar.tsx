@@ -13,7 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router';
 import { moveSection, orderedSections, type Section } from '@/app/sections';
 import { useActions } from '@/data/actions';
-import { useSettings } from '@/data/queries';
+import { useNotifications, useSettings } from '@/data/queries';
 import { cn } from '@/ui/cn';
 import { BrandMark } from '@/ui/Sigils';
 
@@ -32,6 +32,7 @@ export function Sidebar() {
   const settings = useSettings();
   const actions = useActions();
   const [editing, setEditing] = useState(false);
+  const unread = useNotifications().filter((item) => item.readAt === null).length;
 
   const { collapsed, order, hidden } = settings.sidebar;
   const compact = collapsed && !editing;
@@ -99,6 +100,17 @@ export function Sidebar() {
                   {!compact && <span className="truncate">{label}</span>}
                   {!compact && section.phase !== null && !editing && (
                     <Lock className="ml-auto h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden="true" />
+                  )}
+                  {section.id === 'notifications' && unread > 0 && !editing && (
+                    <span
+                      className={cn(
+                        'rounded-full bg-accent px-1.5 text-xs font-semibold tabular-nums text-on-primary',
+                        compact ? 'absolute right-1 top-1' : 'ml-auto',
+                      )}
+                      data-testid="unread-badge"
+                    >
+                      {unread > 99 ? '99+' : unread}
+                    </span>
                   )}
                 </NavLink>
                 {editing && (

@@ -192,6 +192,8 @@ describe('migration from schema v1', () => {
     expect(await storage.getAll('journalEntries')).toEqual([]);
     expect(await storage.getAll('upgradePurchases')).toEqual([]);
     expect(await storage.getAll('aiMessages')).toEqual([]);
+    expect(await storage.getAll('inventoryItems')).toEqual([]);
+    expect((await storage.get('quests', 'q2'))?.bossId).toBeNull();
     expect((await storage.get('characters', PLAYER_ID))?.cosmetics).toEqual({
       titleId: null,
       frameId: null,
