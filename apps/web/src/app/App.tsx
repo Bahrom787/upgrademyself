@@ -38,6 +38,15 @@ const CampaignsPage = lazy(() =>
 const CampaignPage = lazy(() =>
   import('@/features/campaigns/CampaignPage').then((module) => ({ default: module.CampaignPage })),
 );
+const CalendarPage = lazy(() =>
+  import('@/features/calendar/CalendarPage').then((module) => ({ default: module.CalendarPage })),
+);
+const ProjectsPage = lazy(() =>
+  import('@/features/projects/ProjectsPage').then((module) => ({ default: module.ProjectsPage })),
+);
+const ProjectPage = lazy(() =>
+  import('@/features/projects/ProjectPage').then((module) => ({ default: module.ProjectPage })),
+);
 const HabitsPage = lazy(() =>
   import('@/features/habits/HabitsPage').then((module) => ({ default: module.HabitsPage })),
 );
@@ -150,6 +159,9 @@ function Root() {
           <Route path="skills" element={<SkillsPage />} />
           <Route path="goals" element={<GoalsPage />} />
           <Route path="habits" element={<HabitsPage />} />
+          <Route path="calendar" element={<CalendarPage />} />
+          <Route path="projects" element={<ProjectsPage />} />
+          <Route path="projects/:id" element={<ProjectPage />} />
           <Route path="focus" element={<FocusPage />} />
           <Route path="recovery" element={<RecoveryPage />} />
           <Route path="campaigns" element={<CampaignsPage />} />

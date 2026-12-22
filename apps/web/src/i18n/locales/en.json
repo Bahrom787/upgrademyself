@@ -202,7 +202,8 @@
       "removeSkill": "Remove skill “{{name}}”",
       "goal": "Goal",
       "campaign": "Campaign",
-      "stage": "Campaign stage"
+      "stage": "Campaign stage",
+      "project": "Project"
     },
     "allDone": {
       "title": "No active quests",
@@ -767,6 +768,229 @@
       "habits": "Habit history — there are no streaks to break here",
       "penalties": "No penalties for missed days",
       "judgement": "No scores or reminders about “lost time”"
+    }
+  },
+  "calendar": {
+    "lead": "School, study and time for yourself on one scale. First you see how much free time is left — then tasks go into it.",
+    "new": "New event",
+    "create": "Create event",
+    "editTitle": "Edit event",
+    "delete": "Delete event",
+    "deleteOne": "Remove this day only",
+    "deleteAll": "Delete all repeats",
+    "deleted": "Event deleted",
+    "today": "Today",
+    "prev": "Back",
+    "next": "Forward",
+    "viewLabel": "Calendar view",
+    "view": {
+      "day": "Day",
+      "week": "Week",
+      "month": "Month",
+      "year": "Year",
+      "agenda": "List"
+    },
+    "allDay": "All day",
+    "deadline": "Deadline",
+    "hours": "h",
+    "minutes": "min",
+    "addAt": "Add an event: {{day}}, {{time}}",
+    "more_one": "and {{count}} more",
+    "more_other": "and {{count}} more",
+    "eventsCount_one": "{{count}} event",
+    "eventsCount_other": "{{count}} events",
+    "agendaEmpty": "Nothing is planned for the next 30 days.",
+    "todayLink": "Today’s schedule — open the calendar",
+    "schedule": {
+      "open": "My schedule",
+      "added_one": "Added {{count}} schedule entry",
+      "added_other": "Added {{count}} schedule entries"
+    },
+    "category": {
+      "school": "School",
+      "commute": "Commute",
+      "training": "Training",
+      "study": "Study",
+      "project": "Project",
+      "family": "Family",
+      "rest": "Rest",
+      "other": "Other"
+    },
+    "repeat": {
+      "none": "Does not repeat",
+      "daily": "Every day",
+      "weekly": "On weekdays"
+    },
+    "form": {
+      "title": "Title",
+      "titleRequired": "Name the event",
+      "date": "Date",
+      "category": "Category",
+      "allDay": "All day, no time",
+      "start": "Start",
+      "end": "End",
+      "timesInvalid": "The end must be later than the start",
+      "repeat": "Repeat",
+      "until": "Repeat until",
+      "untilHint": "Empty — no end",
+      "quest": "Quest",
+      "questHint": "This time is set aside for the quest.",
+      "conflicts": "Overlaps with other events:",
+      "restHint": "With this event the day has less than an hour of free time. Leave room to rest."
+    },
+    "load": {
+      "title": "Day load",
+      "busy": "Busy",
+      "free": "Free",
+      "dense": "A dense day: less than an hour of free time. Leave room to rest."
+    },
+    "freeSlots": {
+      "title": "Free windows",
+      "empty": "No free windows of half an hour or more.",
+      "hint": "Counted from 06:00 to 23:00. Tap a window to plan something in it."
+    },
+    "ics": {
+      "import": "Import .ics",
+      "export": "Export .ics",
+      "previewTitle": "Import a calendar",
+      "previewBody": "Check that these are the events you want. They are added to the existing ones.",
+      "confirm_one": "Add {{count}} event",
+      "confirm_other": "Add {{count}} events",
+      "notes": "Entries left out: {{skipped}}. Imported without a repeat (rule not supported): {{simplified}}.",
+      "imported_one": "Added {{count}} event",
+      "imported_other": "Added {{count}} events",
+      "invalid": "This is not a calendar file (.ics)",
+      "tooLarge": "The file is too large — up to 2 MB",
+      "empty": "The file has no events that can be added"
+    }
+  },
+  "projects": {
+    "lead": "IT projects: roadmap, task board, versions and releases. A board item becomes a quest — and earns XP.",
+    "new": "New project",
+    "create": "Create project",
+    "editTitle": "Edit project",
+    "edit": "Edit",
+    "deleted": "Project deleted",
+    "back": "All projects",
+    "missing": "Project not found",
+    "progress": "Project progress",
+    "doneOf": "{{done}} of {{total}} done",
+    "questsCount_one": "{{count}} quest",
+    "questsCount_other": "{{count}} quests",
+    "openBugs_one": "{{count}} open bug",
+    "openBugs_other": "{{count}} open bugs",
+    "released": "Release recorded",
+    "tabs": "Project sections",
+    "filter": "Board filter",
+    "removeLine": "Remove “{{title}}”",
+    "questFor": "Quest for the project",
+    "questsEmpty": "No quests are linked to this project yet.",
+    "status": {
+      "idea": "Idea",
+      "active": "Active",
+      "paused": "Paused",
+      "released": "Released",
+      "archived": "Archived"
+    },
+    "tab": {
+      "board": "Board",
+      "roadmap": "Roadmap",
+      "release": "Releases",
+      "quests": "Quests",
+      "notes": "Notes"
+    },
+    "kind": {
+      "all": "All",
+      "feature": "Feature",
+      "bug": "Bug",
+      "task": "Task"
+    },
+    "kindPlural": {
+      "feature": "Features",
+      "bug": "Bugs",
+      "task": "Tasks"
+    },
+    "column": {
+      "backlog": "Ideas",
+      "todo": "To do",
+      "doing": "In progress",
+      "done": "Done"
+    },
+    "empty": {
+      "title": "No projects yet",
+      "hint": "Create a project or add the list from the brief — names only, the rest is yours to fill in."
+    },
+    "starter": {
+      "open": "Projects from the brief",
+      "added_one": "Added {{count}} project",
+      "added_other": "Added {{count}} projects"
+    },
+    "deleteConfirm": {
+      "title": "Delete this project?",
+      "body": "Its board, roadmap and release history are removed. Quests and earned XP stay."
+    },
+    "form": {
+      "name": "Name",
+      "nameRequired": "Name the project",
+      "description": "Description",
+      "status": "Status",
+      "version": "Current version",
+      "repo": "GitHub repository",
+      "repoHint": "Optional. Only an address like https://github.com/owner/repo.",
+      "repoInvalid": "Expected an address like https://github.com/owner/repo",
+      "skills": "Project skills",
+      "skillsHint": "Pre-filled in quests created from the project."
+    },
+    "board": {
+      "emptyTitle": "The board is empty",
+      "emptyHint": "Add a feature, a bug or a task and move it from idea to done."
+    },
+    "item": {
+      "new": "Add to board",
+      "editTitle": "Edit item",
+      "title": "Title",
+      "titleRequired": "Name the item",
+      "kind": "Type",
+      "column": "Column",
+      "version": "Version",
+      "hasQuest": "has a quest",
+      "moveLeft": "Move “{{title}}” left",
+      "moveRight": "Move “{{title}}” right",
+      "toQuest": "Create a quest from “{{title}}”",
+      "toQuestShort": "Create a quest",
+      "edit": "Edit “{{title}}”",
+      "delete": "Delete “{{title}}”"
+    },
+    "roadmap": {
+      "title": "Project milestones",
+      "add": "New milestone",
+      "placeholder": "For example: first public version"
+    },
+    "release": {
+      "checklist": "Release checklist",
+      "addLine": "New line",
+      "linePlaceholder": "For example: all tests pass",
+      "version": "Release version",
+      "notes": "What is in it",
+      "notReady": "Tick every checklist line to record the release.",
+      "action": "Record release",
+      "hint": "Recorded in this app only: nothing is published or sent anywhere.",
+      "history": "Version history",
+      "historyEmpty": "No releases yet."
+    },
+    "notes": {
+      "label": "Project notes",
+      "unsaved": "There are unsaved changes"
+    },
+    "repo": {
+      "refresh": "Refresh from GitHub",
+      "hint": "On request the app asks once for public information about the repository. Read-only, no sign-in.",
+      "issues": "Open issues",
+      "stars": "Stars",
+      "pushed": "Last commit",
+      "checked": "Checked",
+      "failed": "Could not get the data",
+      "failedBody": "No network, the repository is private, or the GitHub request limit is used up."
     }
   }
 }

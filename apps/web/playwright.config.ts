@@ -13,6 +13,9 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: {
+    // The app takes its time zone from the device on first run. Pin it, so that tests
+    // which check local times behave the same on every machine and in CI.
+    timezoneId: 'Asia/Tashkent',
     baseURL: 'http://localhost:4173',
     trace: 'retain-on-failure',
     launchOptions: executablePath ? { executablePath } : {},

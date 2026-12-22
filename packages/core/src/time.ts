@@ -71,3 +71,54 @@ export function periodKey(recurrence: Recurrence, date: Date, timeZone: string):
       return 'once';
   }
 }
+
+// ── Calendar-day arithmetic on `YYYY-MM-DD` keys (no time zone involved) ─────
+
+function utcOf(day: string): Date {
+  return new Date(`${day}T00:00:00Z`);
+}
+
+/** The day `count` days after `day` (negative goes back). */
+export function addDays(day: string, count: number): string {
+  const date = utcOf(day);
+  date.setUTCDate(date.getUTCDate() + count);
+  return date.toISOString().slice(0, 10);
+}
+
+/** ISO weekday (1 = Monday … 7 = Sunday) of a calendar day. */
+export function weekdayOf(day: string): number {
+  return utcOf(day).getUTCDay() || 7;
+}
+
+/** Monday of the week `day` belongs to. */
+export function startOfWeek(day: string): string {
+  return addDays(day, 1 - weekdayOf(day));
+}
+
+/** Whole days from `from` to `to` (negative when `to` is earlier). */
+export function daysBetween(from: string, to: string): number {
+  return Math.round((utcOf(to).getTime() - utcOf(from).getTime()) / 86_400_000);
+}
+
+/** Minutes since midnight for an `HH:MM` time. */
+export function minutesOf(time: string): number {
+  return Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
+}
+
+/** `HH:MM` for minutes since midnight. */
+export function timeOf(minutes: number): string {
+  const clamped = Math.max(0, Math.min(24 * 60 - 1, Math.round(minutes)));
+  return `${pad(Math.floor(clamped / 60))}:${pad(clamped % 60)}`;
+}
+
+/** Wall-clock `HH:MM` of `date` as seen in `timeZone`. */
+export function localTimeOf(date: Date, timeZone: string): string {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone,
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(date);
+  const read = (type: string): string => parts.find((part) => part.type === type)?.value ?? '00';
+  return `${read('hour')}:${read('minute')}`;
+}

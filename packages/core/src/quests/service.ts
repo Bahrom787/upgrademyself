@@ -120,6 +120,13 @@ export async function deleteQuest(storage: StorageAdapter, id: string): Promise<
     for (const completion of await tx.findBy('questCompletions', 'questId', id)) {
       await tx.delete('questCompletions', completion.id);
     }
+    // Time blocks and board items that pointed at the quest stay, without the link.
+    for (const event of await tx.getAll('calendarEvents')) {
+      if (event.questId === id) await tx.put('calendarEvents', { ...event, questId: null });
+    }
+    for (const item of await tx.getAll('projectItems')) {
+      if (item.questId === id) await tx.put('projectItems', { ...item, questId: null });
+    }
     await tx.delete('quests', id);
   });
 }

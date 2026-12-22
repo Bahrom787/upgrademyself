@@ -18,7 +18,14 @@ import { useFieldArray, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useActions } from '@/data/actions';
 import { fromLocalInput, toLocalInput } from '@/data/format';
-import { useCampaigns, useClasses, useGoals, useQuests, useSkillViews } from '@/data/queries';
+import {
+  useCampaigns,
+  useClasses,
+  useGoals,
+  useProjects,
+  useQuests,
+  useSkillViews,
+} from '@/data/queries';
 import { useUi, type QuestPreset } from '@/data/ui-store';
 import { Button } from '@/ui/Button';
 import { Dialog } from '@/ui/Dialog';
@@ -46,6 +53,7 @@ interface FormValues {
   goalId: string;
   campaignId: string;
   stageId: string;
+  projectId: string;
   subtasks: { id: string; title: string; done: boolean }[];
 }
 
@@ -53,10 +61,10 @@ function defaults(quest: Quest | undefined, preset: QuestPreset): FormValues {
   if (!quest) {
     const xp = suggestXp('normal', null);
     return {
-      title: '',
+      title: preset.title ?? '',
       description: '',
       category: '',
-      type: 'side',
+      type: preset.projectId ? 'project' : 'side',
       difficulty: 'normal',
       priority: 'medium',
       status: 'available',
@@ -73,6 +81,7 @@ function defaults(quest: Quest | undefined, preset: QuestPreset): FormValues {
       goalId: preset.goalId ?? '',
       campaignId: preset.campaignId ?? '',
       stageId: preset.stageId ?? '',
+      projectId: preset.projectId ?? '',
       subtasks: [],
     };
   }
@@ -97,6 +106,7 @@ function defaults(quest: Quest | undefined, preset: QuestPreset): FormValues {
     goalId: quest.goalId ?? '',
     campaignId: quest.campaignId ?? '',
     stageId: quest.stageId ?? '',
+    projectId: quest.projectId ?? '',
     subtasks: quest.subtasks,
   };
 }
@@ -135,6 +145,7 @@ function toInput(values: FormValues): QuestInput {
     goalId: values.goalId || null,
     campaignId: values.campaignId || null,
     stageId: (values.campaignId && values.stageId) || null,
+    projectId: values.projectId || null,
     subtasks: values.subtasks
       .map((subtask) => ({ ...subtask, title: subtask.title.trim() }))
       .filter((subtask) => subtask.title.length > 0),
@@ -156,6 +167,7 @@ function QuestForm({
   const skillViews = useSkillViews();
   const goals = useGoals().filter((goal) => goal.status !== 'archived');
   const campaigns = useCampaigns().filter((campaign) => campaign.status !== 'archived');
+  const projects = useProjects().filter((project) => project.status !== 'archived');
   const isEdit = quest !== undefined;
   const rewardTouched = useRef(isEdit);
 
@@ -209,6 +221,9 @@ function QuestForm({
     const saved = isEdit
       ? await actions.updateQuest(quest.id, parsed.data)
       : await actions.createQuest(parsed.data);
+    if (saved && !isEdit && preset.projectItemId) {
+      await actions.updateProjectItem(preset.projectItemId, { questId: saved.id });
+    }
     if (saved) onDone();
   });
 
@@ -448,8 +463,20 @@ function QuestForm({
         </Field>
       )}
 
-      {(goals.length > 0 || campaigns.length > 0) && (
+      {(goals.length > 0 || campaigns.length > 0 || projects.length > 0) && (
         <div className="grid gap-4 sm:grid-cols-2">
+          {projects.length > 0 && (
+            <Field label={t('quests.form.project')} htmlFor="quest-project">
+              <Select id="quest-project" {...register('projectId')}>
+                <option value="">{t('common.none')}</option>
+                {projects.map((project) => (
+                  <option key={project.id} value={project.id}>
+                    {project.name}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+          )}
           {goals.length > 0 && (
             <Field label={t('quests.form.goal')} htmlFor="quest-goal" className="sm:col-span-2">
               <Select id="quest-goal" {...register('goalId')}>

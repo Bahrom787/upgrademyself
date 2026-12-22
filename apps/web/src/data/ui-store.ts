@@ -26,6 +26,19 @@ export interface QuestPreset {
   goalId?: string;
   campaignId?: string;
   stageId?: string;
+  projectId?: string;
+  title?: string;
+  /** Board item the new quest is created from; it gets linked to the quest. */
+  projectItemId?: string;
+}
+
+/** What a new calendar event starts with. */
+export interface EventPreset {
+  date?: string;
+  startTime?: string;
+  endTime?: string;
+  questId?: string;
+  title?: string;
 }
 
 interface UiState {
@@ -55,6 +68,13 @@ interface UiState {
   openSkillEditor: (skillId?: string) => void;
   closeSkillEditor: () => void;
 
+  /** null = closed; eventId null = creating. `date` is the occurrence that was opened. */
+  eventEditor: { eventId: string | null; date: string | null; preset: EventPreset } | null;
+  openEventEditor: (eventId?: string | null, date?: string | null, preset?: EventPreset) => void;
+  closeEventEditor: () => void;
+  projectEditor: { projectId: string | null } | null;
+  openProjectEditor: (projectId?: string) => void;
+  closeProjectEditor: () => void;
   habitEditor: { habitId: string | null } | null;
   openHabitEditor: (habitId?: string) => void;
   closeHabitEditor: () => void;
@@ -109,6 +129,13 @@ export const useUi = create<UiState>((set) => ({
     set({ skillEditor: { skillId: skillId ?? null }, skillDetailId: null }),
   closeSkillEditor: () => set({ skillEditor: null }),
 
+  eventEditor: null,
+  openEventEditor: (eventId, date, preset) =>
+    set({ eventEditor: { eventId: eventId ?? null, date: date ?? null, preset: preset ?? {} } }),
+  closeEventEditor: () => set({ eventEditor: null }),
+  projectEditor: null,
+  openProjectEditor: (projectId) => set({ projectEditor: { projectId: projectId ?? null } }),
+  closeProjectEditor: () => set({ projectEditor: null }),
   habitEditor: null,
   openHabitEditor: (habitId) => set({ habitEditor: { habitId: habitId ?? null } }),
   closeHabitEditor: () => set({ habitEditor: null }),

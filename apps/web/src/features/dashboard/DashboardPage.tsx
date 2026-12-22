@@ -1,4 +1,11 @@
-import { campaignProgress, dayKey, goalProgress, weekKey, type Language } from '@system/core';
+import {
+  campaignProgress,
+  dayKey,
+  goalProgress,
+  occurrencesInRange,
+  weekKey,
+  type Language,
+} from '@system/core';
 import { ArrowRight, Coins, HeartPulse, Plus, Timer, Zap } from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,6 +16,7 @@ import {
   useCampaigns,
   useClasses,
   useCompletions,
+  useCalendarEvents,
   useGoals,
   useHabitViews,
   usePlayer,
@@ -19,6 +27,7 @@ import {
 } from '@/data/queries';
 import { useUi } from '@/data/ui-store';
 import { useNow } from '@/data/use-now';
+import { CATEGORY_COLOR, timeRange } from '@/features/calendar/calendar-view';
 import { ProgressBar } from '@/features/goals/GoalsPage';
 import { HabitCheck } from '@/features/habits/HabitsPage';
 import { QuestCard } from '@/features/quests/QuestCard';
@@ -44,6 +53,9 @@ export function DashboardPage() {
   const now = useNow();
   const activeCompletions = useActiveCompletions(now);
   const recovering = useRecovering(now);
+  const events = useCalendarEvents();
+  const todayKey = dayKey(now, settings.timeZone);
+  const schedule = occurrencesInRange(events, todayKey, todayKey);
   const habitsToday = useHabitViews(now).filter((view) => view.dueToday);
   const openQuestEditor = useUi((state) => state.openQuestEditor);
   const campaigns = useCampaigns().filter((campaign) => campaign.status === 'active');
@@ -191,6 +203,27 @@ export function DashboardPage() {
             </p>
           ) : (
             <>
+              {schedule.length > 0 && (
+                <Link
+                  to="/calendar"
+                  className="mb-4 flex flex-wrap gap-1.5 rounded-lg border border-line/70 p-2 text-sm hover:border-primary/60"
+                  data-testid="today-schedule"
+                  aria-label={t('calendar.todayLink')}
+                >
+                  {schedule.map((item) => (
+                    <span
+                      key={item.event.id}
+                      className="inline-flex max-w-full items-center gap-1.5 rounded-md border-l-[3px] px-2 py-0.5"
+                      style={{ borderColor: CATEGORY_COLOR[item.event.category] }}
+                    >
+                      <span className="shrink-0 tabular-nums text-muted">
+                        {item.event.allDay ? t('calendar.allDay') : timeRange(item)}
+                      </span>
+                      <span className="truncate">{item.event.title}</span>
+                    </span>
+                  ))}
+                </Link>
+              )}
               {habitsToday.length > 0 && (
                 <ul className="mb-4 grid gap-2 sm:grid-cols-2" data-testid="today-habits">
                   {habitsToday.map((view) => (

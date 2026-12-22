@@ -21,6 +21,7 @@ import {
 import v1 from './fixtures/backup-v1.json';
 import v2 from './fixtures/backup-v2.json';
 import v3 from './fixtures/backup-v3.json';
+import v4 from './fixtures/backup-v4.json';
 import { T0 } from './helpers';
 
 describe('schema v1 backups', () => {
@@ -168,5 +169,37 @@ describe('schema v3 backups', () => {
     expect(campaignProgress(campaign!, quests)).toMatchObject({ done: 2, total: 12 });
     const main = goals.find((goal) => goal.parentId === null)!;
     expect(goalProgress(main, quests, goals)).toMatchObject({ done: 3, total: 4 });
+  });
+});
+
+describe('schema v4 backups', () => {
+  it('are accepted, upgraded and keep habits, focus sessions and recovery mode', async () => {
+    const parsed = await parseSnapshot(JSON.parse(JSON.stringify(v4)));
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+    expect(v4.schemaVersion).toBe(4);
+    expect(parsed.summary).toMatchObject({
+      habits: 2,
+      focusSessions: 1,
+      calendarEvents: 0,
+      projects: 0,
+      projectItems: 0,
+    });
+    expect(parsed.snapshot.tables.quests.every((quest) => quest.projectId === null)).toBe(true);
+
+    const storage = new MemoryStorage();
+    await importSnapshot(storage, parsed.snapshot);
+    expect(await storage.get('characters', PLAYER_ID)).toMatchObject({
+      name: 'Bahrom',
+      totalXp: 130,
+    });
+    expect((await getSettings(storage)).recovery).toMatchObject({ active: true, note: 'Cold' });
+    expect(await storage.getAll('habitCompletions')).toHaveLength(2);
+  });
+
+  it('still detect tampering', async () => {
+    const tampered = JSON.parse(JSON.stringify(v4));
+    tampered.tables.habits[0].xpReward = 200;
+    expect(await parseSnapshot(tampered)).toMatchObject({ ok: false, error: 'checksum-mismatch' });
   });
 });
