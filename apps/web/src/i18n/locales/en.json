@@ -199,7 +199,10 @@
       "skills": "Skills",
       "skillsHint": "Quest XP is shared equally between the chosen skills. Character XP is not affected.",
       "addSkill": "Add a skill…",
-      "removeSkill": "Remove skill “{{name}}”"
+      "removeSkill": "Remove skill “{{name}}”",
+      "goal": "Goal",
+      "campaign": "Campaign",
+      "stage": "Campaign stage"
     },
     "allDone": {
       "title": "No active quests",
@@ -221,7 +224,10 @@
     },
     "recentXp": "Recent XP",
     "recentXpEmpty": "No XP yet. Complete a quest and the record appears here.",
-    "available": "Available quests"
+    "available": "Available quests",
+    "campaigns": "Campaigns",
+    "goals": "Main goals",
+    "allGoals": "All goals"
   },
   "profile": {
     "lead": "The character is you. Everything here reflects what you did in real life.",
@@ -262,7 +268,9 @@
     "source": {
       "quest": "Quest",
       "manual": "Manual award",
-      "reversal": "Award reversed"
+      "reversal": "Award reversed",
+      "goal": "Goal",
+      "campaign": "Campaign"
     },
     "reversed": "reversed",
     "undo": "Undo the award for “{{title}}”"
@@ -284,7 +292,10 @@
     "error": "The action failed",
     "errorBody": "Nothing was changed. Try again.",
     "skillUp": "SKILL UP",
-    "skillUpBody": "{{name}} — level {{level}}"
+    "skillUpBody": "{{name}} — level {{level}}",
+    "stagePassed": "STAGE CLEARED",
+    "goalAchieved": "GOAL ACHIEVED",
+    "campaignCompleted": "CAMPAIGN COMPLETED"
   },
   "settings": {
     "lead": "All settings are saved on this device.",
@@ -476,5 +487,160 @@
     "adept": "{{name}}: adept",
     "expert": "{{name}}: expert",
     "master": "{{name}}: master"
+  },
+  "goals": {
+    "lead": "Outcomes your quests lead to. Progress counts milestones, quests and sub-goals.",
+    "new": "New goal",
+    "create": "Create goal",
+    "editTitle": "Edit goal",
+    "edit": "Edit “{{title}}”",
+    "delete": "Delete “{{title}}”",
+    "deleted": "Goal deleted",
+    "reopened": "Goal reopened",
+    "cycle": "A goal cannot be a step toward itself",
+    "achieve": "Mark as achieved",
+    "reopen": "Reopen",
+    "pause": "Pause",
+    "resume": "Resume",
+    "archive": "Archive",
+    "unarchive": "Restore from archive",
+    "newQuest": "Quest for this goal",
+    "stepToward": "Step toward: {{title}}",
+    "progress": "{{done}} of {{total}}",
+    "noUnits": "No milestones or quests",
+    "linkedQuests_one": "{{count}} quest",
+    "linkedQuests_other": "{{count}} quests",
+    "filter": "Which goals to show",
+    "scope": {
+      "current": "Current"
+    },
+    "status": {
+      "active": "Active",
+      "paused": "Paused",
+      "achieved": "Achieved",
+      "archived": "Archived"
+    },
+    "horizon": {
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "long_term": "Long-term"
+    },
+    "area": {
+      "learning": "Learning",
+      "professional": "Professional",
+      "personal": "Personal",
+      "project": "Project"
+    },
+    "empty": {
+      "title": "No goals yet",
+      "hint": "Create a goal or add the goals from the specification — you can change and delete them."
+    },
+    "starter": {
+      "open": "Goals from the spec ({{count}})",
+      "added_one": "{{count}} goal added",
+      "added_other": "{{count}} goals added"
+    },
+    "deleteConfirm": {
+      "title": "Delete this goal?",
+      "body": "Quests and sub-goals stay but lose their link to this goal. A reward already earned stays."
+    },
+    "form": {
+      "title": "Goal",
+      "titleRequired": "Write the goal.",
+      "rewardInvalid": "Reward: XP 0 to 5000, credits 0 to 1000.",
+      "metric": "How you will know it is reached",
+      "metricHint": "Something measurable: a score, a count, a finished result.",
+      "horizon": "Horizon",
+      "area": "Area",
+      "parent": "Step toward",
+      "xp": "Reward, XP",
+      "milestones": "Milestones",
+      "milestoneLabel": "Milestone {{number}}",
+      "removeMilestone": "Remove milestone {{number}}",
+      "addMilestone": "Add milestone",
+      "result": "Outcome",
+      "resultHint": "What actually happened."
+    }
+  },
+  "campaigns": {
+    "lead": "Long goals split into chapters and stages. Quests clear a stage.",
+    "new": "New campaign",
+    "create": "Create",
+    "firstChapter": "Chapter 1",
+    "template": {
+      "china": "The main story campaign: 5 chapters, 12 stages. You enter university requirements yourself from official sources.",
+      "ideas": "Other campaigns",
+      "custom": "Your own title"
+    },
+    "empty": {
+      "title": "No campaigns yet",
+      "hint": "Start with ROAD TO CHINA or create your own campaign.",
+      "action": "Choose a campaign"
+    },
+    "status": {
+      "active": "In progress",
+      "paused": "Paused",
+      "completed": "Completed",
+      "archived": "Archived"
+    },
+    "stagesDone": "Stages cleared: {{done}} of {{total}}",
+    "editTitle": "Edit campaign",
+    "reopened": "Campaign reopened",
+    "deleted": "Campaign deleted",
+    "reopen": "Reopen",
+    "complete": "Complete campaign",
+    "notReady": "The campaign can be completed once every stage is cleared.",
+    "delete": "Delete campaign",
+    "back": "All campaigns",
+    "notFound": "Campaign not found",
+    "chapter": "Chapter {{number}}.",
+    "stageQuests": "quests: {{done}} / {{total}}",
+    "newQuest": "Quest for this stage",
+    "markPassed": "Mark as cleared",
+    "looseQuests": "Campaign quests without a stage",
+    "noStages": {
+      "title": "This campaign has no stages yet",
+      "hint": "Add chapters and stages to get a route map.",
+      "action": "Add stages"
+    },
+    "requirements": {
+      "title": "Requirements and sources",
+      "hint": "Facts the campaign depends on: requirements, deadlines, conditions. The app does not know them — enter the values from official sources and note where and when you checked.",
+      "label": "What to find out",
+      "value": "Value",
+      "source": "Source (link)",
+      "checkedAt": "Date checked",
+      "open": "Open the source",
+      "remove": "Remove the row “{{label}}”",
+      "add": "Add a row",
+      "newLabel": "New requirement"
+    },
+    "deleteConfirm": {
+      "title": "Delete this campaign?",
+      "body": "Quests stay but lose their link to the campaign. A reward already earned stays."
+    },
+    "cover": {
+      "route": "Route",
+      "summit": "Summit",
+      "circuit": "Circuit",
+      "orbit": "Orbit",
+      "forge": "Forge",
+      "scroll": "Scroll"
+    },
+    "form": {
+      "titleRequired": "Enter a campaign title.",
+      "rewardInvalid": "Reward: XP 0 to 20,000, credits 0 to 5000.",
+      "cover": "Cover",
+      "structure": "Chapters and stages",
+      "chapterLabel": "Title of chapter {{number}}",
+      "removeChapter": "Remove chapter {{number}}",
+      "stageLabel": "Chapter {{chapter}}, stage {{number}}",
+      "removeStage": "Remove stage {{number}} of chapter {{chapter}}",
+      "addStage": "Add stage",
+      "addChapter": "Add chapter",
+      "chapterDefault": "Chapter {{number}}"
+    }
   }
 }

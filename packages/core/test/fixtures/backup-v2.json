@@ -1,0 +1,506 @@
+{
+  "format": "system-personal-evolution",
+  "schemaVersion": 2,
+  "exportedAt": "2026-03-10T05:02:00.000Z",
+  "checksum": "b68cde571848cf91219b3f5eb7509081a8ccde15250adfe3661665376be4a471",
+  "tables": {
+    "characters": [
+      {
+        "id": "player",
+        "name": "Bahrom",
+        "nickname": "",
+        "avatarId": "sigil-1",
+        "title": "",
+        "primaryClassId": "class-developer",
+        "classIds": ["class-developer"],
+        "totalXp": 150,
+        "credits": 30,
+        "skillPointsSpent": 0,
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:01:00.000Z"
+      }
+    ],
+    "classes": [
+      {
+        "id": "class-ai-specialist",
+        "name": "AI Specialist",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-architect",
+        "name": "Architect",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-creator",
+        "name": "Creator",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-developer",
+        "name": "Developer",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-engineer",
+        "name": "Engineer",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-entrepreneur",
+        "name": "Entrepreneur",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-explorer",
+        "name": "Explorer",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-linguist",
+        "name": "Linguist",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-martial-artist",
+        "name": "Martial Artist",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-ml-engineer",
+        "name": "ML Engineer",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-researcher",
+        "name": "Researcher",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-scholar",
+        "name": "Scholar",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-strategist",
+        "name": "Strategist",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "quests": [
+      {
+        "title": "Открытый квест",
+        "description": "",
+        "category": "SAT",
+        "type": "learning",
+        "difficulty": "normal",
+        "priority": "medium",
+        "status": "available",
+        "xpReward": 80,
+        "creditReward": 15,
+        "attribute": "logic",
+        "classId": null,
+        "skillIds": ["skill-seed-english"],
+        "subtasks": [],
+        "tags": [],
+        "notes": "",
+        "deadline": null,
+        "estimateMinutes": 60,
+        "recurrence": "none",
+        "id": "507303b5-3750-48eb-ac88-ebcb0e526c4e",
+        "lastCompletedPeriod": null,
+        "completedAt": null,
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "title": "SAT Math: 20 задач",
+        "description": "",
+        "category": "SAT",
+        "type": "learning",
+        "difficulty": "normal",
+        "priority": "medium",
+        "status": "completed",
+        "xpReward": 150,
+        "creditReward": 30,
+        "attribute": "logic",
+        "classId": null,
+        "skillIds": ["skill-seed-sat-math", "skill-seed-algebra"],
+        "subtasks": [],
+        "tags": [],
+        "notes": "",
+        "deadline": null,
+        "estimateMinutes": 60,
+        "recurrence": "none",
+        "id": "d9f2d8a9-3f4f-439e-8fb4-bd5403d3a828",
+        "lastCompletedPeriod": null,
+        "completedAt": "2026-03-10T05:00:00.000Z",
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "title": "Собрать окно Tauri",
+        "description": "",
+        "category": "SAT",
+        "type": "learning",
+        "difficulty": "normal",
+        "priority": "medium",
+        "status": "available",
+        "xpReward": 90,
+        "creditReward": 15,
+        "attribute": "logic",
+        "classId": null,
+        "skillIds": ["c7cbccc2-fc8b-49ea-aaa8-918ccca86a19"],
+        "subtasks": [],
+        "tags": [],
+        "notes": "",
+        "deadline": null,
+        "estimateMinutes": 60,
+        "recurrence": "none",
+        "id": "fa0e221c-dfa4-44da-9491-3452bf13ccfa",
+        "lastCompletedPeriod": null,
+        "completedAt": null,
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:01:00.000Z"
+      }
+    ],
+    "questCompletions": [
+      {
+        "id": "49a378ce-72b4-450e-a7cc-acb4939082bc",
+        "questId": "d9f2d8a9-3f4f-439e-8fb4-bd5403d3a828",
+        "periodKey": "once",
+        "activeKey": "d9f2d8a9-3f4f-439e-8fb4-bd5403d3a828:once",
+        "xpTransactionId": "3be66c26-c6ff-455b-9556-3abfe953acf4",
+        "currencyTransactionId": "42e5b182-7e4f-4217-bd85-cb241df5b031",
+        "statusBefore": "available",
+        "completedAt": "2026-03-10T05:00:00.000Z",
+        "undoneAt": null
+      },
+      {
+        "id": "644d90e3-0d65-46c3-9df0-da4efbad2a97",
+        "questId": "fa0e221c-dfa4-44da-9491-3452bf13ccfa",
+        "periodKey": "once",
+        "activeKey": "undone:644d90e3-0d65-46c3-9df0-da4efbad2a97",
+        "xpTransactionId": "b49f7b87-0126-4eef-aef5-e66198a3d14b",
+        "currencyTransactionId": "294d6acd-1efd-4921-8101-d3cdc2e029eb",
+        "statusBefore": "available",
+        "completedAt": "2026-03-10T05:00:00.000Z",
+        "undoneAt": "2026-03-10T05:01:00.000Z"
+      }
+    ],
+    "xpTransactions": [
+      {
+        "id": "3be66c26-c6ff-455b-9556-3abfe953acf4",
+        "amount": 150,
+        "sourceKind": "quest",
+        "sourceId": "d9f2d8a9-3f4f-439e-8fb4-bd5403d3a828",
+        "idempotencyKey": "quest-completion:49a378ce-72b4-450e-a7cc-acb4939082bc",
+        "attribute": "logic",
+        "classId": null,
+        "skillIds": ["skill-seed-sat-math", "skill-seed-algebra"],
+        "reversesId": null,
+        "reversedById": null,
+        "note": "SAT Math: 20 задач",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "b49f7b87-0126-4eef-aef5-e66198a3d14b",
+        "amount": 90,
+        "sourceKind": "quest",
+        "sourceId": "fa0e221c-dfa4-44da-9491-3452bf13ccfa",
+        "idempotencyKey": "quest-completion:644d90e3-0d65-46c3-9df0-da4efbad2a97",
+        "attribute": "logic",
+        "classId": null,
+        "skillIds": ["c7cbccc2-fc8b-49ea-aaa8-918ccca86a19"],
+        "reversesId": null,
+        "reversedById": "c5285bd6-2426-41cd-bfac-9d45329b39d4",
+        "note": "Собрать окно Tauri",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "c5285bd6-2426-41cd-bfac-9d45329b39d4",
+        "amount": -90,
+        "sourceKind": "reversal",
+        "sourceId": "b49f7b87-0126-4eef-aef5-e66198a3d14b",
+        "idempotencyKey": "reversal:b49f7b87-0126-4eef-aef5-e66198a3d14b",
+        "attribute": "logic",
+        "classId": null,
+        "skillIds": ["c7cbccc2-fc8b-49ea-aaa8-918ccca86a19"],
+        "reversesId": "b49f7b87-0126-4eef-aef5-e66198a3d14b",
+        "reversedById": null,
+        "note": "Собрать окно Tauri",
+        "createdAt": "2026-03-10T05:01:00.000Z"
+      }
+    ],
+    "currencyTransactions": [
+      {
+        "id": "294d6acd-1efd-4921-8101-d3cdc2e029eb",
+        "amount": 15,
+        "sourceKind": "quest",
+        "sourceId": "fa0e221c-dfa4-44da-9491-3452bf13ccfa",
+        "idempotencyKey": "quest-completion:644d90e3-0d65-46c3-9df0-da4efbad2a97",
+        "reversesId": null,
+        "reversedById": "4e7158e6-bdbb-4c73-98b7-53310bb464c3",
+        "note": "Собрать окно Tauri",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "42e5b182-7e4f-4217-bd85-cb241df5b031",
+        "amount": 30,
+        "sourceKind": "quest",
+        "sourceId": "d9f2d8a9-3f4f-439e-8fb4-bd5403d3a828",
+        "idempotencyKey": "quest-completion:49a378ce-72b4-450e-a7cc-acb4939082bc",
+        "reversesId": null,
+        "reversedById": null,
+        "note": "SAT Math: 20 задач",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "4e7158e6-bdbb-4c73-98b7-53310bb464c3",
+        "amount": -15,
+        "sourceKind": "reversal",
+        "sourceId": "294d6acd-1efd-4921-8101-d3cdc2e029eb",
+        "idempotencyKey": "reversal:294d6acd-1efd-4921-8101-d3cdc2e029eb",
+        "reversesId": "294d6acd-1efd-4921-8101-d3cdc2e029eb",
+        "reversedById": null,
+        "note": "Собрать окно Tauri",
+        "createdAt": "2026-03-10T05:01:00.000Z"
+      }
+    ],
+    "settings": [
+      {
+        "id": "app",
+        "onboardingCompleted": true,
+        "language": "ru",
+        "timeZone": "Asia/Tashkent",
+        "themeId": "aurora",
+        "motion": "full",
+        "sound": {
+          "enabled": true,
+          "volume": 0.4
+        },
+        "sidebar": {
+          "collapsed": false,
+          "order": [],
+          "hidden": []
+        },
+        "progression": {
+          "xpBase": 1000,
+          "xpExponent": 1.35,
+          "skillPointsPerLevel": 1
+        },
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "skills": [
+      {
+        "name": "Tauri",
+        "description": "Desktop",
+        "category": "Инструменты",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": "class-developer",
+        "position": {
+          "x": 40,
+          "y": 900
+        },
+        "id": "c7cbccc2-fc8b-49ea-aaa8-918ccca86a19",
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-algebra",
+        "name": "Алгебра",
+        "description": "",
+        "category": "education",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-mathematics"],
+        "classId": null,
+        "position": {
+          "x": 1800,
+          "y": 0
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-chinese",
+        "name": "Китайский язык",
+        "description": "",
+        "category": "education",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 1560,
+          "y": 192
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-english",
+        "name": "Английский язык",
+        "description": "",
+        "category": "education",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 1560,
+          "y": 96
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-geometry",
+        "name": "Геометрия",
+        "description": "",
+        "category": "education",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-mathematics"],
+        "classId": null,
+        "position": {
+          "x": 1800,
+          "y": 96
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-ielts-listening",
+        "name": "IELTS Listening",
+        "description": "",
+        "category": "education",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-english"],
+        "classId": null,
+        "position": {
+          "x": 1800,
+          "y": 480
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-ielts-reading",
+        "name": "IELTS Reading",
+        "description": "",
+        "category": "education",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-english"],
+        "classId": null,
+        "position": {
+          "x": 1800,
+          "y": 288
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-ielts-speaking",
+        "name": "IELTS Speaking",
+        "description": "",
+        "category": "education",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-english"],
+        "classId": null,
+        "position": {
+          "x": 1800,
+          "y": 576
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-ielts-writing",
+        "name": "IELTS Writing",
+        "description": "",
+        "category": "education",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-english"],
+        "classId": null,
+        "position": {
+          "x": 1800,
+          "y": 384
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-mathematics",
+        "name": "Математика",
+        "description": "",
+        "category": "education",
+        "parentId": null,
+        "prerequisiteIds": [],
+        "classId": null,
+        "position": {
+          "x": 1560,
+          "y": 0
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-physics",
+        "name": "Физика",
+        "description": "",
+        "category": "education",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-algebra"],
+        "classId": null,
+        "position": {
+          "x": 2040,
+          "y": 0
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-sat-math",
+        "name": "SAT Math",
+        "description": "",
+        "category": "education",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-algebra", "skill-seed-geometry"],
+        "classId": null,
+        "position": {
+          "x": 2040,
+          "y": 96
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "skill-seed-sat-rw",
+        "name": "SAT Reading and Writing",
+        "description": "",
+        "category": "education",
+        "parentId": null,
+        "prerequisiteIds": ["skill-seed-english"],
+        "classId": null,
+        "position": {
+          "x": 1800,
+          "y": 192
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      }
+    ]
+  }
+}

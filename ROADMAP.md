@@ -36,10 +36,15 @@
 - ⬜ Применение очков навыков (начисляются за уровни; механика траты не определена в ТЗ)
 - ⬜ Связь навыков с учебными материалами (появится с Библиотекой)
 
-## Phase 3 — Life Management ⬜
+## Phase 3 — Life Management 🟡
 
-Calendar · Habits · Goals · Campaigns (включая ROAD TO CHINA) · Focus Mode · Journal ·
-Library · Projects (+ GitHub в режиме чтения) · Knowledge Base · Recovery Mode
+- ✅ Goals: сроки и сферы, критерий (SMART), вехи, подцели, приоритеты, дедлайны, прогресс, награда, архив
+- ✅ Campaigns: главы, этапы, связь с квестами, карта прохождения, награда, редактор
+- ✅ ROAD TO CHINA и заготовки дополнительных кампаний; требования вносит пользователь
+- ✅ Связь квеста с навыком, целью и этапом кампании одновременно
+- ⬜ Goals: история изменений, связи между целями помимо «шаг к цели»
+- ⬜ Calendar · Habits · Focus Mode · Recovery Mode
+- ⬜ Projects (+ GitHub в режиме чтения) · Library · Knowledge Base · Journal
 
 ## Phase 4 — SYSTEM AI ⬜
 

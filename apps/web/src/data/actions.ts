@@ -5,9 +5,13 @@
 import * as core from '@system/core';
 import type {
   AppSettings,
+  Campaign,
+  CampaignInput,
   Character,
   CharacterPatch,
   EditableStatus,
+  Goal,
+  GoalInput,
   Quest,
   QuestInput,
   SettingsPatch,
@@ -83,6 +87,7 @@ export function useActions() {
     }
 
     async function completeQuest(quest: Quest): Promise<void> {
+      const questsBefore = queryClient.getQueryData<Quest[]>(queryKeys.quests);
       const result = await attempt(() => core.completeQuest(storage, quest.id, new Date()));
       if (!result) return;
       if (result.outcome === 'duplicate') {
@@ -110,7 +115,12 @@ export function useActions() {
       }
       if (leveled.length > 0) ui().markSkillUps(leveled.map((skill) => skill.skillId));
 
-      const xp = result.xp;
+      await announceStage(result.quest, questsBefore);
+      celebrate(result.xp);
+    }
+
+    /** Level-up window when a reward crossed a level, otherwise the completion sound. */
+    function celebrate(xp: core.XpChange | null): void {
       if (xp && xp.levelDelta > 0) {
         sound('levelUp');
         ui().showLevelUp({
@@ -123,6 +133,28 @@ export function useActions() {
       } else {
         sound('complete');
       }
+    }
+
+    /** Says so when completing this quest has just passed its campaign stage. */
+    async function announceStage(quest: Quest, questsBefore: Quest[] | undefined): Promise<void> {
+      if (!quest.campaignId || !quest.stageId) return;
+      const campaign = await storage.get('campaigns', quest.campaignId);
+      if (!campaign) return;
+      const passed = (quests: readonly Quest[]): boolean =>
+        core
+          .campaignProgress(campaign, quests)
+          .stages.find((item) => item.stage.id === quest.stageId)?.passed ?? false;
+      if (questsBefore && passed(questsBefore)) return;
+      if (!passed(await storage.getAll('quests'))) return;
+      const stage = campaign.chapters
+        .flatMap((chapter) => chapter.stages)
+        .find((item) => item.id === quest.stageId);
+      ui().pushToast({
+        kind: 'reward',
+        title: t('toast.stagePassed'),
+        body: `${campaign.title} — ${stage?.title ?? ''}`,
+        durationMs: 7000,
+      });
     }
 
     return {
@@ -164,6 +196,145 @@ export function useActions() {
 
       saveSettings: (patch: SettingsPatch | ((current: AppSettings) => SettingsPatch)) =>
         attempt(() => core.saveSettings(storage, patch, new Date())),
+
+      createGoal: (input: GoalInput) => attempt(() => core.createGoal(storage, input, new Date())),
+      /** Returns 'cycle' when the goal would become a step toward itself. */
+      async updateGoal(
+        id: string,
+        patch: Partial<GoalInput> | ((current: Goal) => Partial<GoalInput>),
+      ): Promise<Goal | 'cycle' | undefined> {
+        try {
+          const saved = await core.updateGoal(storage, id, patch, new Date());
+          await refresh();
+          return saved;
+        } catch (error) {
+          await refresh();
+          const cycle = error instanceof core.GoalCycleError;
+          if (!cycle) console.error(error);
+          ui().pushToast({
+            kind: 'error',
+            title: t(cycle ? 'goals.cycle' : 'toast.error'),
+            body: cycle ? undefined : t('toast.errorBody'),
+          });
+          return cycle ? 'cycle' : undefined;
+        }
+      },
+      setGoalStatus: (id: string, status: 'active' | 'paused' | 'archived') =>
+        attempt(() => core.setGoalStatus(storage, id, status, new Date())),
+      async reopenGoal(id: string): Promise<void> {
+        const result = await attempt(() => core.reopenGoal(storage, id, new Date()));
+        if (result?.outcome === 'reopened') {
+          sound('undo');
+          ui().pushToast({
+            kind: 'info',
+            title: t('goals.reopened'),
+            body: result.goal.title,
+            durationMs: 3500,
+          });
+        }
+      },
+      async achieveGoal(goal: Goal): Promise<void> {
+        const result = await attempt(() => core.achieveGoal(storage, goal.id, new Date()));
+        if (result?.outcome !== 'achieved') return;
+        const rewards = [`+${goal.xpReward} XP`];
+        if (goal.creditReward > 0) rewards.push(`+${goal.creditReward} SC`);
+        ui().pushToast({
+          kind: 'reward',
+          title: t('toast.goalAchieved'),
+          body: `${goal.title} — ${rewards.join(', ')}`,
+          action: {
+            label: t('common.undo'),
+            run: () => void core.reopenGoal(storage, goal.id, new Date()).then(refresh),
+          },
+          durationMs: 8000,
+        });
+        celebrate(result.xp);
+      },
+      async deleteGoal(goal: Goal): Promise<void> {
+        const done = await attempt(async () => {
+          await core.deleteGoal(storage, goal.id, new Date());
+          return true;
+        });
+        if (done) {
+          ui().pushToast({
+            kind: 'info',
+            title: t('goals.deleted'),
+            body: goal.title,
+            durationMs: 3500,
+          });
+        }
+      },
+      /** Adds the starter goals that are not on the list yet (matched by title). */
+      async addStarterGoals(): Promise<void> {
+        const language = settings()?.language ?? 'ru';
+        const added = await attempt(async () => {
+          const existing = new Set((await storage.getAll('goals')).map((goal) => goal.title));
+          let count = 0;
+          for (const input of core.starterGoals(language)) {
+            if (existing.has(input.title)) continue;
+            await core.createGoal(storage, input, new Date());
+            count += 1;
+          }
+          return count;
+        });
+        if (added !== undefined) {
+          ui().pushToast({
+            kind: 'success',
+            title: t('goals.starter.added', { count: added }),
+            durationMs: 3500,
+          });
+        }
+      },
+
+      createCampaign: (input: CampaignInput) =>
+        attempt(() => core.createCampaign(storage, input, new Date())),
+      updateCampaign: (
+        id: string,
+        patch: Partial<CampaignInput> | ((current: Campaign) => Partial<CampaignInput>),
+      ) => attempt(() => core.updateCampaign(storage, id, patch, new Date())),
+      toggleStage: (campaignId: string, stageId: string) =>
+        attempt(() => core.toggleStage(storage, campaignId, stageId, new Date())),
+      setCampaignStatus: (id: string, status: 'active' | 'paused' | 'archived') =>
+        attempt(() => core.setCampaignStatus(storage, id, status, new Date())),
+      async completeCampaign(campaign: Campaign): Promise<void> {
+        const result = await attempt(() => core.completeCampaign(storage, campaign.id, new Date()));
+        if (result?.outcome !== 'completed') return;
+        const rewards = [`+${campaign.xpReward} XP`];
+        if (campaign.creditReward > 0) rewards.push(`+${campaign.creditReward} SC`);
+        ui().pushToast({
+          kind: 'reward',
+          title: t('toast.campaignCompleted'),
+          body: `${campaign.title} — ${rewards.join(', ')}`,
+          durationMs: 9000,
+        });
+        celebrate(result.xp);
+      },
+      async reopenCampaign(id: string): Promise<void> {
+        const result = await attempt(() => core.reopenCampaign(storage, id, new Date()));
+        if (result?.outcome === 'reopened') {
+          sound('undo');
+          ui().pushToast({
+            kind: 'info',
+            title: t('campaigns.reopened'),
+            body: result.campaign.title,
+            durationMs: 3500,
+          });
+        }
+      },
+      async deleteCampaign(campaign: Campaign): Promise<void> {
+        const done = await attempt(async () => {
+          await core.deleteCampaign(storage, campaign.id, new Date());
+          return true;
+        });
+        if (done) {
+          ui().pushToast({
+            kind: 'info',
+            title: t('campaigns.deleted'),
+            body: campaign.title,
+            durationMs: 3500,
+          });
+        }
+      },
 
       createSkill: (input: SkillInput) =>
         attempt(() => core.createSkill(storage, input, new Date())),

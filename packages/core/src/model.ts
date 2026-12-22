@@ -127,6 +127,11 @@ export const questInputSchema = z.object({
   classId: z.string().nullable(),
   /** Skills this quest trains. Its XP is shared equally between them. (schema v2) */
   skillIds: z.array(z.string()).max(8).default([]),
+  /** Goal this quest works toward. (schema v3) */
+  goalId: z.string().nullable().default(null),
+  /** Campaign and stage this quest belongs to. (schema v3) */
+  campaignId: z.string().nullable().default(null),
+  stageId: z.string().nullable().default(null),
   subtasks: z.array(subtaskSchema).max(50),
   tags: z.array(z.string().trim().min(1).max(24)).max(12),
   notes: z.string().max(5000),
@@ -189,9 +194,117 @@ export const questCompletionSchema = z.object({
 });
 export type QuestCompletion = z.infer<typeof questCompletionSchema>;
 
+// ── Goals (schema v3) ────────────────────────────────────────────────────────
+
+export const GOAL_HORIZONS = ['daily', 'weekly', 'monthly', 'yearly', 'long_term'] as const;
+export type GoalHorizon = (typeof GOAL_HORIZONS)[number];
+
+export const GOAL_AREAS = ['learning', 'professional', 'personal', 'project'] as const;
+export type GoalArea = (typeof GOAL_AREAS)[number];
+
+export const GOAL_STATUSES = ['active', 'paused', 'achieved', 'archived'] as const;
+export type GoalStatus = (typeof GOAL_STATUSES)[number];
+
+export const milestoneSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().trim().min(1).max(160),
+  done: z.boolean(),
+});
+export type Milestone = z.infer<typeof milestoneSchema>;
+
+export const goalInputSchema = z.object({
+  title: z.string().trim().min(1).max(120),
+  description: z.string().max(2000),
+  horizon: z.enum(GOAL_HORIZONS),
+  area: z.enum(GOAL_AREAS),
+  priority: z.enum(PRIORITIES),
+  /** SMART: how you will know the goal is reached. */
+  metric: z.string().max(300),
+  deadline: isoDateTime.nullable(),
+  /** A larger goal this one is a step toward. */
+  parentId: z.string().nullable(),
+  milestones: z.array(milestoneSchema).max(50),
+  xpReward: z.number().int().min(0).max(5000),
+  creditReward: z.number().int().min(0).max(1000),
+  /** What actually came out of it. */
+  result: z.string().max(1000),
+});
+export type GoalInput = z.infer<typeof goalInputSchema>;
+
+export const goalSchema = goalInputSchema.extend({
+  id: z.string().min(1),
+  status: z.enum(GOAL_STATUSES),
+  achievedAt: isoDateTime.nullable(),
+  xpTransactionId: z.string().nullable(),
+  currencyTransactionId: z.string().nullable(),
+  createdAt: isoDateTime,
+  updatedAt: isoDateTime,
+});
+export type Goal = z.infer<typeof goalSchema>;
+
+// ── Campaigns (schema v3) ────────────────────────────────────────────────────
+
+export const CAMPAIGN_STATUSES = ['active', 'paused', 'completed', 'archived'] as const;
+export type CampaignStatus = (typeof CAMPAIGN_STATUSES)[number];
+
+export const CAMPAIGN_COVERS = ['route', 'summit', 'circuit', 'orbit', 'forge', 'scroll'] as const;
+
+export const stageSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().trim().min(1).max(160),
+  description: z.string().max(500),
+  /** Manual mark, for stages without quests. Stages with quests follow their quests. */
+  done: z.boolean(),
+});
+export type Stage = z.infer<typeof stageSchema>;
+
+export const chapterSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().trim().min(1).max(120),
+  stages: z.array(stageSchema).max(40),
+});
+export type Chapter = z.infer<typeof chapterSchema>;
+
+/**
+ * A fact the campaign depends on (an admission requirement, a deadline) together with
+ * where and when it was checked. Entered by the user; never built into the app.
+ */
+export const requirementSchema = z.object({
+  id: z.string().min(1),
+  label: z.string().trim().min(1).max(160),
+  value: z.string().max(500),
+  source: z.string().max(500),
+  checkedAt: z.string().max(40),
+});
+export type Requirement = z.infer<typeof requirementSchema>;
+
+export const campaignInputSchema = z.object({
+  title: z.string().trim().min(1).max(120),
+  description: z.string().max(2000),
+  cover: z.string().max(40),
+  deadline: isoDateTime.nullable(),
+  xpReward: z.number().int().min(0).max(20000),
+  creditReward: z.number().int().min(0).max(5000),
+  goalId: z.string().nullable(),
+  chapters: z.array(chapterSchema).max(30),
+  requirements: z.array(requirementSchema).max(60),
+});
+export type CampaignInput = z.infer<typeof campaignInputSchema>;
+
+export const campaignSchema = campaignInputSchema.extend({
+  id: z.string().min(1),
+  status: z.enum(CAMPAIGN_STATUSES),
+  completedAt: isoDateTime.nullable(),
+  xpTransactionId: z.string().nullable(),
+  currencyTransactionId: z.string().nullable(),
+  createdAt: isoDateTime,
+  updatedAt: isoDateTime,
+});
+export type Campaign = z.infer<typeof campaignSchema>;
+
 // ── Ledgers ──────────────────────────────────────────────────────────────────
 
-export const LEDGER_SOURCES = ['quest', 'manual', 'reversal'] as const;
+export const LEDGER_SOURCES = ['quest', 'manual', 'reversal', 'goal', 'campaign'] as const;
 export type LedgerSourceKind = (typeof LEDGER_SOURCES)[number];
 
 const ledgerBase = {
@@ -259,6 +372,8 @@ export interface Tables {
   currencyTransactions: CurrencyTransaction;
   settings: AppSettings;
   skills: Skill;
+  goals: Goal;
+  campaigns: Campaign;
 }
 export type TableName = keyof Tables;
 
@@ -271,4 +386,6 @@ export const tableSchemas: { [K in TableName]: z.ZodType<Tables[K], unknown> } =
   currencyTransactions: currencyTransactionSchema,
   settings: appSettingsSchema,
   skills: skillSchema,
+  goals: goalSchema,
+  campaigns: campaignSchema,
 };

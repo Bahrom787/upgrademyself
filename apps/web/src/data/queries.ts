@@ -8,8 +8,10 @@ import {
   PLAYER_ID,
   playerSnapshot,
   type AppSettings,
+  type Campaign,
   type Character,
   type CharacterClass,
+  type Goal,
   type LedgerStats,
   type PlayerSnapshot,
   type Quest,
@@ -32,6 +34,8 @@ export const queryKeys = {
   completions: ['completions'],
   xpLedger: ['xpLedger'],
   skills: ['skills'],
+  goals: ['goals'],
+  campaigns: ['campaigns'],
 } as const;
 
 export function useSettings(): AppSettings {
@@ -139,4 +143,22 @@ export function useSkillViews(): SkillView[] {
   const skills = useSkills();
   const ledger = useXpLedger();
   return useMemo(() => buildSkillViews(skills, ledger), [skills, ledger]);
+}
+
+export function useGoals(): Goal[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.goals,
+    queryFn: async () =>
+      (await storage.getAll('goals')).sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
+  }).data;
+}
+
+export function useCampaigns(): Campaign[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.campaigns,
+    queryFn: async () =>
+      (await storage.getAll('campaigns')).sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
+  }).data;
 }
