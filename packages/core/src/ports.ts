@@ -11,8 +11,9 @@ import type { TableName, Tables } from './model';
  * 4 — `habits`, `habitCompletions`, `focusSessions` tables; `recovery` in settings.
  * 5 — `calendarEvents`, `projects`, `projectItems` tables; `projectId` on quests.
  * 6 — `books`, `readingSessions`, `notes`, `journalEntries` tables; `journal` in settings.
+ * 7 — `upgrades`, `upgradePurchases`, `questTemplates` tables; `cosmetics` on the character.
  */
-export const SCHEMA_VERSION = 6;
+export const SCHEMA_VERSION = 7;
 
 export interface TableSpec {
   /** Non-unique secondary indexes. */
@@ -43,6 +44,9 @@ export const TABLE_SPECS: { readonly [K in TableName]: TableSpec } = {
   readingSessions: { indexes: ['bookId', 'dayKey'], unique: [] },
   notes: { indexes: ['folder'], unique: [] },
   journalEntries: { indexes: ['date'], unique: [] },
+  upgrades: { indexes: ['kind'], unique: [] },
+  upgradePurchases: { indexes: ['upgradeId'], unique: ['activeKey'] },
+  questTemplates: { indexes: [], unique: [] },
 };
 
 export const TABLE_NAMES = Object.keys(TABLE_SPECS) as TableName[];
@@ -54,6 +58,7 @@ const ADDED_IN: Readonly<Record<number, readonly TableName[]>> = {
   4: ['habits', 'habitCompletions', 'focusSessions'],
   5: ['calendarEvents', 'projects', 'projectItems'],
   6: ['books', 'readingSessions', 'notes', 'journalEntries'],
+  7: ['upgrades', 'upgradePurchases', 'questTemplates'],
 };
 
 function tablesOf(version: number): TableName[] {
@@ -70,6 +75,7 @@ export const TABLES_BY_VERSION: Readonly<Record<number, readonly TableName[]>> =
   4: tablesOf(4),
   5: tablesOf(5),
   6: tablesOf(6),
+  7: tablesOf(7),
 };
 
 export class UniqueConstraintError extends Error {

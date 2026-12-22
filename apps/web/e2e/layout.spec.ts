@@ -18,6 +18,7 @@ const PAGES = [
   '/#/library',
   '/#/knowledge',
   '/#/journal',
+  '/#/upgrades',
   '/#/analytics',
 ];
 

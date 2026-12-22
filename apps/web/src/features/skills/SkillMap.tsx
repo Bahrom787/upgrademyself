@@ -15,7 +15,7 @@ import {
   type NodeProps,
 } from '@xyflow/react';
 import '@xyflow/react/style.css';
-import { memo, useEffect, useMemo, useState } from 'react';
+import { memo, useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useActions } from '@/data/actions';
 import { useSettings } from '@/data/queries';
@@ -28,11 +28,13 @@ interface SkillNodeData extends Record<string, unknown> {
   dimmed: boolean;
   burst: boolean;
   levelLabel: string;
+  /** 0…1 share of the most trained skill's XP, or null when the heat map is off. */
+  heat: number | null;
 }
 type SkillNode = Node<SkillNodeData, 'skill'>;
 
 const SkillNodeCard = memo(function SkillNodeCard({ data, selected }: NodeProps<SkillNode>) {
-  const { view, dimmed, burst, levelLabel } = data;
+  const { view, dimmed, burst, levelLabel, heat } = data;
   return (
     <div
       className={cn(
@@ -41,8 +43,11 @@ const SkillNodeCard = memo(function SkillNodeCard({ data, selected }: NodeProps<
         selected && 'skill-node--selected',
         dimmed && 'skill-node--dimmed',
         burst && 'skill-node--burst',
+        heat !== null && 'skill-node--heat',
       )}
+      style={heat !== null ? ({ '--heat': heat } as CSSProperties) : undefined}
       data-testid="skill-node"
+      data-heat={heat !== null ? heat.toFixed(2) : undefined}
       data-skill={view.skill.name}
       data-state={view.state}
     >
@@ -66,10 +71,12 @@ interface SkillMapProps {
   views: SkillView[];
   /** Ids that match the current search/filter; others are dimmed. null = no filter. */
   highlighted: ReadonlySet<string> | null;
+  /** Colour the skills by how much they have been trained. */
+  heat?: boolean;
 }
 
 /** Interactive skill map: pan, zoom, drag skills, draw prerequisite links between them. */
-export default function SkillMap({ views, highlighted }: SkillMapProps) {
+export default function SkillMap({ views, highlighted, heat = false }: SkillMapProps) {
   const { t } = useTranslation();
   const actions = useActions();
   const settings = useSettings();
@@ -77,6 +84,7 @@ export default function SkillMap({ views, highlighted }: SkillMapProps) {
   const recentSkillUps = useUi((state) => state.recentSkillUps);
   const clearSkillUps = useUi((state) => state.clearSkillUps);
 
+  const hottest = Math.max(1, ...views.map((view) => view.progress.totalXp));
   const built = useMemo<SkillNode[]>(
     () =>
       views.map((view) => ({
@@ -91,9 +99,11 @@ export default function SkillMap({ views, highlighted }: SkillMapProps) {
             view.state === 'locked'
               ? t('skills.state.locked')
               : t('player.levelFull', { level: view.progress.level }),
+          // A square root keeps lightly trained skills visibly warm.
+          heat: heat ? Math.sqrt(view.progress.totalXp / hottest) : null,
         },
       })),
-    [views, highlighted, recentSkillUps, t],
+    [views, highlighted, recentSkillUps, t, heat, hottest],
   );
   // Open on the top-left part of the map at a readable zoom instead of shrinking a large
   // tree to fit. Computed once: later edits must not move the camera.

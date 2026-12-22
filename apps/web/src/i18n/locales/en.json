@@ -236,7 +236,7 @@
     "name": "Name",
     "nickname": "Nickname",
     "title": "Title",
-    "titleHint": "A free-form line under your name. Titles earned from achievements come later.",
+    "titleHint": "A free line under your name. Special titles are unlocked with skill points in Upgrades.",
     "avatar": "Avatar",
     "avatarOption": "Avatar {{number}}",
     "save": "Save profile",
@@ -494,7 +494,11 @@
       "noOtherSkills": "There are no other skills yet."
     },
     "materials": "Materials",
-    "materialNote": "Note"
+    "materialNote": "Note",
+    "heat": "Heat map",
+    "branches": "Branch summary",
+    "branchLevels_one": "{{count}} level",
+    "branchLevels_other": "{{count}} levels"
   },
   "classTitle": {
     "novice": "{{name}}: novice",
@@ -1182,5 +1186,102 @@
       "ai": "The journal is not given to SYSTEM AI or outside services.",
       "backup": "With a passphrase, entries reach a backup only in encrypted form."
     }
+  },
+  "upgrades": {
+    "title": "Upgrades",
+    "open": "All upgrades",
+    "collection": "Collection",
+    "lead": "Skill points arrive with every new level. They unlock titles, frames, looks and conveniences.",
+    "rule": "Points do not buy XP, levels or knowledge: a skill level grows only from what you do. Any upgrade can be returned — the points come back in full.",
+    "overspent": "More is spent than earned: your level dropped after a quest was undone. What you unlocked stays; new upgrades become available once you have enough points again.",
+    "points": {
+      "available": "free points",
+      "summary": "Earned: {{earned}} · spent: {{spent}}"
+    },
+    "unlock": "Unlock",
+    "unlockFor_one": "Unlock “{{name}}” for {{count}} point",
+    "unlockFor_other": "Unlock “{{name}}” for {{count}} points",
+    "unlocked": "Upgrade unlocked",
+    "owned": "Unlocked",
+    "custom": "custom",
+    "worn": "worn",
+    "wear": "Wear",
+    "takeOff": "Take off",
+    "wearNamed": "Wear “{{name}}”",
+    "takeOffNamed": "Take off “{{name}}”",
+    "refund": "Return points",
+    "refundNamed": "Return points for “{{name}}”",
+    "specialization": "Specialization: {{name}}",
+    "kind": {
+      "title": "Title",
+      "frame": "Frame",
+      "accent": "XP bar",
+      "visual": "Skill tree view",
+      "templates": "Quest templates",
+      "specialization": "Specialization",
+      "collectible": "Emblem"
+    },
+    "kindPlural": {
+      "title": "Titles",
+      "frame": "Profile frames",
+      "accent": "XP bar looks",
+      "visual": "Skill tree views",
+      "templates": "Quest templates",
+      "specialization": "Specializations",
+      "collectible": "Collectible emblems"
+    },
+    "emblem": {
+      "comet": "Comet",
+      "lotus": "Lotus",
+      "gate": "Gate",
+      "compass": "Compass",
+      "flame": "Flame",
+      "crane": "Crane"
+    },
+    "reset": {
+      "action": "Reset allocation",
+      "title": "Return all points?",
+      "body": "Every unlocked upgrade locks again and whatever is worn comes off. It is free, and everything can be unlocked again.",
+      "confirm": "Return points",
+      "count_one": "{{count}} point comes back.",
+      "count_other": "{{count}} points come back.",
+      "done_one": "Points returned for {{count}} upgrade",
+      "done_other": "Points returned for {{count}} upgrades"
+    },
+    "history": {
+      "title": "Point history",
+      "empty": "Nothing yet. The first point arrives with level two.",
+      "earned": "Reached level {{level}}",
+      "spent": "Unlocked: {{name}}",
+      "refunded": "Returned: {{name}}"
+    },
+    "editor": {
+      "open": "Upgrade editor",
+      "close": "Close the editor",
+      "new": "Custom upgrade",
+      "editTitle": "Edit upgrade",
+      "edit": "Edit “{{name}}”",
+      "delete": "Delete “{{name}}”",
+      "kind": "Type",
+      "name": "Name",
+      "description": "Description",
+      "cost": "Cost in points",
+      "attribute": "Attribute",
+      "emblem": "Emblem",
+      "invalid": "A name and a cost from 1 to 50 are needed",
+      "builtInHint": "For a built-in upgrade the name, description and cost can change. What it does cannot.",
+      "customHint": "A custom upgrade can be a title, a specialization or an emblem. There are no upgrades that give XP or levels."
+    }
+  },
+  "templates": {
+    "open": "Templates",
+    "title": "Quest templates",
+    "body": "A quest from a template opens in the form, so you can adjust it before creating.",
+    "use": "Create a quest from the template “{{name}}”",
+    "useShort": "Create quest",
+    "delete": "Delete the template “{{name}}”",
+    "saveAs": "Save as template",
+    "saved": "Template saved",
+    "slots": "Templates: {{used}} of {{total}}"
   }
 }

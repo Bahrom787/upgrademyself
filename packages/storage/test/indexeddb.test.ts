@@ -190,6 +190,13 @@ describe('migration from schema v1', () => {
     expect(await storage.getAll('projectItems')).toEqual([]);
     expect(await storage.getAll('books')).toEqual([]);
     expect(await storage.getAll('journalEntries')).toEqual([]);
+    expect(await storage.getAll('upgradePurchases')).toEqual([]);
+    expect((await storage.get('characters', PLAYER_ID))?.cosmetics).toEqual({
+      titleId: null,
+      frameId: null,
+      accentId: null,
+      specializationId: null,
+    });
 
     // The new engines run on the upgraded data.
     const done = await completeQuest(storage, 'q2', T0);

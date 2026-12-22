@@ -89,7 +89,17 @@ export const characterSchema = z.object({
   totalXp: z.number().int().min(0),
   /** Cached sum of the currency ledger. */
   credits: z.number().int(),
+  /** Cached sum of active upgrade purchases. The purchases are the source of truth. */
   skillPointsSpent: z.number().int().min(0),
+  /** Unlocked cosmetics currently worn. Each holds an upgrade id or null. (schema v7) */
+  cosmetics: z
+    .object({
+      titleId: z.string().nullable(),
+      frameId: z.string().nullable(),
+      accentId: z.string().nullable(),
+      specializationId: z.string().nullable(),
+    })
+    .default({ titleId: null, frameId: null, accentId: null, specializationId: null }),
   createdAt: isoDateTime,
   updatedAt: isoDateTime,
 });
@@ -624,6 +634,66 @@ export const journalEntrySchema = z.object({
 });
 export type JournalEntry = z.infer<typeof journalEntrySchema>;
 
+// ── Skill-point upgrades (schema v7) ─────────────────────────────────────────
+
+/**
+ * What skill points can unlock. Every kind is cosmetic or a convenience — none of them
+ * can add XP, levels or skill progress: those come only from things actually done.
+ */
+export const UPGRADE_KINDS = [
+  'title',
+  'frame',
+  'accent',
+  'visual',
+  'templates',
+  'specialization',
+  'collectible',
+] as const;
+export type UpgradeKind = (typeof UPGRADE_KINDS)[number];
+
+/** Kinds a user can add to the catalogue themselves. The rest need code behind them. */
+export const CUSTOM_UPGRADE_KINDS = ['title', 'specialization', 'collectible'] as const;
+
+export const upgradeSchema = z.object({
+  id: z.string().min(1),
+  kind: z.enum(UPGRADE_KINDS),
+  name: z.string().trim().min(1).max(60),
+  description: z.string().max(300),
+  /** Skill points it costs. */
+  cost: z.number().int().min(1).max(50),
+  /**
+   * Kind-specific payload: a frame, accent, visual or emblem id; the number of template
+   * slots; the attribute a specialization leans on. Empty for titles.
+   */
+  value: z.string().max(60),
+  builtIn: z.boolean(),
+  createdAt: isoDateTime,
+  updatedAt: isoDateTime,
+});
+export type Upgrade = z.infer<typeof upgradeSchema>;
+
+export const upgradePurchaseSchema = z.object({
+  id: z.string().min(1),
+  upgradeId: z.string().min(1),
+  /** Name and kind at the time, kept for the history. */
+  name: z.string().max(60),
+  kind: z.enum(UPGRADE_KINDS),
+  cost: z.number().int().min(1).max(50),
+  /** `upgrade:${upgradeId}` while owned, `refunded:${id}` afterwards — unique. */
+  activeKey: z.string().min(1),
+  purchasedAt: isoDateTime,
+  refundedAt: isoDateTime.nullable(),
+});
+export type UpgradePurchase = z.infer<typeof upgradePurchaseSchema>;
+
+export const questTemplateSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().trim().min(1).max(80),
+  quest: questInputSchema,
+  createdAt: isoDateTime,
+});
+export type QuestTemplate = z.infer<typeof questTemplateSchema>;
+
 // ── Ledgers ──────────────────────────────────────────────────────────────────
 
 export const LEDGER_SOURCES = [
@@ -740,6 +810,9 @@ export interface Tables {
   readingSessions: ReadingSession;
   notes: Note;
   journalEntries: JournalEntry;
+  upgrades: Upgrade;
+  upgradePurchases: UpgradePurchase;
+  questTemplates: QuestTemplate;
 }
 export type TableName = keyof Tables;
 
@@ -764,4 +837,7 @@ export const tableSchemas: { [K in TableName]: z.ZodType<Tables[K], unknown> } =
   readingSessions: readingSessionSchema,
   notes: noteSchema,
   journalEntries: journalEntrySchema,
+  upgrades: upgradeSchema,
+  upgradePurchases: upgradePurchaseSchema,
+  questTemplates: questTemplateSchema,
 };

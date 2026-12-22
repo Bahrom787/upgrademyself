@@ -17,6 +17,7 @@ import {
   useClasses,
   useCompletions,
   useCalendarEvents,
+  useCosmetics,
   useGoals,
   useHabitViews,
   usePlayer,
@@ -34,6 +35,7 @@ import { QuestCard } from '@/features/quests/QuestCard';
 import { compareQuests } from '@/features/quests/quest-view';
 import { Button } from '@/ui/Button';
 import { cn } from '@/ui/cn';
+import { SigilFrame } from '@/ui/Cosmetics';
 import { EmptyState, Panel, PanelTitle } from '@/ui/Panel';
 import { Avatar, LevelSigil, RankBadge } from '@/ui/Sigils';
 import { XpBar } from '@/ui/XpBar';
@@ -53,6 +55,7 @@ export function DashboardPage() {
   const now = useNow();
   const activeCompletions = useActiveCompletions(now);
   const recovering = useRecovering(now);
+  const cosmetics = useCosmetics();
   const events = useCalendarEvents();
   const todayKey = dayKey(now, settings.timeZone);
   const schedule = occurrencesInRange(events, todayKey, todayKey);
@@ -116,12 +119,14 @@ export function DashboardPage() {
     <div className="flex flex-col gap-4">
       <Panel marked className="p-5 sm:p-6" aria-label={t('nav.profile')}>
         <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-center sm:gap-7">
-          <LevelSigil
-            level={progress.level}
-            fraction={progress.fraction}
-            rankId={rank.id}
-            label={t('player.levelFull', { level: progress.level })}
-          />
+          <SigilFrame frame={cosmetics.frame}>
+            <LevelSigil
+              level={progress.level}
+              fraction={progress.fraction}
+              rankId={rank.id}
+              label={t('player.levelFull', { level: progress.level })}
+            />
+          </SigilFrame>
           <div className="w-full min-w-0 flex-1">
             <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:justify-start">
               <Avatar avatarId={character.avatarId} size={40} />
@@ -132,6 +137,7 @@ export function DashboardPage() {
             </div>
             <p className="mt-2 text-center text-muted sm:text-left">
               {[
+                cosmetics.title?.name,
                 character.title,
                 primaryClass?.name,
                 t('player.levelFull', { level: progress.level }),
@@ -150,11 +156,15 @@ export function DashboardPage() {
                 </span>
                 <span className="text-muted">System Credits</span>
               </span>
-              <span className="inline-flex items-center gap-1.5">
+              <Link
+                to="/upgrades"
+                className="inline-flex items-center gap-1.5 rounded-md underline-offset-4 hover:underline"
+                data-testid="skill-points-link"
+              >
                 <Zap className="h-4 w-4 text-accent" aria-hidden="true" />
                 <span className="text-muted">{t('player.skillPoints')}</span>
                 <span className="tabular-nums">{player.skillPoints.available}</span>
-              </span>
+              </Link>
               {nextRank && (
                 <span className="text-muted">
                   {t('player.nextRank', { rank: nextRank.id, level: nextRank.minLevel })}

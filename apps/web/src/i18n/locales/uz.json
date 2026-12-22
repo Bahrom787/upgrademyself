@@ -236,7 +236,7 @@
     "name": "Ism",
     "nickname": "Taxallus",
     "title": "Unvon",
-    "titleHint": "Ism ostidagi erkin yozuv. Yutuqlar uchun unvonlar keyinroq qoʻshiladi.",
+    "titleHint": "Ism ostidagi erkin yozuv. Maxsus unvonlar «Yaxshilanishlar»da koʻnikma ochkolariga ochiladi.",
     "avatar": "Avatar",
     "avatarOption": "{{number}}-avatar",
     "save": "Profilni saqlash",
@@ -494,7 +494,11 @@
       "noOtherSkills": "Hozircha boshqa koʻnikmalar yoʻq."
     },
     "materials": "Materiallar",
-    "materialNote": "Eslatma"
+    "materialNote": "Eslatma",
+    "heat": "Issiqlik xaritasi",
+    "branches": "Tarmoqlar boʻyicha xulosa",
+    "branchLevels_one": "{{count}} daraja",
+    "branchLevels_other": "{{count}} daraja"
   },
   "classTitle": {
     "novice": "{{name}}: yangi boshlovchi",
@@ -1182,5 +1186,102 @@
       "ai": "Kundalik SYSTEM AI ga va tashqi xizmatlarga berilmaydi.",
       "backup": "Parol bilan yozuvlar zaxira nusxaga faqat shifrlangan holda tushadi."
     }
+  },
+  "upgrades": {
+    "title": "Yaxshilanishlar",
+    "open": "Barcha yaxshilanishlar",
+    "collection": "Kolleksiya",
+    "lead": "Koʻnikma ochkolari har bir yangi daraja bilan keladi. Ularga unvonlar, ramkalar, bezaklar va qulayliklar ochiladi.",
+    "rule": "Ochkolarga tajriba, daraja va bilim sotib olinmaydi: koʻnikma darajasi faqat qilingan ishdan oʻsadi. Har qanday yaxshilanishni qaytarish mumkin — ochkolar toʻliq qaytadi.",
+    "overspent": "Topilganidan koʻp sarflangan: kvest bekor qilingach daraja pasaydi. Ochilganlar sizda qoladi; ochkolar yana yetarli boʻlganda yangilari ochiladi.",
+    "points": {
+      "available": "boʻsh ochko",
+      "summary": "Topilgan: {{earned}} · sarflangan: {{spent}}"
+    },
+    "unlock": "Ochish",
+    "unlockFor_one": "«{{name}}»ni {{count}} ochkoga ochish",
+    "unlockFor_other": "«{{name}}»ni {{count}} ochkoga ochish",
+    "unlocked": "Yaxshilanish ochildi",
+    "owned": "Ochilgan",
+    "custom": "oʻzimniki",
+    "worn": "taqilgan",
+    "wear": "Taqish",
+    "takeOff": "Yechish",
+    "wearNamed": "«{{name}}»ni taqish",
+    "takeOffNamed": "«{{name}}»ni yechish",
+    "refund": "Ochkolarni qaytarish",
+    "refundNamed": "«{{name}}» uchun ochkolarni qaytarish",
+    "specialization": "Ixtisoslik: {{name}}",
+    "kind": {
+      "title": "Unvon",
+      "frame": "Ramka",
+      "accent": "Tajriba shkalasi",
+      "visual": "Koʻnikmalar daraxti koʻrinishi",
+      "templates": "Kvest shablonlari",
+      "specialization": "Ixtisoslik",
+      "collectible": "Emblema"
+    },
+    "kindPlural": {
+      "title": "Unvonlar",
+      "frame": "Profil ramkalari",
+      "accent": "Tajriba shkalasi bezaklari",
+      "visual": "Koʻnikmalar daraxti koʻrinishlari",
+      "templates": "Kvest shablonlari",
+      "specialization": "Ixtisosliklar",
+      "collectible": "Kolleksiya emblemalari"
+    },
+    "emblem": {
+      "comet": "Kometa",
+      "lotus": "Nilufar",
+      "gate": "Darvoza",
+      "compass": "Kompas",
+      "flame": "Alanga",
+      "crane": "Turna"
+    },
+    "reset": {
+      "action": "Taqsimotni bekor qilish",
+      "title": "Barcha ochkolar qaytarilsinmi?",
+      "body": "Ochilgan barcha yaxshilanishlar yana yopiladi, taqilganlar yechiladi. Bu bepul va hammasini qayta ochish mumkin.",
+      "confirm": "Ochkolarni qaytarish",
+      "count_one": "{{count}} ochko qaytadi.",
+      "count_other": "{{count}} ochko qaytadi.",
+      "done_one": "{{count}} ta yaxshilanish uchun ochkolar qaytarildi",
+      "done_other": "{{count}} ta yaxshilanish uchun ochkolar qaytarildi"
+    },
+    "history": {
+      "title": "Ochkolar tarixi",
+      "empty": "Hozircha boʻsh. Birinchi ochko ikkinchi daraja bilan keladi.",
+      "earned": "{{level}}-darajaga erishildi",
+      "spent": "Ochildi: {{name}}",
+      "refunded": "Qaytarildi: {{name}}"
+    },
+    "editor": {
+      "open": "Yaxshilanishlar muharriri",
+      "close": "Muharrirni yopish",
+      "new": "Oʻz yaxshilanishim",
+      "editTitle": "Yaxshilanishni oʻzgartirish",
+      "edit": "«{{name}}»ni oʻzgartirish",
+      "delete": "«{{name}}»ni oʻchirish",
+      "kind": "Turi",
+      "name": "Nomi",
+      "description": "Tavsif",
+      "cost": "Ochkodagi narxi",
+      "attribute": "Xususiyat",
+      "emblem": "Emblema",
+      "invalid": "Nom va 1 dan 50 gacha narx kerak",
+      "builtInHint": "Oʻrnatilgan yaxshilanishning nomi, tavsifi va narxi oʻzgaradi. U nima qilishini oʻzgartirib boʻlmaydi.",
+      "customHint": "Oʻzingizniki unvon, ixtisoslik yoki emblema boʻlishi mumkin. Tajriba yoki daraja beradigan yaxshilanishlar boʻlmaydi."
+    }
+  },
+  "templates": {
+    "open": "Shablonlar",
+    "title": "Kvest shablonlari",
+    "body": "Shablondan kvest formada ochiladi — yaratishdan oldin uni tuzatish mumkin.",
+    "use": "«{{name}}» shablonidan kvest yaratish",
+    "useShort": "Kvest yaratish",
+    "delete": "«{{name}}» shablonini oʻchirish",
+    "saveAs": "Shablon sifatida saqlash",
+    "saved": "Shablon saqlandi",
+    "slots": "Shablonlar: {{total}} tadan {{used}} tasi"
   }
 }
