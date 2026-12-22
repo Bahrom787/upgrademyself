@@ -423,3 +423,61 @@
   box-shadow: 0 0 calc(12px * var(--sys-glow))
     color-mix(in srgb, var(--sys-primary) 40%, transparent);
 }
+
+/* ── XP bar looks unlocked with skill points ─────────────────────────────── */
+[data-xp-accent='plasma'] .xp-fill {
+  background:
+    repeating-linear-gradient(
+      115deg,
+      color-mix(in srgb, var(--sys-fg) 28%, transparent) 0 6px,
+      transparent 6px 14px
+    ),
+    linear-gradient(90deg, var(--sys-accent), var(--sys-primary));
+  background-size:
+    28px 100%,
+    100% 100%;
+  animation: xp-plasma calc(1.4s / max(var(--sys-motion), 0.001)) linear infinite;
+}
+@keyframes xp-plasma {
+  to {
+    background-position:
+      28px 0,
+      0 0;
+  }
+}
+[data-xp-accent='comet'] .xp-fill {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--sys-primary) 55%, transparent) 55%,
+    var(--sys-primary) 92%,
+    var(--sys-fg)
+  );
+  box-shadow: 0 0 calc(18px * var(--sys-glow)) var(--sys-primary);
+}
+[data-xp-accent='prism'] .xp-fill {
+  background: linear-gradient(
+    90deg,
+    var(--sys-danger),
+    var(--sys-warn),
+    var(--sys-success),
+    var(--sys-primary),
+    var(--sys-accent)
+  );
+}
+[data-motion='off'] [data-xp-accent='plasma'] .xp-fill,
+[data-motion='off'][data-xp-accent='plasma'] .xp-fill {
+  animation: none;
+}
+
+/* Skill heat map: how much a skill has been trained, from cool to hot. */
+.skill-node--heat {
+  border-color: color-mix(in oklab, var(--sys-warn) calc(var(--heat) * 100%), var(--sys-line));
+  background: color-mix(
+    in oklab,
+    color-mix(in oklab, var(--sys-danger) 55%, var(--sys-warn)) calc(var(--heat) * 38%),
+    var(--sys-panel-solid)
+  );
+  box-shadow: 0 0 calc(var(--heat) * 22px * var(--sys-glow))
+    color-mix(in srgb, var(--sys-warn) 60%, transparent);
+}

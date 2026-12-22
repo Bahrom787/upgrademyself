@@ -22,6 +22,7 @@ import type {
   HabitStatus,
   Note,
   NoteInput,
+  Upgrade,
   Project,
   ProjectItem,
   ProjectItemInput,
@@ -353,6 +354,54 @@ export function useActions() {
           });
         }
       },
+
+      // ── Skill-point upgrades ──
+      async purchaseUpgrade(upgrade: Upgrade): Promise<void> {
+        const result = await attempt(() => core.purchaseUpgrade(storage, upgrade.id, new Date()));
+        if (result?.outcome === 'purchased') {
+          sound('complete');
+          ui().pushToast({
+            kind: 'success',
+            title: t('upgrades.unlocked'),
+            body: upgrade.name,
+            durationMs: 4000,
+          });
+        }
+      },
+      refundUpgrade: (upgrade: Upgrade) =>
+        attempt(() => core.refundUpgrade(storage, upgrade.id, new Date())),
+      async resetUpgrades(): Promise<void> {
+        const count = await attempt(() => core.resetUpgrades(storage, new Date()));
+        if (count !== undefined) {
+          ui().pushToast({ kind: 'info', title: t('upgrades.reset.done', { count }) });
+        }
+      },
+      equipUpgrade: (slot: keyof Character['cosmetics'], upgradeId: string | null) =>
+        attempt(() => core.equipUpgrade(storage, slot, upgradeId, new Date())),
+      saveUpgrade: (draft: core.UpgradeDraft) =>
+        attempt(() => core.saveUpgrade(storage, draft, new Date())),
+      deleteUpgrade: (upgrade: Upgrade) =>
+        attempt(async () => {
+          await core.deleteUpgrade(storage, upgrade.id, new Date());
+          return true;
+        }),
+      async saveQuestTemplate(name: string, quest: QuestInput): Promise<boolean> {
+        const saved = await attempt(() => core.saveQuestTemplate(storage, name, quest, new Date()));
+        if (saved) {
+          ui().pushToast({
+            kind: 'success',
+            title: t('templates.saved'),
+            body: saved.name,
+            durationMs: 3500,
+          });
+        }
+        return Boolean(saved);
+      },
+      deleteQuestTemplate: (id: string) =>
+        attempt(async () => {
+          await core.deleteQuestTemplate(storage, id);
+          return true;
+        }),
 
       // ── Library ──
       createBook: (input: BookInput) => attempt(() => core.createBook(storage, input, new Date())),

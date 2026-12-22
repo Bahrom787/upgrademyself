@@ -1,8 +1,8 @@
-import { Suspense } from 'react';
+import { Suspense, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, Outlet, useLocation } from 'react-router';
 import { useServices } from '@/app/services';
-import { useRecovering } from '@/data/queries';
+import { useCosmetics, useRecovering } from '@/data/queries';
 import { useNow } from '@/data/use-now';
 import { CampaignEditor } from '@/features/campaigns/CampaignEditor';
 import { EventEditor } from '@/features/calendar/EventEditor';
@@ -35,6 +35,12 @@ export function Shell() {
   const { storageKind } = useServices();
   const location = useLocation();
   const recovering = useRecovering(useNow());
+  const { accent } = useCosmetics();
+  useEffect(() => {
+    // The unlocked look of the XP bar applies to every bar in the app.
+    if (accent) document.documentElement.dataset.xpAccent = accent;
+    else delete document.documentElement.dataset.xpAccent;
+  }, [accent]);
 
   return (
     <div className="flex min-h-dvh">

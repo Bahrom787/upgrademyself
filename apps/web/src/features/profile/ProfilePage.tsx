@@ -2,21 +2,26 @@ import { ATTRIBUTES, attributePoints, type Language } from '@system/core';
 import { Undo2 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 import { useActions } from '@/data/actions';
 import { formatDateTime, formatNumber } from '@/data/format';
 import {
   useCompletions,
+  useCosmetics,
   useLedgerStats,
   usePlayer,
   useSettings,
+  useUpgradeCatalog,
   useXpLedger,
 } from '@/data/queries';
 import { useUi } from '@/data/ui-store';
 import { Button } from '@/ui/Button';
 import { cn } from '@/ui/cn';
+import { Chip } from '@/ui/Field';
 import { Field, Input } from '@/ui/Field';
 import { PageHeader, Panel, PanelTitle } from '@/ui/Panel';
 import { Avatar, LevelSigil, RankBadge } from '@/ui/Sigils';
+import { Emblem, SigilFrame } from '@/ui/Cosmetics';
 import { XpBar } from '@/ui/XpBar';
 import { ClassProgress } from './ClassProgress';
 import { AvatarPicker, ClassPicker } from './pickers';
@@ -104,6 +109,8 @@ export function ProfilePage() {
   const [historyLimit, setHistoryLimit] = useState(HISTORY_PAGE);
 
   const { character, progress, rank } = player;
+  const cosmetics = useCosmetics();
+  const catalog = useUpgradeCatalog();
   const completedCount = completions.filter((item) => item.undoneAt === null).length;
   const attributes = ATTRIBUTES.map((id) => ({
     id,
@@ -123,13 +130,15 @@ export function ProfilePage() {
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
         <Panel marked className="p-5">
           <div className="flex flex-col items-center gap-3 text-center">
-            <LevelSigil
-              level={progress.level}
-              fraction={progress.fraction}
-              rankId={rank.id}
-              size={148}
-              label={t('player.levelFull', { level: progress.level })}
-            />
+            <SigilFrame frame={cosmetics.frame}>
+              <LevelSigil
+                level={progress.level}
+                fraction={progress.fraction}
+                rankId={rank.id}
+                size={148}
+                label={t('player.levelFull', { level: progress.level })}
+              />
+            </SigilFrame>
             <div className="flex flex-wrap items-center justify-center gap-2">
               <Avatar avatarId={character.avatarId} size={36} />
               <p className="break-words font-display text-xl font-semibold">
@@ -142,6 +151,16 @@ export function ProfilePage() {
                 {[character.nickname && `@${character.nickname}`, character.title]
                   .filter(Boolean)
                   .join(' · ')}
+              </p>
+            )}
+            {(cosmetics.title || cosmetics.specialization) && (
+              <p className="flex flex-wrap justify-center gap-1.5" data-testid="worn-cosmetics">
+                {cosmetics.title && <Chip tone="accent">{cosmetics.title.name}</Chip>}
+                {cosmetics.specialization && (
+                  <Chip tone="primary">
+                    {t('upgrades.specialization', { name: cosmetics.specialization.name })}
+                  </Chip>
+                )}
               </p>
             )}
             <p className="text-sm text-muted">{t(`rank.description.${rank.id}`)}</p>
@@ -191,11 +210,46 @@ export function ProfilePage() {
         <ClassProgress />
       </Panel>
 
+      <Panel className="p-5" data-testid="collection">
+        <PanelTitle
+          aside={
+            <Link
+              to="/upgrades"
+              className="text-sm text-primary underline-offset-4 hover:underline"
+            >
+              {t('upgrades.open')}
+            </Link>
+          }
+        >
+          {t('upgrades.collection')}
+        </PanelTitle>
+        <ul className="flex flex-wrap gap-4">
+          {catalog
+            .filter((upgrade) => upgrade.kind === 'collectible')
+            .map((upgrade) => {
+              const owned = cosmetics.owned.has(upgrade.id);
+              return (
+                <li key={upgrade.id} className="flex w-20 flex-col items-center gap-1 text-center">
+                  <Emblem id={upgrade.value} locked={!owned} />
+                  <span className={cn('break-words text-xs', !owned && 'text-muted')}>
+                    {upgrade.name}
+                  </span>
+                </li>
+              );
+            })}
+        </ul>
+      </Panel>
+
       <Panel className="p-5">
         <PanelTitle>{t('profile.attributes')}</PanelTitle>
         <p className="mb-3 max-w-[70ch] text-sm text-muted">{t('profile.attributesHint')}</p>
         <div className="grid items-center gap-4 md:grid-cols-[340px_minmax(0,1fr)]">
-          <Radar values={attributes} />
+          <Radar
+            values={attributes}
+            highlight={
+              attributes.find((item) => item.id === cosmetics.specialization?.value)?.label
+            }
+          />
           <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
             {attributes.map((attribute) => (
               <li

@@ -7,11 +7,11 @@ import {
   type QuestStatus,
   type QuestType,
 } from '@system/core';
-import { Columns3, List, Plus, Search } from 'lucide-react';
+import { Columns3, LayoutTemplate, List, Plus, Search, Trash2 } from 'lucide-react';
 import { useMemo, useState, type DragEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useActions } from '@/data/actions';
-import { useActiveCompletions, useQuests } from '@/data/queries';
+import { useActiveCompletions, useQuestTemplates, useQuests } from '@/data/queries';
 import { useUi } from '@/data/ui-store';
 import { useNow } from '@/data/use-now';
 import { Button } from '@/ui/Button';
@@ -62,6 +62,8 @@ export function QuestsPage() {
   const [difficulty, setDifficulty] = useState<Difficulty | ''>('');
   const [search, setSearch] = useState('');
   const [pendingDelete, setPendingDelete] = useState<Quest | null>(null);
+  const templates = useQuestTemplates();
+  const [templatesOpen, setTemplatesOpen] = useState(false);
   const [dropTarget, setDropTarget] = useState<QuestStatus | null>(null);
 
   const filtered = useMemo(() => {
@@ -112,12 +114,56 @@ export function QuestsPage() {
         title={t('nav.quests')}
         lead={t('quests.lead')}
         actions={
-          <Button variant="primary" onClick={() => openQuestEditor()}>
-            <Plus className="h-5 w-5" aria-hidden="true" />
-            {t('quests.new')}
-          </Button>
+          <>
+            {templates.length > 0 && (
+              <Button onClick={() => setTemplatesOpen(true)}>
+                <LayoutTemplate className="h-4 w-4" aria-hidden="true" />
+                {t('templates.open')}
+              </Button>
+            )}
+            <Button variant="primary" onClick={() => openQuestEditor()}>
+              <Plus className="h-5 w-5" aria-hidden="true" />
+              {t('quests.new')}
+            </Button>
+          </>
         }
       />
+
+      <Dialog
+        open={templatesOpen}
+        onOpenChange={setTemplatesOpen}
+        title={t('templates.title')}
+        description={t('templates.body')}
+        size="sm"
+      >
+        <ul className="flex flex-col divide-y divide-line/60" data-testid="template-list">
+          {templates.map((template) => (
+            <li key={template.id} className="flex items-center gap-2 py-2">
+              <span className="min-w-0 flex-1 break-words">{template.name}</span>
+              <Button
+                size="sm"
+                variant="primary"
+                aria-label={t('templates.use', { name: template.name })}
+                onClick={() => {
+                  setTemplatesOpen(false);
+                  openQuestEditor(undefined, { template: template.quest });
+                }}
+              >
+                {t('templates.useShort')}
+              </Button>
+              <Button
+                size="icon"
+                variant="ghost"
+                className="!h-9 !w-9"
+                aria-label={t('templates.delete', { name: template.name })}
+                onClick={() => void actions.deleteQuestTemplate(template.id)}
+              >
+                <Trash2 className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            </li>
+          ))}
+        </ul>
+      </Dialog>
 
       <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-[minmax(0,1fr)_11rem_11rem_13.5rem_auto]">
         <div className="relative col-span-2 sm:col-span-4 xl:col-span-1">

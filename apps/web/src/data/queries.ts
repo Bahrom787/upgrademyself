@@ -24,6 +24,12 @@ import {
   type Note,
   type Project,
   type ProjectItem,
+  type QuestTemplate,
+  type Upgrade,
+  type UpgradePurchase,
+  ownedUpgradeIds,
+  templateSlots,
+  upgradeCatalog,
   buildHabitViews,
   isRecovering,
   type LedgerStats,
@@ -60,6 +66,9 @@ export const queryKeys = {
   readingSessions: ['readingSessions'],
   notes: ['notes'],
   journalEntries: ['journalEntries'],
+  upgrades: ['upgrades'],
+  upgradePurchases: ['upgradePurchases'],
+  questTemplates: ['questTemplates'],
 } as const;
 
 export function useSettings(): AppSettings {
@@ -295,4 +304,76 @@ export function useJournalEntries(): JournalEntry[] {
         (a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt),
       ),
   }).data;
+}
+
+/** The upgrade catalogue in the current language, with saved edits applied. */
+export function useUpgradeCatalog(): Upgrade[] {
+  const { storage } = useServices();
+  const { language } = useSettings();
+  const stored = useSuspenseQuery({
+    queryKey: queryKeys.upgrades,
+    queryFn: () => storage.getAll('upgrades'),
+  }).data;
+  return useMemo(() => upgradeCatalog(stored, language), [stored, language]);
+}
+
+/** Every purchase ever made, newest first; refunded ones included. */
+export function useUpgradePurchases(): UpgradePurchase[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.upgradePurchases,
+    queryFn: async () =>
+      (await storage.getAll('upgradePurchases')).sort((a, b) =>
+        b.purchasedAt.localeCompare(a.purchasedAt),
+      ),
+  }).data;
+}
+
+export function useQuestTemplates(): QuestTemplate[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.questTemplates,
+    queryFn: async () =>
+      (await storage.getAll('questTemplates')).sort((a, b) => a.name.localeCompare(b.name)),
+  }).data;
+}
+
+export interface Cosmetics {
+  /** Unlocked upgrade ids. */
+  owned: Set<string>;
+  title: Upgrade | null;
+  frame: string | null;
+  accent: string | null;
+  specialization: Upgrade | null;
+  /** Unlocked collectibles. */
+  emblems: Upgrade[];
+  /** Unlocked skill-tree views: `heat`, `branches`. */
+  visuals: Set<string>;
+  templateSlots: number;
+}
+
+/** What the player has unlocked and is wearing right now. */
+export function useCosmetics(): Cosmetics {
+  const catalog = useUpgradeCatalog();
+  const purchases = useUpgradePurchases();
+  const { cosmetics } = useCharacter();
+  return useMemo(() => {
+    const owned = ownedUpgradeIds(purchases);
+    const worn = (id: string | null): Upgrade | null =>
+      (id && owned.has(id) && catalog.find((upgrade) => upgrade.id === id)) || null;
+    return {
+      owned,
+      title: worn(cosmetics.titleId),
+      frame: worn(cosmetics.frameId)?.value ?? null,
+      accent: worn(cosmetics.accentId)?.value ?? null,
+      specialization: worn(cosmetics.specializationId),
+      emblems: catalog.filter((upgrade) => upgrade.kind === 'collectible' && owned.has(upgrade.id)),
+      visuals: new Set(
+        catalog
+          .filter((upgrade) => upgrade.kind === 'visual' && owned.has(upgrade.id))
+          .map((upgrade) => upgrade.value),
+      ),
+      templateSlots: templateSlots(catalog, purchases),
+    };
+  }, [catalog, purchases, cosmetics]);
 }

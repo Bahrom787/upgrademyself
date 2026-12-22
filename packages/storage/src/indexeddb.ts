@@ -129,6 +129,28 @@ const MIGRATIONS: readonly Migration[] = [
         });
     },
   },
+  {
+    // Skill-point upgrades and quest templates.
+    version: 7,
+    stores: {
+      upgrades: storeDefinition('upgrades'),
+      upgradePurchases: storeDefinition('upgradePurchases'),
+      questTemplates: storeDefinition('questTemplates'),
+    },
+    upgrade: async (tx) => {
+      await tx
+        .table('characters')
+        .toCollection()
+        .modify((character: { cosmetics?: unknown }) => {
+          character.cosmetics ??= {
+            titleId: null,
+            frameId: null,
+            accentId: null,
+            specializationId: null,
+          };
+        });
+    },
+  },
 ];
 
 function isConstraintError(error: unknown): boolean {

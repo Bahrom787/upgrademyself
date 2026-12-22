@@ -2,9 +2,12 @@
 export function Radar({
   values,
   size = 320,
+  highlight,
 }: {
   values: { label: string; value: number }[];
   size?: number;
+  /** Label of the axis to emphasise (the player's specialization). */
+  highlight?: string | undefined;
 }) {
   const count = values.length;
   const center = 50;
@@ -50,7 +53,8 @@ export function Radar({
               y={(ly ?? 0) + 1.5}
               textAnchor={(lx ?? 0) > 55 ? 'start' : (lx ?? 0) < 45 ? 'end' : 'middle'}
               fontSize="4.2"
-              fill="var(--sys-muted)"
+              fontWeight={item.label === highlight ? 700 : 400}
+              fill={item.label === highlight ? 'var(--sys-primary)' : 'var(--sys-muted)'}
             >
               {item.label}
             </text>

@@ -22,7 +22,9 @@ import {
   useCampaigns,
   useClasses,
   useGoals,
+  useCosmetics,
   useProjects,
+  useQuestTemplates,
   useQuests,
   useSkillViews,
 } from '@/data/queries';
@@ -58,6 +60,33 @@ interface FormValues {
 }
 
 function defaults(quest: Quest | undefined, preset: QuestPreset): FormValues {
+  if (!quest && preset.template) {
+    const form = preset.template;
+    return {
+      title: form.title,
+      description: form.description,
+      category: form.category,
+      type: form.type,
+      difficulty: form.difficulty,
+      priority: form.priority,
+      status: 'available',
+      xpReward: form.xpReward,
+      creditReward: form.creditReward,
+      attribute: form.attribute ?? '',
+      classId: form.classId ?? '',
+      tags: form.tags.join(', '),
+      notes: form.notes,
+      deadline: '',
+      estimateMinutes: form.estimateMinutes ? String(form.estimateMinutes) : '',
+      recurrence: form.recurrence,
+      skillIds: form.skillIds ?? [],
+      goalId: form.goalId ?? '',
+      campaignId: form.campaignId ?? '',
+      stageId: form.stageId ?? '',
+      projectId: form.projectId ?? '',
+      subtasks: form.subtasks,
+    };
+  }
   if (!quest) {
     const xp = suggestXp('normal', null);
     return {
@@ -169,7 +198,10 @@ function QuestForm({
   const campaigns = useCampaigns().filter((campaign) => campaign.status !== 'archived');
   const projects = useProjects().filter((project) => project.status !== 'archived');
   const isEdit = quest !== undefined;
-  const rewardTouched = useRef(isEdit);
+  // A template brings its own rewards; they are not recalculated behind the user's back.
+  const rewardTouched = useRef(isEdit || preset.template !== undefined);
+  const templates = useQuestTemplates();
+  const { templateSlots } = useCosmetics();
 
   const {
     register,
@@ -568,6 +600,28 @@ function QuestForm({
       <Field label={t('quests.form.notes')} htmlFor="quest-notes">
         <Textarea id="quest-notes" maxLength={5000} rows={2} {...register('notes')} />
       </Field>
+
+      {templateSlots > 0 && (
+        <div className="flex flex-wrap items-center gap-3 border-t border-line pt-4">
+          <Button
+            size="sm"
+            disabled={templates.length >= templateSlots}
+            onClick={() => {
+              const parsed = questInputSchema.safeParse(toInput(getValues()));
+              if (!parsed.success) {
+                setError('title', { message: t('quests.form.invalid') });
+                return;
+              }
+              void actions.saveQuestTemplate(parsed.data.title, parsed.data);
+            }}
+          >
+            {t('templates.saveAs')}
+          </Button>
+          <span className="text-sm tabular-nums text-muted">
+            {t('templates.slots', { used: templates.length, total: templateSlots })}
+          </span>
+        </div>
+      )}
     </form>
   );
 }

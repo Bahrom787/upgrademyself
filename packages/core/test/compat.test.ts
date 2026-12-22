@@ -5,6 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildSkillViews,
+  builtInUpgradeId,
   campaignProgress,
   completeQuest,
   createSkill,
@@ -15,7 +16,10 @@ import {
   MemoryStorage,
   parseSnapshot,
   PLAYER_ID,
+  purchaseUpgrade,
+  readJournalEntry,
   SCHEMA_VERSION,
+  unlockJournal,
   updateQuest,
 } from '../src';
 import v1 from './fixtures/backup-v1.json';
@@ -23,6 +27,7 @@ import v2 from './fixtures/backup-v2.json';
 import v3 from './fixtures/backup-v3.json';
 import v4 from './fixtures/backup-v4.json';
 import v5 from './fixtures/backup-v5.json';
+import v6 from './fixtures/backup-v6.json';
 import { T0 } from './helpers';
 
 describe('schema v1 backups', () => {
@@ -239,5 +244,43 @@ describe('schema v5 backups', () => {
     const tampered = JSON.parse(JSON.stringify(v5));
     tampered.tables.projects[0].name = 'Hacked';
     expect(await parseSnapshot(tampered)).toMatchObject({ ok: false, error: 'checksum-mismatch' });
+  });
+});
+
+describe('schema v6 backups', () => {
+  it('are accepted, upgraded and keep the library, notes and the locked journal', async () => {
+    const parsed = await parseSnapshot(JSON.parse(JSON.stringify(v6)));
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+    expect(v6.schemaVersion).toBe(6);
+    expect(parsed.summary).toMatchObject({
+      books: 1,
+      readingSessions: 1,
+      notes: 2,
+      journalEntries: 1,
+      upgrades: 0,
+      upgradePurchases: 0,
+      questTemplates: 0,
+    });
+
+    const storage = new MemoryStorage();
+    await importSnapshot(storage, parsed.snapshot);
+    const character = await storage.get('characters', PLAYER_ID);
+    expect(character).toMatchObject({ name: 'Bahrom', totalXp: 6310, skillPointsSpent: 0 });
+    // A character saved before cosmetics existed wears nothing.
+    expect(character?.cosmetics).toEqual({
+      titleId: null,
+      frameId: null,
+      accentId: null,
+      specializationId: null,
+    });
+    // The journal is still locked and still opens with its passphrase.
+    const [entry] = await storage.getAll('journalEntries');
+    expect(entry?.encrypted).toBe(true);
+    const key = await unlockJournal(storage, 'fixture passphrase');
+    expect(await readJournalEntry(entry!, key)).toMatchObject({ title: 'Mock test' });
+    // Points earned before the upgrade can be spent now.
+    const bought = await purchaseUpgrade(storage, builtInUpgradeId('title-first-step'), T0);
+    expect(bought.outcome).toBe('purchased');
   });
 });

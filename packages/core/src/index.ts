@@ -25,4 +25,7 @@ export * from './projects/service';
 export * from './library/service';
 export * from './knowledge/service';
 export * from './journal/service';
+export * from './upgrades/catalog';
+export * from './upgrades/service';
+export * from './quests/templates';
 export { MemoryStorage } from './storage/memory';

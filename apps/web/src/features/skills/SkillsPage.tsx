@@ -1,9 +1,9 @@
 import { catalogEntries, SKILL_CATEGORIES, type SkillCategoryId } from '@system/core';
-import { Download, List, Network, Plus, Search, Sparkles, Upload } from 'lucide-react';
+import { Download, Flame, List, Network, Plus, Search, Sparkles, Upload } from 'lucide-react';
 import { lazy, Suspense, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useActions } from '@/data/actions';
-import { useSkillViews } from '@/data/queries';
+import { useCosmetics, useSkillViews } from '@/data/queries';
 import { useUi } from '@/data/ui-store';
 import { Button } from '@/ui/Button';
 import { cn } from '@/ui/cn';
@@ -89,6 +89,8 @@ export function SkillsPage() {
   const fileInput = useRef<HTMLInputElement>(null);
 
   const [view, setView] = useState<View>('map');
+  const { visuals } = useCosmetics();
+  const [heat, setHeat] = useState(false);
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('');
   const [starterOpen, setStarterOpen] = useState(false);
@@ -223,6 +225,21 @@ export function SkillsPage() {
               ))}
             </div>
             <div className="flex gap-1">
+              {visuals.has('heat') && (
+                <Button
+                  size="icon"
+                  aria-pressed={heat}
+                  className={cn(heat && 'border-warn text-warn')}
+                  aria-label={t('skills.heat')}
+                  title={t('skills.heat')}
+                  onClick={() => {
+                    setHeat((value) => !value);
+                    setView('map');
+                  }}
+                >
+                  <Flame className="h-4 w-4" aria-hidden="true" />
+                </Button>
+              )}
               <Button
                 size="icon"
                 aria-label={t('skills.export')}
@@ -242,10 +259,51 @@ export function SkillsPage() {
             </div>
           </div>
 
+          {visuals.has('branches') && (
+            <ul
+              className="mb-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-4"
+              data-testid="branch-summary"
+              aria-label={t('skills.branches')}
+            >
+              {groupByCategory(views).map(([id, items]) => {
+                const xp = items.reduce((sum, item) => sum + item.progress.totalXp, 0);
+                const most = Math.max(
+                  1,
+                  ...groupByCategory(views).map(([, group]) =>
+                    group.reduce((sum, item) => sum + item.progress.totalXp, 0),
+                  ),
+                );
+                return (
+                  <li key={id} className="sys-window p-3">
+                    <p className="flex items-baseline justify-between gap-2">
+                      <span className="min-w-0 truncate">{categoryLabel(id, t)}</span>
+                      <span className="shrink-0 font-display font-semibold tabular-nums text-primary">
+                        {t('skills.branchLevels', {
+                          count: items.reduce((sum, item) => sum + item.progress.level, 0),
+                        })}
+                      </span>
+                    </p>
+                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line/60">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-accent to-primary"
+                        style={{ width: `${(xp / most) * 100}%` }}
+                      />
+                    </div>
+                    <p className="mt-1 text-xs tabular-nums text-muted">{Math.round(xp)} XP</p>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+
           {view === 'map' ? (
             <>
               <Suspense fallback={<Skeleton className="h-[68dvh] min-h-[420px]" />}>
-                <SkillMap views={views} highlighted={highlighted} />
+                <SkillMap
+                  views={views}
+                  highlighted={highlighted}
+                  heat={heat && visuals.has('heat')}
+                />
               </Suspense>
               <p className="mt-2 text-sm text-muted">{t('skills.map.hint')}</p>
             </>

@@ -79,6 +79,7 @@ export async function initializeProfile(
         totalXp: 0,
         credits: 0,
         skillPointsSpent: 0,
+        cosmetics: { titleId: null, frameId: null, accentId: null, specializationId: null },
         createdAt: iso,
         updatedAt: iso,
       };

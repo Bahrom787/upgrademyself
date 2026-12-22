@@ -1,3 +1,4 @@
+import type { QuestInput } from '@system/core';
 import { create } from 'zustand';
 
 export type ToastKind = 'reward' | 'success' | 'info' | 'error';
@@ -30,6 +31,8 @@ export interface QuestPreset {
   title?: string;
   /** Board item the new quest is created from; it gets linked to the quest. */
   projectItemId?: string;
+  /** A saved quest form to start from. */
+  template?: QuestInput;
 }
 
 /** What a new calendar event starts with. */
