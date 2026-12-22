@@ -230,7 +230,21 @@
     "available": "Mavjud kvestlar",
     "campaigns": "Kampaniyalar",
     "goals": "Asosiy maqsadlar",
-    "allGoals": "Barcha maqsadlar"
+    "allGoals": "Barcha maqsadlar",
+    "widget": {
+      "today": "Bugun",
+      "bosses": "Bosslar",
+      "challenges": "Sinovlar",
+      "campaigns": "Kampaniyalar",
+      "goals": "Asosiy maqsadlar",
+      "stats": "Bajarilgan kvestlar",
+      "recent": "Soʻnggi tajriba"
+    },
+    "editor": {
+      "open": "Bosh sahifani sozlash",
+      "title": "Bosh sahifa bloklari",
+      "hint": "Tartibni oʻzgartiring va keraksizini yashiring. Keng ekranda «Bugun» bloki katta ustunni egallaydi, qolganlari tanlangan tartibda yonida turadi."
+    }
   },
   "profile": {
     "lead": "Qahramon — bu siz. Bu yerdagi hamma narsa hayotda qilgan ishlaringizni aks ettiradi.",
@@ -382,6 +396,18 @@
         "invalid-records": "Faylda buzilgan yozuvlar bor. Maʼlumotlar oʻzgarmadi.",
         "checksum-mismatch": "Fayl oʻzgartirilgan yoki buzilgan: nazorat yigʻindisi mos kelmadi. Maʼlumotlar oʻzgarmadi."
       }
+    },
+    "backdrop": {
+      "label": "Fon",
+      "hint": "«Jonli» fon sichqonchaga javob beradi va u harakatsiz turganda hech narsa chizmaydi. Telefonda va animatsiyalar oʻchirilganda u statik.",
+      "off": "Toʻrsiz",
+      "static": "Toʻr",
+      "interactive": "Jonli toʻr"
+    },
+    "fullscreen": {
+      "enter": "Toʻliq ekranga",
+      "exit": "Toʻliq ekrandan chiqish",
+      "hint": "F11 tugmasi va qidiruvdagi buyruq (Ctrl K) ham ishlaydi."
     }
   },
   "storage": {
@@ -1654,6 +1680,65 @@
     "empty": {
       "title": "Hozircha hisoblaydigan narsa yoʻq",
       "hint": "Grafiklar birinchi bajarilgan kvest, odat belgisi yoki fokus sessiyasidan keyin paydo boʻladi."
+    }
+  },
+  "palette": {
+    "open": "Qidiruv va buyruqlar",
+    "label": "Buyruqlar",
+    "placeholder": "Qayerga oʻtish yoki nima qilish…",
+    "empty": "Hech narsa topilmadi. Boshqa soʻzni sinab koʻring.",
+    "group": {
+      "do": "Amallar",
+      "go": "Boʻlimlar",
+      "quest": "Kvestlar",
+      "theme": "Mavzular"
+    },
+    "newQuest": "Yangi kvest",
+    "newHabit": "Yangi odat",
+    "newGoal": "Yangi maqsad",
+    "newEvent": "Taqvimga yangi voqea",
+    "soundOff": "Ovozni oʻchirish",
+    "soundOn": "Ovozni yoqish",
+    "fullscreen": "Toʻliq ekran: yoqish yoki chiqish",
+    "theme": "Mavzu: {{name}}"
+  },
+  "themeEditor": {
+    "own": "Oʻz mavzularim",
+    "ownHint": "Joriy mavzu asosida oʻzingiznikini yigʻing: yetti rang, burchak radiusi, yogʻdu va xiralik. Qolgani matn oʻqiladigan boʻlishi uchun oʻzi tanlanadi.",
+    "create": "Joriy mavzu asosida yaratish",
+    "import": "Mavzuni import qilish",
+    "imported": "Mavzu qoʻshildi",
+    "importFailed": "Fayl mos kelmadi",
+    "importFailedBody": "Bu SYSTEM mavzu fayli emas yoki unda ruxsat etilmagan qiymatlar bor.",
+    "title": "Oʻz mavzum",
+    "name": "Nomi",
+    "defaultName": "{{name}} — meniki",
+    "save": "Saqlash va qoʻllash",
+    "edit": "«{{name}}» mavzusini oʻzgartirish",
+    "export": "«{{name}}» mavzusini yuklab olish",
+    "delete": "«{{name}}» mavzusini oʻchirish",
+    "color": {
+      "bg": "Fon",
+      "panel": "Panellar",
+      "line": "Chiziqlar",
+      "fg": "Matn",
+      "muted": "Ikkinchi darajali matn",
+      "primary": "Asosiy",
+      "accent": "Urgʻu"
+    },
+    "radius": "Burchak radiusi",
+    "glow": "Yogʻdu",
+    "blur": "Shisha xiraligi",
+    "sample": {
+      "title": "Tizim oynasi",
+      "text": "Oddiy va ikkinchi darajali matn shunday koʻrinadi.",
+      "button": "Tugma"
+    },
+    "problem": {
+      "blocking": "Bu fonda matn deyarli koʻrinmaydi. Matn va fon orasidagi kontrastni oshiring — aks holda mavzuni saqlab boʻlmaydi.",
+      "fg": "Matn qiyin oʻqiladi: matn va panellar orasidagi kontrastni oshiring.",
+      "muted": "Ikkinchi darajali matn panellarga qoʻshilib ketyapti.",
+      "primary": "Asosiy rang panellarda yomon koʻrinadi: tugmalar va shkalalar yoʻqolib qoladi."
     }
   }
 }

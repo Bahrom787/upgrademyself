@@ -7,6 +7,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   SlidersHorizontal,
+  Search,
 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -14,6 +15,7 @@ import { NavLink } from 'react-router';
 import { moveSection, orderedSections, type Section } from '@/app/sections';
 import { useActions } from '@/data/actions';
 import { useNotifications, useSettings } from '@/data/queries';
+import { useUi } from '@/data/ui-store';
 import { cn } from '@/ui/cn';
 import { BrandMark } from '@/ui/Sigils';
 
@@ -32,6 +34,7 @@ export function Sidebar() {
   const settings = useSettings();
   const actions = useActions();
   const [editing, setEditing] = useState(false);
+  const setPaletteOpen = useUi((state) => state.setPaletteOpen);
   const unread = useNotifications().filter((item) => item.readAt === null).length;
 
   const { collapsed, order, hidden } = settings.sidebar;
@@ -163,12 +166,27 @@ export function Sidebar() {
         </ul>
       </nav>
 
-      <div
-        className={cn(
-          'flex items-center gap-1 border-t border-line p-3',
-          compact ? 'flex-col' : 'justify-between',
-        )}
-      >
+      <div className="border-t border-line px-3 pt-3">
+        <button
+          type="button"
+          className={cn(
+            'flex h-10 w-full items-center gap-2 rounded-lg border border-line px-3 text-sm text-muted hover:border-primary hover:text-fg',
+            compact && 'justify-center px-0',
+          )}
+          aria-label={compact ? t('palette.open') : undefined}
+          title={compact ? t('palette.open') : undefined}
+          onClick={() => setPaletteOpen(true)}
+        >
+          <Search className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+          {!compact && (
+            <>
+              <span className="min-w-0 flex-1 truncate text-left">{t('palette.open')}</span>
+              <kbd className="rounded border border-line px-1.5 font-sans text-xs">Ctrl K</kbd>
+            </>
+          )}
+        </button>
+      </div>
+      <div className={cn('flex items-center gap-1 p-3', compact ? 'flex-col' : 'justify-between')}>
         <button
           type="button"
           className={cn(

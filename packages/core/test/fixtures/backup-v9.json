@@ -1,0 +1,565 @@
+{
+  "format": "system-personal-evolution",
+  "schemaVersion": 9,
+  "exportedAt": "2026-03-10T05:00:00.000Z",
+  "checksum": "490e7bcc89d36ff094248c67221ca496b92d4d861db4bbe52613d84faa8cefb9",
+  "tables": {
+    "characters": [
+      {
+        "id": "player",
+        "name": "",
+        "nickname": "",
+        "avatarId": "sigil-1",
+        "title": "",
+        "primaryClassId": null,
+        "classIds": [],
+        "totalXp": 280,
+        "credits": 126,
+        "skillPointsSpent": 0,
+        "cosmetics": {
+          "titleId": null,
+          "frameId": null,
+          "accentId": null,
+          "specializationId": null
+        },
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "classes": [
+      {
+        "id": "class-ai-specialist",
+        "name": "AI Specialist",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-architect",
+        "name": "Architect",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-creator",
+        "name": "Creator",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-developer",
+        "name": "Developer",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-engineer",
+        "name": "Engineer",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-entrepreneur",
+        "name": "Entrepreneur",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-explorer",
+        "name": "Explorer",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-linguist",
+        "name": "Linguist",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-martial-artist",
+        "name": "Martial Artist",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-ml-engineer",
+        "name": "ML Engineer",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-researcher",
+        "name": "Researcher",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-scholar",
+        "name": "Scholar",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "class-strategist",
+        "name": "Strategist",
+        "builtIn": true,
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "quests": [
+      {
+        "title": "Writing",
+        "description": "",
+        "category": "SAT",
+        "type": "learning",
+        "difficulty": "normal",
+        "priority": "medium",
+        "status": "completed",
+        "xpReward": 50,
+        "creditReward": 15,
+        "attribute": "logic",
+        "classId": null,
+        "skillIds": [],
+        "goalId": null,
+        "campaignId": null,
+        "stageId": null,
+        "projectId": null,
+        "bossId": "93c2df39-8d6d-479e-b750-9124be1f7329",
+        "subtasks": [],
+        "tags": [],
+        "notes": "",
+        "deadline": null,
+        "estimateMinutes": 60,
+        "recurrence": "none",
+        "id": "02b6b978-c308-4a8e-98b8-e6b907797160",
+        "lastCompletedPeriod": null,
+        "completedAt": "2026-03-10T05:00:00.000Z",
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "title": "Открытый квест",
+        "description": "",
+        "category": "SAT",
+        "type": "learning",
+        "difficulty": "normal",
+        "priority": "medium",
+        "status": "available",
+        "xpReward": 80,
+        "creditReward": 15,
+        "attribute": "logic",
+        "classId": null,
+        "skillIds": [],
+        "goalId": null,
+        "campaignId": null,
+        "stageId": null,
+        "projectId": null,
+        "bossId": null,
+        "subtasks": [],
+        "tags": [],
+        "notes": "",
+        "deadline": null,
+        "estimateMinutes": 60,
+        "recurrence": "none",
+        "id": "9e09375f-ceac-4f08-aa3f-05dc579e5775",
+        "lastCompletedPeriod": null,
+        "completedAt": null,
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "title": "Listening",
+        "description": "",
+        "category": "SAT",
+        "type": "learning",
+        "difficulty": "normal",
+        "priority": "medium",
+        "status": "completed",
+        "xpReward": 100,
+        "creditReward": 15,
+        "attribute": "logic",
+        "classId": null,
+        "skillIds": [],
+        "goalId": null,
+        "campaignId": null,
+        "stageId": null,
+        "projectId": null,
+        "bossId": "93c2df39-8d6d-479e-b750-9124be1f7329",
+        "subtasks": [],
+        "tags": [],
+        "notes": "",
+        "deadline": null,
+        "estimateMinutes": 60,
+        "recurrence": "none",
+        "id": "d8fdcc9d-ad19-4457-a712-afa69d5acd1c",
+        "lastCompletedPeriod": null,
+        "completedAt": "2026-03-10T05:00:00.000Z",
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "questCompletions": [
+      {
+        "id": "83767875-dc6f-40c2-9ddb-7f3b5bc1dce5",
+        "questId": "d8fdcc9d-ad19-4457-a712-afa69d5acd1c",
+        "periodKey": "once",
+        "activeKey": "d8fdcc9d-ad19-4457-a712-afa69d5acd1c:once",
+        "xpTransactionId": "9eedf9ca-4ea6-4caa-990b-2ef260020f91",
+        "currencyTransactionId": "e07ba515-3b65-47fd-b4ba-db9d8f72abf0",
+        "statusBefore": "available",
+        "completedAt": "2026-03-10T05:00:00.000Z",
+        "undoneAt": null
+      },
+      {
+        "id": "c46120de-03b4-46e0-8b1a-488c8aed3181",
+        "questId": "02b6b978-c308-4a8e-98b8-e6b907797160",
+        "periodKey": "once",
+        "activeKey": "02b6b978-c308-4a8e-98b8-e6b907797160:once",
+        "xpTransactionId": "1c03e108-f06f-42ea-8bc3-b683349067fe",
+        "currencyTransactionId": "f7a96be4-9fb1-4526-9d73-21288984361b",
+        "statusBefore": "available",
+        "completedAt": "2026-03-10T05:00:00.000Z",
+        "undoneAt": null
+      }
+    ],
+    "xpTransactions": [
+      {
+        "id": "1c03e108-f06f-42ea-8bc3-b683349067fe",
+        "amount": 50,
+        "sourceKind": "quest",
+        "sourceId": "02b6b978-c308-4a8e-98b8-e6b907797160",
+        "idempotencyKey": "quest-completion:c46120de-03b4-46e0-8b1a-488c8aed3181",
+        "attribute": "logic",
+        "classId": null,
+        "skillIds": [],
+        "reversesId": null,
+        "reversedById": null,
+        "note": "Writing",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "5639cc60-0724-4b3a-8a30-ca84f7a8a0c7",
+        "amount": 100,
+        "sourceKind": "challenge",
+        "sourceId": "84d9508c-e6f8-4bc8-907d-8d912cc42316",
+        "idempotencyKey": "challenge:84d9508c-e6f8-4bc8-907d-8d912cc42316",
+        "attribute": "focus",
+        "classId": null,
+        "skillIds": [],
+        "reversesId": null,
+        "reversedById": null,
+        "note": "Два квеста за неделю",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "9eedf9ca-4ea6-4caa-990b-2ef260020f91",
+        "amount": 100,
+        "sourceKind": "quest",
+        "sourceId": "d8fdcc9d-ad19-4457-a712-afa69d5acd1c",
+        "idempotencyKey": "quest-completion:83767875-dc6f-40c2-9ddb-7f3b5bc1dce5",
+        "attribute": "logic",
+        "classId": null,
+        "skillIds": [],
+        "reversesId": null,
+        "reversedById": null,
+        "note": "Listening",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "f4f5ce6c-851e-4f9b-861b-0f9b3cdd4d87",
+        "amount": 30,
+        "sourceKind": "boss",
+        "sourceId": "93c2df39-8d6d-479e-b750-9124be1f7329",
+        "idempotencyKey": "boss:93c2df39-8d6d-479e-b750-9124be1f7329",
+        "attribute": "wisdom",
+        "classId": null,
+        "skillIds": [],
+        "reversesId": null,
+        "reversedById": null,
+        "note": "Пробный IELTS",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "currencyTransactions": [
+      {
+        "id": "6d8251df-cf02-4dde-a8fc-d317686c8261",
+        "amount": 100,
+        "sourceKind": "achievement",
+        "sourceId": "bosses-1",
+        "idempotencyKey": "achievement:bosses-1",
+        "reversesId": null,
+        "reversedById": null,
+        "note": "Босс повержен",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "747aa9d1-7eb1-4ca3-9e7b-56f8d075d7eb",
+        "amount": -10,
+        "sourceKind": "purchase",
+        "sourceId": "31186c61-07f3-48a6-b141-548bf3ba1fa7",
+        "idempotencyKey": "purchase:31186c61-07f3-48a6-b141-548bf3ba1fa7",
+        "reversesId": null,
+        "reversedById": "ad6f19c1-d212-4bd9-a7f7-79a640379b2c",
+        "note": "Час игры",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "7ff2773f-3eb3-487e-b53f-e42368463926",
+        "amount": 10,
+        "sourceKind": "achievement",
+        "sourceId": "quests-1",
+        "idempotencyKey": "achievement:quests-1",
+        "reversesId": null,
+        "reversedById": null,
+        "note": "Первый квест",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "ad3fbe69-c51d-426a-98bd-831b7bd40d70",
+        "amount": -10,
+        "sourceKind": "purchase",
+        "sourceId": "6f6db40b-3d37-4d62-917e-b7f66ec12e74",
+        "idempotencyKey": "purchase:6f6db40b-3d37-4d62-917e-b7f66ec12e74",
+        "reversesId": null,
+        "reversedById": null,
+        "note": "Час игры",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "ad6f19c1-d212-4bd9-a7f7-79a640379b2c",
+        "amount": 10,
+        "sourceKind": "reversal",
+        "sourceId": "747aa9d1-7eb1-4ca3-9e7b-56f8d075d7eb",
+        "idempotencyKey": "reversal:747aa9d1-7eb1-4ca3-9e7b-56f8d075d7eb",
+        "reversesId": "747aa9d1-7eb1-4ca3-9e7b-56f8d075d7eb",
+        "reversedById": null,
+        "note": "Час игры",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "db8099d2-6c67-4744-8685-3c73cce22dc5",
+        "amount": 6,
+        "sourceKind": "boss",
+        "sourceId": "93c2df39-8d6d-479e-b750-9124be1f7329",
+        "idempotencyKey": "boss:93c2df39-8d6d-479e-b750-9124be1f7329",
+        "reversesId": null,
+        "reversedById": null,
+        "note": "Пробный IELTS",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "e07ba515-3b65-47fd-b4ba-db9d8f72abf0",
+        "amount": 15,
+        "sourceKind": "quest",
+        "sourceId": "d8fdcc9d-ad19-4457-a712-afa69d5acd1c",
+        "idempotencyKey": "quest-completion:83767875-dc6f-40c2-9ddb-7f3b5bc1dce5",
+        "reversesId": null,
+        "reversedById": null,
+        "note": "Listening",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "f7a96be4-9fb1-4526-9d73-21288984361b",
+        "amount": 15,
+        "sourceKind": "quest",
+        "sourceId": "02b6b978-c308-4a8e-98b8-e6b907797160",
+        "idempotencyKey": "quest-completion:c46120de-03b4-46e0-8b1a-488c8aed3181",
+        "reversesId": null,
+        "reversedById": null,
+        "note": "Writing",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "f7bafada-0a5a-411c-9e41-0cc3359cf992",
+        "amount": -10,
+        "sourceKind": "purchase",
+        "sourceId": "a8deada0-9da4-4371-8a9a-e1ce18a3529e",
+        "idempotencyKey": "purchase:a8deada0-9da4-4371-8a9a-e1ce18a3529e",
+        "reversesId": null,
+        "reversedById": null,
+        "note": "Час игры",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "settings": [
+      {
+        "id": "app",
+        "onboardingCompleted": false,
+        "language": "ru",
+        "timeZone": "Asia/Tashkent",
+        "themeId": "system-blue",
+        "motion": "full",
+        "sound": {
+          "enabled": true,
+          "volume": 0.4
+        },
+        "sidebar": {
+          "collapsed": false,
+          "order": [],
+          "hidden": []
+        },
+        "progression": {
+          "xpBase": 1000,
+          "xpExponent": 1.35,
+          "skillPointsPerLevel": 1
+        },
+        "recovery": {
+          "active": false,
+          "startedAt": null,
+          "until": null,
+          "note": ""
+        },
+        "journal": {
+          "lock": null
+        },
+        "ai": {
+          "activeProviderId": null,
+          "context": ["profile", "quests", "goals", "habits", "schedule", "skills"],
+          "historyMessages": 16,
+          "remoteConsent": false
+        },
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "skills": [],
+    "goals": [],
+    "campaigns": [],
+    "habits": [],
+    "habitCompletions": [],
+    "focusSessions": [],
+    "calendarEvents": [],
+    "projects": [],
+    "projectItems": [],
+    "books": [],
+    "readingSessions": [],
+    "notes": [],
+    "journalEntries": [],
+    "upgrades": [],
+    "upgradePurchases": [],
+    "questTemplates": [],
+    "aiProviders": [],
+    "aiConversations": [],
+    "aiMessages": [],
+    "aiMemories": [],
+    "achievementUnlocks": [
+      {
+        "id": "bosses-1",
+        "unlockedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "quests-1",
+        "unlockedAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "notifications": [
+      {
+        "id": "3a6fb0cf-4446-4ed7-881f-f9fde1c6e297",
+        "kind": "achievement",
+        "title": "Босс повержен",
+        "body": "Победить боссов: 1.",
+        "link": "/achievements",
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "readAt": null
+      },
+      {
+        "id": "49562068-12b7-4b1e-8dc9-dae58109ff25",
+        "kind": "challenge",
+        "title": "Два квеста за неделю",
+        "body": "",
+        "link": "/challenges",
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "readAt": null
+      },
+      {
+        "id": "80b3c80e-cb0c-4f79-a617-d42d86ab0686",
+        "kind": "boss",
+        "title": "Пробный IELTS",
+        "body": "",
+        "link": "/bosses",
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "readAt": null
+      },
+      {
+        "id": "a3bca839-bccc-4e81-aa23-b903ea364aca",
+        "kind": "achievement",
+        "title": "Первый квест",
+        "body": "Выполнить квестов: 1.",
+        "link": "/achievements",
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "readAt": null
+      }
+    ],
+    "challenges": [
+      {
+        "title": "Два квеста за неделю",
+        "metric": "quests",
+        "target": 2,
+        "startDay": "2026-03-10",
+        "endDay": "2026-03-16",
+        "xpReward": 100,
+        "id": "84d9508c-e6f8-4bc8-907d-8d912cc42316",
+        "completedAt": "2026-03-10T05:00:00.000Z",
+        "xpTransactionId": "5639cc60-0724-4b3a-8a30-ca84f7a8a0c7",
+        "createdAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "bosses": [
+      {
+        "name": "Пробный IELTS",
+        "description": "Полный тест",
+        "maxHp": 150,
+        "deadline": "2026-04-01",
+        "sigil": "tower",
+        "id": "93c2df39-8d6d-479e-b750-9124be1f7329",
+        "defeatedAt": "2026-03-10T05:00:00.000Z",
+        "xpTransactionId": "f4f5ce6c-851e-4f9b-861b-0f9b3cdd4d87",
+        "currencyTransactionId": "db8099d2-6c67-4744-8685-3c73cce22dc5",
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "shopItems": [
+      {
+        "name": "Час игры",
+        "description": "",
+        "price": 10,
+        "id": "48c4dc19-9fde-443e-b2ba-2f23475457fd",
+        "archived": false,
+        "createdAt": "2026-03-10T05:00:00.000Z",
+        "updatedAt": "2026-03-10T05:00:00.000Z"
+      }
+    ],
+    "inventoryItems": [
+      {
+        "id": "31186c61-07f3-48a6-b141-548bf3ba1fa7",
+        "shopItemId": "48c4dc19-9fde-443e-b2ba-2f23475457fd",
+        "name": "Час игры",
+        "price": 10,
+        "currencyTransactionId": "747aa9d1-7eb1-4ca3-9e7b-56f8d075d7eb",
+        "purchasedAt": "2026-03-10T05:00:00.000Z",
+        "usedAt": null,
+        "refundedAt": "2026-03-10T05:00:00.000Z"
+      },
+      {
+        "id": "6f6db40b-3d37-4d62-917e-b7f66ec12e74",
+        "shopItemId": "48c4dc19-9fde-443e-b2ba-2f23475457fd",
+        "name": "Час игры",
+        "price": 10,
+        "currencyTransactionId": "ad3fbe69-c51d-426a-98bd-831b7bd40d70",
+        "purchasedAt": "2026-03-10T05:00:00.000Z",
+        "usedAt": "2026-03-10T05:00:00.000Z",
+        "refundedAt": null
+      },
+      {
+        "id": "a8deada0-9da4-4371-8a9a-e1ce18a3529e",
+        "shopItemId": "48c4dc19-9fde-443e-b2ba-2f23475457fd",
+        "name": "Час игры",
+        "price": 10,
+        "currencyTransactionId": "f7bafada-0a5a-411c-9e41-0cc3359cf992",
+        "purchasedAt": "2026-03-10T05:00:00.000Z",
+        "usedAt": null,
+        "refundedAt": null
+      }
+    ]
+  }
+}

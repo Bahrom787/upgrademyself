@@ -956,6 +956,49 @@ export type CurrencyTransaction = z.infer<typeof currencyTransactionSchema>;
 
 // ── Settings ─────────────────────────────────────────────────────────────────
 
+/** `off` — a plain background; `static` — the grid; `interactive` — the grid answers the pointer. */
+export const BACKDROP_MODES = ['off', 'static', 'interactive'] as const;
+export type BackdropMode = (typeof BACKDROP_MODES)[number];
+
+export const MAX_CUSTOM_THEMES = 20;
+
+/**
+ * Colours are strictly `#rrggbb`. They end up in CSS, and themes can arrive in a file from
+ * someone else — anything that is not a plain colour must never get that far.
+ */
+const hexColor = z.string().regex(/^#[0-9a-fA-F]{6}$/);
+
+export const CUSTOM_THEME_COLORS = [
+  'bg',
+  'panel',
+  'line',
+  'fg',
+  'muted',
+  'primary',
+  'accent',
+] as const;
+export type CustomThemeColor = (typeof CUSTOM_THEME_COLORS)[number];
+
+export const customThemeSchema = z.object({
+  id: z.string().regex(/^custom-[a-z0-9-]{1,40}$/),
+  name: z.string().trim().min(1).max(40),
+  colors: z.object({
+    bg: hexColor,
+    panel: hexColor,
+    line: hexColor,
+    fg: hexColor,
+    muted: hexColor,
+    primary: hexColor,
+    accent: hexColor,
+  }),
+  /** 0…1: strength of glows and backdrop light. */
+  glow: z.number().min(0).max(1),
+  /** Backdrop blur of glass panels, px. */
+  blur: z.number().min(0).max(30),
+  radius: z.number().min(0).max(28),
+});
+export type CustomTheme = z.infer<typeof customThemeSchema>;
+
 export const SETTINGS_ID = 'app';
 
 export const appSettingsSchema = z.object({
@@ -1018,6 +1061,18 @@ export const appSettingsSchema = z.object({
       historyMessages: 16,
       remoteConsent: false,
     }),
+  /** Look of the app: own themes, the backdrop and the Dashboard layout. (v10) */
+  appearance: z
+    .object({
+      customThemes: z.array(customThemeSchema).max(MAX_CUSTOM_THEMES),
+      backdrop: z.enum(BACKDROP_MODES),
+      dashboard: z.object({
+        /** Widget ids in display order. Unknown ids are ignored, missing ones appended. */
+        order: z.array(z.string().max(40)).max(40),
+        hidden: z.array(z.string().max(40)).max(40),
+      }),
+    })
+    .default({ customThemes: [], backdrop: 'interactive', dashboard: { order: [], hidden: [] } }),
   updatedAt: isoDateTime,
 });
 export type AppSettings = z.infer<typeof appSettingsSchema>;

@@ -106,7 +106,20 @@
 }
 
 @layer components {
-  /* ── Backdrop: a still, layered field. No per-frame work. ─────────────────── */
+  /* ── Backdrop ─────────────────────────────────────────────────────────────── */
+  [data-backdrop='off'] .app-backdrop::after {
+    display: none;
+  }
+  /* The grid answers the pointer: drawn on demand, idle when the pointer is still. */
+  .app-holo {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
   .app-backdrop {
     position: fixed;
     inset: 0;

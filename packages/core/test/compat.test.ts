@@ -31,6 +31,7 @@ import v5 from './fixtures/backup-v5.json';
 import v6 from './fixtures/backup-v6.json';
 import v7 from './fixtures/backup-v7.json';
 import v8 from './fixtures/backup-v8.json';
+import v9 from './fixtures/backup-v9.json';
 import { T0 } from './helpers';
 
 describe('schema v1 backups', () => {
@@ -346,5 +347,47 @@ describe('schema v8 backups', () => {
     // Work done before achievements existed counts toward them after the upgrade.
     const earned = await evaluateAchievements(storage, T0);
     expect(earned.map((item) => item.id)).toContain('quests-1');
+  });
+});
+
+describe('schema v9 backups', () => {
+  it('are accepted, upgraded and keep achievements, the boss, the challenge and the inventory', async () => {
+    const parsed = await parseSnapshot(JSON.parse(JSON.stringify(v9)));
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+    expect(v9.schemaVersion).toBe(9);
+    expect(parsed.snapshot.schemaVersion).toBe(SCHEMA_VERSION);
+    expect(parsed.summary).toMatchObject({
+      achievementUnlocks: 2,
+      notifications: 4,
+      challenges: 1,
+      bosses: 1,
+      shopItems: 1,
+      inventoryItems: 3,
+    });
+    // Settings written before `appearance` existed get its defaults.
+    expect(parsed.snapshot.tables.settings[0]!.appearance).toEqual({
+      customThemes: [],
+      backdrop: 'interactive',
+      dashboard: { order: [], hidden: [] },
+    });
+
+    const storage = new MemoryStorage();
+    await importSnapshot(storage, parsed.snapshot);
+    expect(await storage.get('characters', PLAYER_ID)).toMatchObject({
+      totalXp: 280,
+      credits: 126,
+    });
+    expect((await storage.getAll('bosses'))[0]!.defeatedAt).not.toBeNull();
+    expect((await storage.getAll('challenges'))[0]!.completedAt).not.toBeNull();
+    // Nothing already earned is paid again after the upgrade.
+    expect(await evaluateAchievements(storage, T0)).toEqual([]);
+    expect(await storage.get('characters', PLAYER_ID)).toMatchObject({ credits: 126 });
+  });
+
+  it('still detect tampering', async () => {
+    const tampered = JSON.parse(JSON.stringify(v9));
+    tampered.tables.characters[0].credits = 99_999;
+    expect(await parseSnapshot(tampered)).toMatchObject({ ok: false, error: 'checksum-mismatch' });
   });
 });

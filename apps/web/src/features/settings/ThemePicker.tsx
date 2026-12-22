@@ -1,14 +1,17 @@
 import { Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { THEMES } from '@/theme/themes';
+import { THEMES, type Theme } from '@/theme/themes';
 import { cn } from '@/ui/cn';
 
 export function ThemePicker({
   value,
   onChange,
+  extra = [],
 }: {
   value: string;
   onChange: (id: string) => void;
+  /** The person's own themes, shown after the built-in ones. */
+  extra?: readonly Theme[];
 }) {
   const { t } = useTranslation();
   return (
@@ -17,7 +20,7 @@ export function ThemePicker({
       role="radiogroup"
       aria-label={t('settings.theme')}
     >
-      {THEMES.map((theme) => {
+      {[...THEMES, ...extra].map((theme) => {
         const { tokens } = theme;
         const selected = theme.id === value;
         return (

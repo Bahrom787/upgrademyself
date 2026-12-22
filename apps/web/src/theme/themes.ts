@@ -1,3 +1,5 @@
+import type { CustomTheme } from '@system/core';
+
 export interface ThemeTokens {
   bg: string;
   bgDeep: string;
@@ -251,10 +253,10 @@ export function themeById(id: string): Theme {
   return THEMES.find((theme) => theme.id === id) ?? THEMES[0]!;
 }
 
-/** Writes a theme's tokens to the document root. */
-export function applyTheme(theme: Theme, root: HTMLElement = document.documentElement): void {
+/** A theme's tokens as CSS custom properties. */
+export function themeVars(theme: Theme): Record<string, string> {
   const { tokens } = theme;
-  const vars: Record<string, string> = {
+  return {
     '--sys-bg': tokens.bg,
     '--sys-bg-deep': tokens.bgDeep,
     '--sys-panel': tokens.panel,
@@ -272,8 +274,113 @@ export function applyTheme(theme: Theme, root: HTMLElement = document.documentEl
     '--sys-blur': `${tokens.blur}px`,
     '--sys-radius': `${tokens.radius}px`,
   };
-  for (const [name, value] of Object.entries(vars)) root.style.setProperty(name, value);
-  root.style.colorScheme = tokens.scheme;
+}
+
+/** Writes a theme's tokens to the document root. */
+export function applyTheme(theme: Theme, root: HTMLElement = document.documentElement): void {
+  for (const [name, value] of Object.entries(themeVars(theme))) root.style.setProperty(name, value);
+  root.style.colorScheme = theme.tokens.scheme;
   root.dataset.theme = theme.id;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tokens.bgDeep);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme.tokens.bgDeep);
+}
+
+// ── Own themes ───────────────────────────────────────────────────────────────
+
+const channels = (hex: string): [number, number, number] => [
+  Number.parseInt(hex.slice(1, 3), 16),
+  Number.parseInt(hex.slice(3, 5), 16),
+  Number.parseInt(hex.slice(5, 7), 16),
+];
+
+const toHex = (rgb: readonly number[]): string =>
+  `#${rgb.map((value) => Math.round(value).toString(16).padStart(2, '0')).join('')}`;
+
+/** `amount` of `b` mixed into `a`, 0…1. */
+export function mixColors(a: string, b: string, amount: number): string {
+  const [from, to] = [channels(a), channels(b)];
+  return toHex(from.map((value, index) => value + (to[index]! - value) * amount));
+}
+
+function luminance(hex: string): number {
+  const [r, g, b] = channels(hex).map((value) => {
+    const unit = value / 255;
+    return unit <= 0.03928 ? unit / 12.92 : ((unit + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+}
+
+/** WCAG contrast ratio between two `#rrggbb` colours, 1…21. */
+export function contrastRatio(a: string, b: string): number {
+  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (light! + 0.05) / (dark! + 0.05);
+}
+
+/**
+ * Turns the seven colours a person picks into the full token set. Everything else is
+ * derived, so an own theme cannot end up with, say, unreadable text on a button.
+ */
+export function customToTheme(custom: CustomTheme): Theme {
+  const { colors } = custom;
+  const light = luminance(colors.bg) > 0.4;
+  const [r, g, b] = channels(colors.panel);
+  const onPrimary =
+    contrastRatio(colors.primary, '#04121d') >= contrastRatio(colors.primary, '#ffffff')
+      ? '#04121d'
+      : '#ffffff';
+  return {
+    id: custom.id,
+    name: custom.name,
+    tokens: {
+      bg: colors.bg,
+      bgDeep: mixColors(colors.bg, light ? '#ffffff' : '#000000', light ? 0.35 : 0.4),
+      panel: `rgb(${r} ${g} ${b} / ${light ? 0.82 : 0.62})`,
+      panelSolid: colors.panel,
+      line: colors.line,
+      fg: colors.fg,
+      muted: colors.muted,
+      primary: colors.primary,
+      accent: colors.accent,
+      onPrimary,
+      success: light ? '#0f8a5f' : '#5ee6b0',
+      warn: light ? '#a15c00' : '#ffc46b',
+      danger: light ? '#c22f47' : '#ff6b81',
+      glow: custom.glow,
+      blur: custom.blur,
+      radius: custom.radius,
+      scheme: light ? 'light' : 'dark',
+    },
+  };
+}
+
+/** A built-in theme, one of the person's own, or the default when the id is unknown. */
+export function resolveTheme(id: string, custom: readonly CustomTheme[]): Theme {
+  const own = custom.find((theme) => theme.id === id);
+  return own ? customToTheme(own) : themeById(id);
+}
+
+/** The seven editable colours of any theme — the starting point for an own one. */
+export function editableColors(theme: Theme): CustomTheme['colors'] {
+  const { tokens } = theme;
+  return {
+    bg: tokens.bg,
+    panel: tokens.panelSolid,
+    line: tokens.line,
+    fg: tokens.fg,
+    muted: tokens.muted,
+    primary: tokens.primary,
+    accent: tokens.accent,
+  };
+}
+
+/** What makes a theme hard to use. `fg` below 3:1 is refused; the rest are warnings. */
+export function themeProblems(colors: CustomTheme['colors']): {
+  blocking: boolean;
+  warnings: ('fg' | 'muted' | 'primary')[];
+} {
+  const fg = contrastRatio(colors.fg, colors.panel);
+  const warnings: ('fg' | 'muted' | 'primary')[] = [];
+  if (fg < 4.5) warnings.push('fg');
+  if (contrastRatio(colors.muted, colors.panel) < 3) warnings.push('muted');
+  if (contrastRatio(colors.primary, colors.panel) < 3) warnings.push('primary');
+  return { blocking: fg < 3 || contrastRatio(colors.fg, colors.bg) < 3, warnings };
 }

@@ -35,6 +35,7 @@ export function defaultSettings(now: Date): AppSettings {
       historyMessages: 16,
       remoteConsent: false,
     },
+    appearance: { customThemes: [], backdrop: 'interactive', dashboard: { order: [], hidden: [] } },
     updatedAt: now.toISOString(),
   };
 }

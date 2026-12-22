@@ -6,7 +6,7 @@ import { useSettings } from '@/data/queries';
 import { Onboarding } from '@/features/onboarding/Onboarding';
 import i18n from '@/i18n';
 import { Shell } from '@/shell/Shell';
-import { applyTheme, themeById } from '@/theme/themes';
+import { applyTheme, resolveTheme } from '@/theme/themes';
 import { LevelUpOverlay } from '@/ui/LevelUpOverlay';
 import { BrandMark } from '@/ui/Sigils';
 import { Toasts } from '@/ui/Toasts';
@@ -166,9 +166,14 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean
 
 /** Mirrors saved settings onto the document: theme, language, motion. */
 function useApplySettings(settings: AppSettings): void {
+  const { customThemes, backdrop } = settings.appearance;
   useEffect(() => {
-    applyTheme(themeById(settings.themeId));
-  }, [settings.themeId]);
+    applyTheme(resolveTheme(settings.themeId, customThemes));
+  }, [settings.themeId, customThemes]);
+
+  useEffect(() => {
+    document.documentElement.dataset.backdrop = backdrop;
+  }, [backdrop]);
 
   useEffect(() => {
     document.documentElement.lang = settings.language;
