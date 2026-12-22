@@ -29,6 +29,12 @@ export function defaultSettings(now: Date): AppSettings {
     },
     recovery: { active: false, startedAt: null, until: null, note: '' },
     journal: { lock: null },
+    ai: {
+      activeProviderId: null,
+      context: ['profile', 'quests', 'goals', 'habits', 'schedule', 'skills'],
+      historyMessages: 16,
+      remoteConsent: false,
+    },
     updatedAt: now.toISOString(),
   };
 }

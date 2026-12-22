@@ -55,7 +55,7 @@ export const SECTIONS: readonly Section[] = [
   { id: 'journal', path: '/journal', icon: NotebookPen, phase: null },
   { id: 'analytics', path: '/analytics', icon: BarChart3, phase: 5 },
   { id: 'recovery', path: '/recovery', icon: HeartPulse, phase: null },
-  { id: 'ai', path: '/ai', icon: Bot, phase: 4 },
+  { id: 'ai', path: '/ai', icon: Bot, phase: null },
   { id: 'notifications', path: '/notifications', icon: Bell, phase: 5 },
   { id: 'settings', path: '/settings', icon: Settings, phase: null },
 ];

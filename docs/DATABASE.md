@@ -32,20 +32,25 @@
 | `upgrades`             | Свои улучшения и правки встроенных (сам встроенный каталог — в коде)                  | `kind`                                 | —                  |
 | `upgradePurchases`     | Покупки улучшений за очки навыков, включая возвращённые                               | `upgradeId`                            | `activeKey`        |
 | `questTemplates`       | Шаблоны квестов                                                                       | —                                      | —                  |
+| `aiProviders`          | Адреса и параметры серверов ИИ (без ключей)                                           | —                                      | —                  |
+| `aiConversations`      | Диалоги с SYSTEM AI                                                                   | `updatedAt`                            | —                  |
+| `aiMessages`           | Сообщения диалогов и предложения модели с их состоянием                               | `conversationId`                       | —                  |
+| `aiMemories`           | Память ассистента: заметки, которые учитываются во всех диалогах                      | —                                      | —                  |
 
 Идентификаторы — UUID v4. Даты — ISO 8601 в UTC.
 
 ## История версий
 
-| Версия | Приложение | Изменения                                                                                                                     |
-| ------ | ---------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| 1      | 0.1.0      | Первые 7 таблиц                                                                                                               |
-| 2      | 0.2.0      | Таблица `skills`; поле `skillIds` у `quests` и `xpTransactions` (при обновлении заполняется `[]`)                             |
-| 3      | 0.3.0      | Таблицы `goals`, `campaigns`; поля `goalId`, `campaignId`, `stageId` у `quests` (при обновлении `null`)                       |
-| 4      | 0.4.0      | Таблицы `habits`, `habitCompletions`, `focusSessions`; блок `recovery` в `settings` (при обновлении — выключен)               |
-| 5      | 0.5.0      | Таблицы `calendarEvents`, `projects`, `projectItems`; поле `projectId` у `quests` (при обновлении `null`)                     |
-| 6      | 0.6.0      | Таблицы `books`, `readingSessions`, `notes`, `journalEntries`; блок `journal` в `settings` (при обновлении — без пароля)      |
-| 7      | 0.7.0      | Таблицы `upgrades`, `upgradePurchases`, `questTemplates`; блок `cosmetics` у `characters` (при обновлении — ничего не надето) |
+| Версия | Приложение | Изменения                                                                                                                                    |
+| ------ | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1      | 0.1.0      | Первые 7 таблиц                                                                                                                              |
+| 2      | 0.2.0      | Таблица `skills`; поле `skillIds` у `quests` и `xpTransactions` (при обновлении заполняется `[]`)                                            |
+| 3      | 0.3.0      | Таблицы `goals`, `campaigns`; поля `goalId`, `campaignId`, `stageId` у `quests` (при обновлении `null`)                                      |
+| 4      | 0.4.0      | Таблицы `habits`, `habitCompletions`, `focusSessions`; блок `recovery` в `settings` (при обновлении — выключен)                              |
+| 5      | 0.5.0      | Таблицы `calendarEvents`, `projects`, `projectItems`; поле `projectId` у `quests` (при обновлении `null`)                                    |
+| 6      | 0.6.0      | Таблицы `books`, `readingSessions`, `notes`, `journalEntries`; блок `journal` в `settings` (при обновлении — без пароля)                     |
+| 7      | 0.7.0      | Таблицы `upgrades`, `upgradePurchases`, `questTemplates`; блок `cosmetics` у `characters` (при обновлении — ничего не надето)                |
+| 8      | 0.8.0      | Таблицы `aiProviders`, `aiConversations`, `aiMessages`, `aiMemories`; блок `ai` в `settings` (при обновлении — провайдера нет, согласия нет) |
 
 ## Инварианты
 
@@ -94,6 +99,11 @@
     `upgrade:<id>` уникален; после возврата ключ заменяется на `refunded:<id>`.
 21. Покупки и возвраты улучшений не создают записей в журналах опыта и валюты.
 
+22. Ключи API не хранятся в базе и не входят в резервные копии: они лежат в локальном
+    хранилище браузера под именем `system.ai-key.<id провайдера>`.
+23. Предложение модели (`aiMessages.actions[]`) применяется не более одного раза: переход
+    `pending → applied` выполняется в транзакции до создания записи.
+
 ## Связанные записи при удалении
 
 - Удаление квеста удаляет его `questCompletions`. Записи журналов остаются: заработанное не
@@ -132,14 +142,13 @@
 получают значения по умолчанию) → замена всех данных одной транзакцией → пересчёт кэшей.
 При ошибке на любом шаге данные не меняются.
 
-Обратная совместимость проверяется тестами на настоящих копиях версий 1–6
-(`packages/core/test/fixtures/backup-v1.json` … `backup-v6.json`, созданы кодом
-0.1.0–0.6.0) и на базе IndexedDB
+Обратная совместимость проверяется тестами на настоящих копиях версий 1–7
+(`packages/core/test/fixtures/backup-v1.json` … `backup-v7.json`, созданы кодом
+0.1.0–0.7.0) и на базе IndexedDB
 версии 1 — в unit-тестах и в реальном браузере.
 
 ## Запланированные сущности
 
 `achievements`, `achievement_unlocks`, `items`,
-`inventory`, `challenges`, `ai_providers`, `ai_conversations`,
-`ai_messages`, `notifications`, `themes`, `dashboard_layouts`, `sync_metadata` — добавляются
+`inventory`, `challenges`, `notifications`, `themes`, `dashboard_layouts`, `sync_metadata` — добавляются
 миграциями вместе с модулями ([ROADMAP.md](../ROADMAP.md)).

@@ -151,6 +151,29 @@ const MIGRATIONS: readonly Migration[] = [
         });
     },
   },
+  {
+    // SYSTEM AI: providers, conversations, memory.
+    version: 8,
+    stores: {
+      aiProviders: storeDefinition('aiProviders'),
+      aiConversations: storeDefinition('aiConversations'),
+      aiMessages: storeDefinition('aiMessages'),
+      aiMemories: storeDefinition('aiMemories'),
+    },
+    upgrade: async (tx) => {
+      await tx
+        .table('settings')
+        .toCollection()
+        .modify((settings: { ai?: unknown }) => {
+          settings.ai ??= {
+            activeProviderId: null,
+            context: ['profile', 'quests', 'goals', 'habits', 'schedule', 'skills'],
+            historyMessages: 16,
+            remoteConsent: false,
+          };
+        });
+    },
+  },
 ];
 
 function isConstraintError(error: unknown): boolean {

@@ -28,6 +28,7 @@ import v3 from './fixtures/backup-v3.json';
 import v4 from './fixtures/backup-v4.json';
 import v5 from './fixtures/backup-v5.json';
 import v6 from './fixtures/backup-v6.json';
+import v7 from './fixtures/backup-v7.json';
 import { T0 } from './helpers';
 
 describe('schema v1 backups', () => {
@@ -282,5 +283,36 @@ describe('schema v6 backups', () => {
     // Points earned before the upgrade can be spent now.
     const bought = await purchaseUpgrade(storage, builtInUpgradeId('title-first-step'), T0);
     expect(bought.outcome).toBe('purchased');
+  });
+});
+
+describe('schema v7 backups', () => {
+  it('are accepted, upgraded and keep upgrades, cosmetics and templates', async () => {
+    const parsed = await parseSnapshot(JSON.parse(JSON.stringify(v7)));
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+    expect(v7.schemaVersion).toBe(7);
+    expect(parsed.summary).toMatchObject({
+      upgrades: 1,
+      upgradePurchases: 3,
+      questTemplates: 1,
+      aiProviders: 0,
+      aiConversations: 0,
+      aiMessages: 0,
+      aiMemories: 0,
+    });
+
+    const storage = new MemoryStorage();
+    await importSnapshot(storage, parsed.snapshot);
+    expect(await storage.get('characters', PLAYER_ID)).toMatchObject({
+      totalXp: 15000,
+      skillPointsSpent: 3,
+      cosmetics: { titleId: builtInUpgradeId('title-first-step') },
+    });
+    // Settings saved before SYSTEM AI existed: no provider, nothing agreed to.
+    expect((await getSettings(storage)).ai).toMatchObject({
+      activeProviderId: null,
+      remoteConsent: false,
+    });
   });
 });

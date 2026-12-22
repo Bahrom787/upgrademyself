@@ -11,6 +11,10 @@ import {
   type Campaign,
   type Character,
   type CharacterClass,
+  type AiConversation,
+  type AiMemory,
+  type AiMessage,
+  type AiProvider,
   type Book,
   type BookView,
   buildBookViews,
@@ -25,6 +29,7 @@ import {
   type Project,
   type ProjectItem,
   type QuestTemplate,
+  type ReadingSession,
   type Upgrade,
   type UpgradePurchase,
   ownedUpgradeIds,
@@ -69,6 +74,10 @@ export const queryKeys = {
   upgrades: ['upgrades'],
   upgradePurchases: ['upgradePurchases'],
   questTemplates: ['questTemplates'],
+  aiProviders: ['aiProviders'],
+  aiConversations: ['aiConversations'],
+  aiMessages: ['aiMessages'],
+  aiMemories: ['aiMemories'],
 } as const;
 
 export function useSettings(): AppSettings {
@@ -272,13 +281,17 @@ export function useBooks(): Book[] {
   }).data;
 }
 
-export function useBookViews(): BookView[] {
+export function useReadingSessions(): ReadingSession[] {
   const { storage } = useServices();
-  const books = useBooks();
-  const sessions = useSuspenseQuery({
+  return useSuspenseQuery({
     queryKey: queryKeys.readingSessions,
     queryFn: () => storage.getAll('readingSessions'),
   }).data;
+}
+
+export function useBookViews(): BookView[] {
+  const books = useBooks();
+  const sessions = useReadingSessions();
   return useMemo(() => buildBookViews(books, sessions), [books, sessions]);
 }
 
@@ -376,4 +389,44 @@ export function useCosmetics(): Cosmetics {
       templateSlots: templateSlots(catalog, purchases),
     };
   }, [catalog, purchases, cosmetics]);
+}
+
+export function useAiProviders(): AiProvider[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.aiProviders,
+    queryFn: async () =>
+      (await storage.getAll('aiProviders')).sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
+  }).data;
+}
+
+/** Conversations, most recently used first. */
+export function useAiConversations(): AiConversation[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.aiConversations,
+    queryFn: async () =>
+      (await storage.getAll('aiConversations')).sort((a, b) =>
+        b.updatedAt.localeCompare(a.updatedAt),
+      ),
+  }).data;
+}
+
+/** Every stored message, oldest first; filter by conversation where needed. */
+export function useAiMessages(): AiMessage[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.aiMessages,
+    queryFn: async () =>
+      (await storage.getAll('aiMessages')).sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
+  }).data;
+}
+
+export function useAiMemories(): AiMemory[] {
+  const { storage } = useServices();
+  return useSuspenseQuery({
+    queryKey: queryKeys.aiMemories,
+    queryFn: async () =>
+      (await storage.getAll('aiMemories')).sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
+  }).data;
 }

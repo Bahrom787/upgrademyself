@@ -1283,5 +1283,161 @@
     "saveAs": "Save as template",
     "saved": "Template saved",
     "slots": "Templates: {{used}} of {{total}}"
+  },
+  "ai": {
+    "lead": "A planning assistant. It works with a local model on your computer and changes nothing itself — it only suggests.",
+    "local": "local",
+    "remote": "outside server",
+    "newChat": "New chat",
+    "untitled": "Untitled",
+    "deleteChat": "Delete the chat “{{title}}”",
+    "message": "Message",
+    "placeholder": "Ask about today’s plan, study or schedule…",
+    "send": "Send",
+    "stop": "Stop",
+    "thinking": "SYSTEM is thinking…",
+    "empty": "Start with a question or pick a ready-made request.",
+    "disclaimer": "The model’s answers can be inaccurate. Check university requirements and deadlines against official sources.",
+    "suggestions": "Suggestions — nothing changes until you confirm",
+    "apply": "Add",
+    "dismiss": "Not needed",
+    "appliedState": "Added",
+    "dismissedState": "Dismissed",
+    "kind": {
+      "quest": "Quest",
+      "habit": "Habit",
+      "goal": "Goal",
+      "event": "Event",
+      "campaign": "Campaign",
+      "note": "Note",
+      "memory": "Remember"
+    },
+    "applied": {
+      "quest": "Quest added",
+      "habit": "Habit added",
+      "goal": "Goal added",
+      "event": "Event added to the calendar",
+      "campaign": "Campaign created",
+      "note": "Note saved",
+      "memory": "Added to memory"
+    },
+    "error": {
+      "unreachable": "Could not reach the server. Check that it is running and allows requests from the browser (CORS).",
+      "unauthorized": "The server rejected the access key.",
+      "no-model": "The server has no suitable model.",
+      "server": "The server returned an error.",
+      "stopped": "The answer was stopped."
+    },
+    "quick": {
+      "today": {
+        "label": "Quests for today",
+        "prompt": "Look at my schedule and open quests and suggest 2–3 doable quests for today. Leave time to rest."
+      },
+      "studyPlan": {
+        "label": "Study plan",
+        "prompt": "Make a study plan for the next 4 weeks based on my goals. Save it as a note and suggest quests for the first week."
+      },
+      "schedule": {
+        "label": "Schedule review",
+        "prompt": "Review my schedule for the week: where it is overloaded, the best time to study, and where rest must stay."
+      },
+      "campaign": {
+        "label": "Campaign",
+        "prompt": "Suggest a campaign of chapters and stages for my most important goal."
+      },
+      "skills": {
+        "label": "Which skills to grow",
+        "prompt": "Which skills should I develop first, given my goals and the XP I already have? Explain briefly."
+      },
+      "daySummary": {
+        "label": "Day summary",
+        "prompt": "Sum up my day from the data: what was done, what can move to tomorrow. No reproach."
+      },
+      "weekSummary": {
+        "label": "Week summary",
+        "prompt": "Sum up the week: what worked, where the time goes and what to change next week."
+      }
+    },
+    "summary": {
+      "title": "Summary without AI",
+      "today": "Today",
+      "week": "This week",
+      "hint_one": "Computed on the device from the XP ledger. Active days this week: {{count}}.",
+      "hint_other": "Computed on the device from the XP ledger. Active days this week: {{count}}."
+    },
+    "setup": {
+      "title": "Connect a model",
+      "body": "SYSTEM AI talks to an OpenAI-compatible server. The best choice is LM Studio on your computer: the data stays on the device and no internet is needed.",
+      "recommended": "recommended",
+      "lmstudio": "Local LM Studio server, port 1234. Qwen3-Coder 30B works well.",
+      "ollama": "Local Ollama server, port 11434.",
+      "openrouter": "Cloud models with a key. Data goes to an outside server — only after you agree.",
+      "custom": "Any other server with an OpenAI-compatible API.",
+      "cors": "A local server has to allow requests from the browser: in LM Studio turn on “Enable CORS” in the server settings; for Ollama set the OLLAMA_ORIGINS variable."
+    },
+    "provider": {
+      "open": "Provider",
+      "add": "Another provider",
+      "active": "Active provider",
+      "new": "New provider",
+      "editTitle": "Provider settings",
+      "kind": "Type",
+      "name": "Name",
+      "kinds": {
+        "lmstudio": "LM Studio",
+        "ollama": "Ollama",
+        "openrouter": "OpenRouter",
+        "custom": "OpenAI-compatible"
+      },
+      "url": "API address",
+      "urlHint": "Ends with /v1. Unencrypted (http) only for this computer.",
+      "urlInvalid": "This does not look like a server address",
+      "urlInsecure": "A server on another machine needs an https:// address",
+      "localHint": "Requests stay on this device.",
+      "remoteHint": "Requests and the chosen data go to an outside server.",
+      "key": "API key",
+      "keySaved": "A key is saved. Leave the field empty to keep it.",
+      "keyNeeded": "Needed for this provider. Stored only in this browser and never included in backups.",
+      "keyOptional": "Usually not needed. Stored only in this browser and never included in backups.",
+      "test": "Test the connection",
+      "testing": "Testing…",
+      "testOk_one": "Connected. {{count}} model found.",
+      "testOk_other": "Connected. {{count}} models found.",
+      "model": "Model",
+      "modelHint": "Empty — choose automatically (Qwen3-Coder first, if present).",
+      "temperature": "Temperature",
+      "maxTokens": "Answer length, tokens"
+    },
+    "context": {
+      "open": "What the AI sees",
+      "title": "What the AI sees",
+      "body": "With each message the model gets a short digest of the chosen data — exactly the text shown below.",
+      "parts": "Data to include",
+      "preview": "The text that will be sent",
+      "journal": "The journal is never sent — there is no setting for it.",
+      "part": {
+        "profile": "Profile and level",
+        "quests": "Quests",
+        "goals": "Goals",
+        "campaigns": "Campaigns",
+        "habits": "Habits",
+        "schedule": "Schedule",
+        "skills": "Skills",
+        "projects": "Projects",
+        "library": "Library"
+      }
+    },
+    "memory": {
+      "title": "Memory: what to keep between chats",
+      "add": "New memory entry",
+      "placeholder": "For example: preparing for the SAT in May",
+      "delete": "Forget “{{text}}”"
+    },
+    "consent": {
+      "title": "Send data to an outside server?",
+      "body": "This provider does not run on your computer. The message and the chosen data will go to {{host}}.",
+      "parts": "This will be sent:",
+      "agree": "I agree, send"
+    }
   }
 }
