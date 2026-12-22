@@ -38,4 +38,5 @@ export * from './rpg/achievements';
 export * from './rpg/challenges';
 export * from './rpg/bosses';
 export * from './rpg/shop';
+export * from './analytics';
 export { MemoryStorage } from './storage/memory';

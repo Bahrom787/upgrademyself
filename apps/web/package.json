@@ -1,6 +1,6 @@
 {
   "name": "@system/web",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -26,6 +26,7 @@
     "react-hook-form": "^7.94.0",
     "react-i18next": "^18.0.4",
     "react-router": "^8.5.5",
+    "recharts": "^3.11.3",
     "zustand": "^5.1.1"
   },
   "devDependencies": {
