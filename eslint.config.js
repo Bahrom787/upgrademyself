@@ -12,6 +12,8 @@ export default tseslint.config(
       '**/test-results/**',
       '**/src-tauri/target/**',
       '**/src-tauri/gen/**',
+      // A copy of a shared library: linted where it is developed, compared with its manifest here.
+      'packages/core/src/ai-core/**',
     ],
   },
   js.configs.recommended,

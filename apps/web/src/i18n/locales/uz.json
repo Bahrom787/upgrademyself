@@ -1362,7 +1362,16 @@
       "unauthorized": "Server kirish kalitini rad etdi.",
       "no-model": "Serverda mos model yoʻq.",
       "server": "Server xato qaytardi.",
-      "stopped": "Javob toʻxtatildi."
+      "stopped": "Javob toʻxtatildi.",
+      "timeout": "Server oʻz vaqtida javob bermadi. Katta model hali yuklanayotgan boʻlishi mumkin: biroz kutib, qayta urinib koʻring.",
+      "interrupted": "Javob uzilib qoldi. Olingan qismi saqlandi.",
+      "no-credits": "Provayder hisobidagi mablagʻ tugadi.",
+      "rate-limited": "Provayder soʻrovlar sonini chekladi. Keyinroq urinib koʻring.",
+      "no-model-loaded": "Serverda birorta model yuklanmagan. Modelni yuklab, qayta urinib koʻring.",
+      "out-of-memory": "Modelga xotira yetmadi. Modellar ishlayotgan boshqa dasturlarni yoping yoki kichikroq model tanlang.",
+      "context-overflow": "Soʻrov model kontekstiga sigʻmaydi. «SI nimani koʻradi» boʻlimida maʼlumotlarning bir qismini oʻchiring yoki modelni kattaroq kontekst bilan yuklang.",
+      "bad-address": "Bu manzilda mos API yoʻq. Server manzilini tekshiring.",
+      "empty-response": "Model boʻsh javob qaytardi. Qayta urinib koʻring yoki provayder sozlamalarida javob uzunligini oshiring: modelning mulohazasi ham joy egallaydi."
     },
     "quick": {
       "today": {
@@ -1406,10 +1415,15 @@
       "body": "SYSTEM AI OpenAI bilan mos server bilan gaplashadi. Eng yaxshisi — kompyuteringizdagi LM Studio: maʼlumotlar qurilmadan chiqmaydi, internet kerak emas.",
       "recommended": "tavsiya etiladi",
       "lmstudio": "Mahalliy LM Studio serveri, 1234-port. Qwen3-Coder 30B mos keladi.",
+      "magnitude": "Mahalliy Magnitude serveri, 10100-port. Qwen4 35B-A3B mos keladi.",
       "ollama": "Mahalliy Ollama serveri, 11434-port.",
       "openrouter": "Kalit bilan bulutli modellar. Maʼlumotlar tashqi serverga ketadi — faqat roziligingizdan keyin.",
       "custom": "OpenAI bilan mos API ga ega boshqa har qanday server.",
-      "cors": "Mahalliy server brauzerdan soʻrovlarga ruxsat berishi kerak: LM Studio server sozlamalarida «Enable CORS»ni yoqing; Ollama uchun OLLAMA_ORIGINS oʻzgaruvchisini bering."
+      "cors": "Mahalliy server brauzerdan soʻrovlarga ruxsat berishi kerak: LM Studio server sozlamalarida «Enable CORS»ni yoqing; Ollama uchun OLLAMA_ORIGINS oʻzgaruvchisini bering; Magnitude faqat ilova localhost manzilidan ochilganda javob beradi.",
+      "running": "ishlayapti",
+      "find": "Shu kompyuterdan topish",
+      "findNone": "Hech narsa topilmadi. Dastur ishga tushganini, serveri yoqilganini va brauzerdan soʻrovlarga ruxsat berishini tekshiring.",
+      "findDone": "Topildi. «ishlayapti» belgisi bor serverni tanlang."
     },
     "provider": {
       "open": "Provayder",
@@ -1421,6 +1435,7 @@
       "name": "Nomi",
       "kinds": {
         "lmstudio": "LM Studio",
+        "magnitude": "Magnitude",
         "ollama": "Ollama",
         "openrouter": "OpenRouter",
         "custom": "OpenAI bilan mos"
@@ -1440,9 +1455,13 @@
       "testOk_one": "Ulanish bor. {{count}} ta model topildi.",
       "testOk_other": "Ulanish bor. {{count}} ta model topildi.",
       "model": "Model",
-      "modelHint": "Boʻsh — avtomatik tanlash (bor boʻlsa, avval Qwen3-Coder).",
+      "modelHint": "Boʻsh: allaqachon yuklangan model, boʻlmasa birinchi mos keladigani (avval Qwen3-Coder).",
       "temperature": "Harorat",
-      "maxTokens": "Javob uzunligi, token"
+      "maxTokens": "Javob uzunligi, token",
+      "loaded": "yuklangan",
+      "notLoaded": "yuklanmagan",
+      "contextNow": "Kontekst: {{tokens}} token",
+      "contextMax": "Kontekst: {{tokens}} tokengacha"
     },
     "context": {
       "open": "SI nimani koʻradi",
@@ -1474,6 +1493,17 @@
       "body": "Bu provayder kompyuteringizda ishlamaydi. Xabar va tanlangan maʼlumotlar {{host}} ga ketadi.",
       "parts": "Yuboriladi:",
       "agree": "Roziman, yuborish"
+    },
+    "notice": {
+      "secrets-removed": "Maʼlumotlarda parol yoki kalitga oʻxshash narsa bor edi. Model matnni usiz oldi.",
+      "context-shortened": "Butun suhbat model kontekstiga sigʻmaydi, shuning uchun dastlabki xabarlar bu soʻrovga kirmadi. Ular suhbatda saqlangan.",
+      "retry": "Server darhol javob bermadi, soʻrov qayta yuborildi.",
+      "fallback": "Zaxira model javob berdi."
+    },
+    "figures": {
+      "first": "birinchi token {{seconds}} s dan keyin",
+      "speed": "{{speed}} token/s",
+      "context": "kontekst {{percent}} % band"
     }
   },
   "achievements": {

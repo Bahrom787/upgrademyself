@@ -1,0 +1,20 @@
+{
+  "note": "A copy of ai-core from Bahrom787/ai-code-editor. Do not edit here: change ai-core/ there and run tools/sync.mjs.",
+  "version": "1.1.0",
+  "files": {
+    "context.ts": "59d353be110b0c2867cc94a42d9b5076d966d3556336ef5b9521ebecdd758166",
+    "contract.ts": "831094ada09c28b9ebf854d45324ccd18b7b89ed3f13e1a20191279bca896435",
+    "errors.ts": "24a6e050392ea6bc686e2091824cb578b922bb72c1f25a4421ea81384626b70f",
+    "fetch-transport.ts": "b6f7776d28dc20c1cdc9d67abd2262daac7c162c02b0d6ca18f68e13925bf824",
+    "gateway.ts": "563f4b31ef87b321cbc94466d1c065880d732421a8635ba3ed02c036231e07e8",
+    "index.ts": "c8f00413d05f174f3156841e58030e2ea9ef3cb861651c8a8bbd9b64f5016b32",
+    "limits.ts": "1b9209692a0963879830c153508864f5dcd0f232d82ec014bd12c8dc85291d6a",
+    "network.ts": "0a84f143e9c7287e57847e3accf452624a1fc547a73da926f4bc2355cfb229c7",
+    "privacy.ts": "8678ffd1d23d24f4b3dbf72545d332f46474f26310533ecaf20786fd27757564",
+    "protocol.ts": "a9485a63f2b0d0cb5f2aea19b35307216e39c98868ba17baed63014e3747fdac",
+    "registry.ts": "899415a91afbdf997e113a5513cd3845c3ac274e4fb8d6da54a5d5444522174a",
+    "routing.ts": "dc9e6041969feafe19c4028e182cb193b01b8a1e4a8f2edc034f81c2a9f11783",
+    "thinking.ts": "2be137e6805567c0bc015926cb9e8dd8499d66a49ebf8a20bf023fe6e9c69aa0",
+    "types.ts": "3550865c4733123726e331be4e809a737d5429778c4ff7c0effc54dccc38b6b8"
+  }
+}

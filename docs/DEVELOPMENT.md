@@ -30,6 +30,8 @@ packages/core/src
   backup.ts           резервные копии
   progression/        xp.ts · ranks.ts · ledger.ts · stats.ts
   quests/             rewards.ts · service.ts
+  ai/                 провайдеры, контекст, предложения и диалоги SYSTEM AI
+  ai-core/            копия общей библиотеки ИИ, здесь не правится
   storage/memory.ts   MemoryStorage
   testing/contract.ts контрактные тесты адаптеров
 
@@ -74,6 +76,17 @@ apps/web/src
 4. Экран — в `apps/web/src/features/<раздел>`; в `app/sections.ts` поставить `phase: null`,
    в `app/App.tsx` добавить маршрут.
 5. E2E-сценарий и строки в `docs/TESTING.md`, `ROADMAP.md`, `CHANGELOG.md`.
+
+## Общая библиотека ИИ
+
+`packages/core/src/ai-core` — копия из репозитория `Bahrom787/ai-code-editor`, папка `ai-core/`.
+Правьте её там, затем обновите копию из того репозитория:
+
+```bash
+node ai-core/tools/sync.mjs ts <путь к этому репозиторию>/packages/core/src/ai-core --imports none
+```
+
+Тест `packages/core/test/ai-core.test.ts` сравнивает файлы с `MANIFEST.json` и заметит правку на месте.
 
 ## E2E
 

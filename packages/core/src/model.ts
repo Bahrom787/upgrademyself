@@ -698,7 +698,13 @@ export type QuestTemplate = z.infer<typeof questTemplateSchema>;
 
 // ── SYSTEM AI (schema v8) ────────────────────────────────────────────────────
 
-export const AI_PROVIDER_KINDS = ['lmstudio', 'ollama', 'openrouter', 'custom'] as const;
+export const AI_PROVIDER_KINDS = [
+  'lmstudio',
+  'magnitude',
+  'ollama',
+  'openrouter',
+  'custom',
+] as const;
 export type AiProviderKind = (typeof AI_PROVIDER_KINDS)[number];
 
 /**

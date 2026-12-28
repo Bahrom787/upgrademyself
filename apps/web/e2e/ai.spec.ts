@@ -23,8 +23,10 @@ async function connectLocalProvider(page: Page): Promise<void> {
   await dialog.getByLabel('Адрес API').fill(server.baseUrl);
   await dialog.getByRole('button', { name: 'Проверить соединение' }).click();
   await expect(dialog.getByTestId('provider-check')).toContainText('Найдено 2 модели');
-  // Qwen3-Coder is preferred over whatever comes first.
+  // The model that is already loaded is taken, not whatever comes first.
   await expect(dialog.getByLabel('Модель')).toHaveValue('qwen/qwen3-coder-30b');
+  await expect(dialog.getByTestId('model-facts')).toContainText('загружена');
+  await expect(dialog.getByTestId('model-facts')).toContainText(/Контекст: 32\s768 токенов/);
   await dialog.getByRole('button', { name: 'Сохранить' }).click();
   await expect(dialog).toBeHidden();
   await expect(page.getByTestId('ai-provider')).toContainText('локально');
@@ -82,6 +84,7 @@ test('AI: a local model answers in a stream; its suggestions wait for approval',
   await expect(answer).not.toContainText('Пользователь устал');
   await expect(answer).not.toContainText('system-actions');
   await expect(answer).toContainText('LM Studio · qwen/qwen3-coder-30b');
+  await expect(page.getByTestId('ai-figures')).toContainText('токенов/с');
 
   // What was sent: the chosen data, the quest — and nothing from the journal.
   const [request] = chatRequests();
@@ -272,4 +275,45 @@ test('AI: an outside provider gets nothing until the user agrees', async ({ page
   );
   expect(stored).not.toContain('e2e-test-key');
   expect(problems).toEqual([]);
+});
+
+test('AI: a running Magnitude is found and connected; a password is not sent', async ({ page }) => {
+  await startFresh(page);
+  const sent: string[] = [];
+  // Only Magnitude answers at its usual address; LM Studio and Ollama are off.
+  await page.route(/^http:\/\/127\.0\.0\.1:(1234|11434)\//, (route) => route.abort());
+  await page.route('http://127.0.0.1:10100/**', async (route) => {
+    const request = route.request();
+    if (request.url().endsWith('/inference/v1/models')) {
+      await route.fulfill({ json: { data: [{ id: 'qwen4-35b-a3b' }] } });
+      return;
+    }
+    sent.push(request.postData() ?? '');
+    await route.fulfill({
+      contentType: 'text/event-stream',
+      body: `data: ${JSON.stringify({ choices: [{ delta: { content: 'Готово.' } }] })}\n\ndata: [DONE]\n\n`,
+    });
+  });
+
+  await page.goto('/#/ai');
+  const setup = page.getByTestId('ai-setup');
+  await setup.getByRole('button', { name: 'Найти на этом компьютере' }).click();
+  await expect(page.getByTestId('ai-found')).toContainText('Нашлось');
+  await expect(setup.getByRole('button', { name: /LM Studio/ })).not.toContainText('работает');
+  await setup.getByRole('button', { name: /Magnitude.*работает/ }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByLabel('Адрес API')).toHaveValue('http://127.0.0.1:10100/inference/v1');
+  await dialog.getByRole('button', { name: 'Сохранить' }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.getByTestId('ai-provider')).toContainText('локально');
+
+  await page.getByLabel('Сообщение').fill('Запомни пароль: Xk29_vv81Lq');
+  await page.getByRole('button', { name: 'Отправить' }).click();
+  await expect(page.getByTestId('ai-answer')).toContainText('Готово.');
+  await expect(page.getByTestId('ai-answer')).toContainText('Magnitude · qwen4-35b-a3b');
+  await expect(page.getByTestId('ai-notice')).toContainText('похожее на пароль');
+  expect(sent).toHaveLength(1);
+  expect(sent[0]).not.toContain('Xk29_vv81Lq');
+  // The user's own message stays as it was written.
+  await expect(page.getByTestId('ai-user-message')).toHaveText('Запомни пароль: Xk29_vv81Lq');
 });

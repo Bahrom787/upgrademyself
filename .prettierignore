@@ -7,3 +7,4 @@ test-results
 apps/desktop/src-tauri/target
 apps/desktop/src-tauri/gen
 apps/desktop/src-tauri/Cargo.lock
+packages/core/src/ai-core
