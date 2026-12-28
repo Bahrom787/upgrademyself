@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./ai-core": "./src/ai-core/index.ts",
     "./testing": "./src/testing/contract.ts"
   },
   "scripts": {

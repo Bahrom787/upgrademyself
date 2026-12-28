@@ -63,6 +63,30 @@ export async function startFakeAiServer(): Promise<FakeAiServer> {
           .end(JSON.stringify({ data: [{ id: 'tiny-llama' }, { id: 'qwen/qwen3-coder-30b' }] }));
         return;
       }
+      // What LM Studio's own API adds: which model is loaded and with which context.
+      if (request.url === '/api/v1/models') {
+        response.writeHead(200, { ...cors, 'Content-Type': 'application/json' }).end(
+          JSON.stringify({
+            models: [
+              {
+                type: 'llm',
+                key: 'tiny-llama',
+                loaded_instances: [],
+                max_context_length: 131072,
+              },
+              {
+                type: 'llm',
+                key: 'qwen/qwen3-coder-30b',
+                loaded_instances: [
+                  { id: 'qwen/qwen3-coder-30b', config: { context_length: 32768 } },
+                ],
+                max_context_length: 262144,
+              },
+            ],
+          }),
+        );
+        return;
+      }
       if (request.url === '/v1/chat/completions') {
         response.writeHead(200, { ...cors, 'Content-Type': 'text/event-stream' });
         // Cut the answer into small pieces, as a real model streams tokens.

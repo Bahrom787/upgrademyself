@@ -8,7 +8,6 @@ import {
   historyForRequest,
   parseAiActions,
   periodSummary,
-  pickModel,
   PROVIDER_PRESETS,
   startOfWeek,
   visibleAnswer,
@@ -19,10 +18,12 @@ import {
   type AiProviderKind,
   type Language,
 } from '@system/core';
-import { Bot, Check, Eye, Plus, Send, Settings2, Square, Trash2, X } from 'lucide-react';
+import { redact, type Notice, type Stats } from '@system/core/ai-core';
+import { Bot, Check, Eye, Plus, Search, Send, Settings2, Square, Trash2, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useActions } from '@/data/actions';
+import { formatNumber } from '@/data/format';
 import {
   useAiConversations,
   useAiMemories,
@@ -49,11 +50,13 @@ import { Chip, Input, Select, Textarea } from '@/ui/Field';
 import { Markdown } from '@/ui/Markdown';
 import { PageHeader, Panel, PanelTitle } from '@/ui/Panel';
 import {
+  AI_ERROR_KINDS,
   AiRequestError,
+  findLocalServers,
   getApiKey,
   isLocalProvider,
-  listModels,
   providerHost,
+  resolveModel,
   streamChat,
 } from './client';
 import { ProviderDialog } from './ProviderDialog';
@@ -163,7 +166,8 @@ function ContextDialog({ data, onClose }: { data: AiContextData; onClose: () => 
   const { settings, memories } = data;
   const [memory, setMemory] = useState('');
   const preview = useMemo(
-    () => buildAiContext(data, settings.ai.context, new Date()),
+    // As it will be sent: whatever looks like a password or a key is masked there too.
+    () => redact(buildAiContext(data, settings.ai.context, new Date())).text,
     [data, settings.ai.context],
   );
 
@@ -261,6 +265,35 @@ function ContextDialog({ data, onClose }: { data: AiContextData; onClose: () => 
   );
 }
 
+/** Local servers that are running now, found on the user's word. */
+function LocalServers({ onFound }: { onFound: (kinds: string[]) => void }) {
+  const { t } = useTranslation();
+  const [state, setState] = useState<'idle' | 'busy' | 'none' | 'found'>('idle');
+  return (
+    <p className="mt-4 flex flex-wrap items-center gap-3 text-sm">
+      <Button
+        size="sm"
+        disabled={state === 'busy'}
+        onClick={() => {
+          setState('busy');
+          void findLocalServers().then((kinds) => {
+            onFound(kinds);
+            setState(kinds.length > 0 ? 'found' : 'none');
+          });
+        }}
+      >
+        <Search className="h-4 w-4" aria-hidden="true" />
+        {t('ai.setup.find')}
+      </Button>
+      <span role="status" className="min-w-0 flex-1 text-muted" data-testid="ai-found">
+        {state === 'busy' && t('ai.provider.testing')}
+        {state === 'none' && t('ai.setup.findNone')}
+        {state === 'found' && t('ai.setup.findDone')}
+      </span>
+    </p>
+  );
+}
+
 export function AiPage() {
   const { t, i18n } = useTranslation();
   const language = i18n.language as Language;
@@ -282,6 +315,10 @@ export function AiPage() {
   } | null>(null);
   const [contextOpen, setContextOpen] = useState(false);
   const [consentFor, setConsentFor] = useState<string | null>(null);
+  const [running, setRunning] = useState<string[]>([]);
+  // About the last request only, and only on this screen: the database keeps none of it.
+  const [notices, setNotices] = useState<Notice[]>([]);
+  const [figures, setFigures] = useState<{ messageId: string; stats: Stats } | null>(null);
   const controller = useRef<AbortController | null>(null);
   const bottom = useRef<HTMLDivElement>(null);
 
@@ -300,7 +337,7 @@ export function AiPage() {
     settings.timeZone,
   );
 
-  const run = async (text: string): Promise<void> => {
+  const run = async (text: string, consent = settings.ai.remoteConsent): Promise<void> => {
     if (!provider || streaming !== null) return;
     let id = conversationId;
     if (!id) {
@@ -323,32 +360,35 @@ export function AiPage() {
     const abort = new AbortController();
     controller.current = abort;
     setStreaming('');
+    setNotices([]);
+    setFigures(null);
     const apiKey = getApiKey(provider.id);
     let model = provider.model;
     let partial = '';
     try {
-      if (!model) {
-        model = pickModel(provider, await listModels(provider, apiKey, abort.signal));
-        if (!model) throw new AiRequestError('no-model');
-      }
-      const answer = await streamChat(
+      const target = await resolveModel(provider, apiKey, abort.signal);
+      model = target.model;
+      const { text: answer, stats } = await streamChat({
+        ...target,
         provider,
         apiKey,
-        model,
-        [{ role: 'system', content: system }, ...history],
-        abort.signal,
-        (soFar) => {
+        messages: [{ role: 'system', content: system }, ...history],
+        consent,
+        signal: abort.signal,
+        onText: (soFar) => {
           partial = soFar;
           setStreaming(soFar);
         },
-      );
-      await actions.appendAiMessage({
+        onNotice: (notice) => setNotices((current) => [...current, notice]),
+      });
+      const saved = await actions.appendAiMessage({
         conversationId: id,
         role: 'assistant',
         content: answer,
         actions: parseAiActions(answer, skills),
         model: `${provider.name} · ${model}`,
       });
+      if (saved) setFigures({ messageId: saved.id, stats });
     } catch (error) {
       const kind = error instanceof AiRequestError ? error.kind : 'server';
       const detail = error instanceof AiRequestError ? error.detail : '';
@@ -391,9 +431,27 @@ export function AiPage() {
 
   const errorText = (error: string): string => {
     const [kind = 'server', ...rest] = error.split(': ');
-    const known = ['unreachable', 'unauthorized', 'no-model', 'server', 'stopped'].includes(kind);
+    const known = AI_ERROR_KINDS.some((item) => item === kind);
     return `${t(`ai.error.${known ? kind : 'server'}`)}${rest.length > 0 ? ` (${rest.join(': ')})` : ''}`;
   };
+
+  const openConversation = (next: string | null): void => {
+    setConversationId(next);
+    setNotices([]);
+  };
+
+  const figuresText = ({ ttft_ms, tokens_per_second, context_used }: Stats): string =>
+    [
+      ttft_ms !== undefined &&
+        t('ai.figures.first', { seconds: formatNumber(Math.round(ttft_ms / 100) / 10, language) }),
+      tokens_per_second !== undefined &&
+        t('ai.figures.speed', { speed: formatNumber(Math.round(tokens_per_second), language) }),
+      context_used !== undefined &&
+        context_used >= 0.01 &&
+        t('ai.figures.context', { percent: Math.round(context_used * 100) }),
+    ]
+      .filter(Boolean)
+      .join(' · ');
 
   return (
     <div className="flex flex-col gap-4">
@@ -437,12 +495,14 @@ export function AiPage() {
                     <Chip tone={kind === 'openrouter' ? 'warn' : 'success'}>
                       {t(kind === 'openrouter' ? 'ai.remote' : 'ai.local')}
                     </Chip>
+                    {running.includes(kind) && <Chip tone="success">{t('ai.setup.running')}</Chip>}
                   </span>
                   <span className="text-sm text-muted">{t(`ai.setup.${kind}`)}</span>
                 </button>
               </li>
             ))}
           </ul>
+          <LocalServers onFound={setRunning} />
           <p className="mt-4 max-w-[75ch] text-sm text-muted">{t('ai.setup.cors')}</p>
         </Panel>
       ) : (
@@ -478,7 +538,7 @@ export function AiPage() {
                 <Button
                   size="sm"
                   onClick={() => {
-                    setConversationId(null);
+                    openConversation(null);
                     setDraft('');
                   }}
                 >
@@ -507,7 +567,7 @@ export function AiPage() {
                           'min-h-10 min-w-0 flex-1 truncate rounded-lg px-2 text-left text-sm hover:bg-fg/5',
                           conversation.id === conversationId && 'bg-primary/10 text-primary',
                         )}
-                        onClick={() => setConversationId(conversation.id)}
+                        onClick={() => openConversation(conversation.id)}
                       >
                         {conversation.title || t('ai.untitled')}
                       </button>
@@ -516,7 +576,7 @@ export function AiPage() {
                         className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-danger/10 hover:text-danger"
                         aria-label={t('ai.deleteChat', { title: conversation.title })}
                         onClick={() => {
-                          if (conversation.id === conversationId) setConversationId(null);
+                          if (conversation.id === conversationId) openConversation(null);
                           void actions.deleteAiConversation(conversation.id);
                         }}
                       >
@@ -614,6 +674,11 @@ export function AiPage() {
                       </section>
                     )}
                     {message.model && <p className="mt-1 text-xs text-muted">{message.model}</p>}
+                    {figures?.messageId === message.id && figuresText(figures.stats) && (
+                      <p className="text-xs text-muted" data-testid="ai-figures">
+                        {figuresText(figures.stats)}
+                      </p>
+                    )}
                   </article>
                 ),
               )}
@@ -626,6 +691,11 @@ export function AiPage() {
                   )}
                 </article>
               )}
+              {[...new Set(notices.map((notice) => notice.kind))].map((kind) => (
+                <p key={kind} className="text-sm text-muted" data-testid="ai-notice">
+                  {t(`ai.notice.${kind}`)}
+                </p>
+              ))}
               <div ref={bottom} />
             </div>
 
@@ -685,7 +755,7 @@ export function AiPage() {
                 void actions.saveAiSettings({ remoteConsent: true }).then(() => {
                   if (text) {
                     setDraft('');
-                    void run(text);
+                    void run(text, true);
                   }
                 });
               }}

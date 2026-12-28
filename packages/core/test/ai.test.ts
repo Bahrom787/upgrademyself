@@ -21,7 +21,6 @@ import {
   getSettings,
   historyForRequest,
   isLocalUrl,
-  newStreamState,
   parseAiActions,
   periodSummary,
   pickModel,
@@ -29,9 +28,6 @@ import {
   playerSnapshot,
   providerDraft,
   ProviderUrlError,
-  readCompletion,
-  readModelList,
-  readStreamChunk,
   REWARD_RANGES,
   saveJournalEntry,
   saveProvider,
@@ -89,11 +85,11 @@ describe('AI providers', () => {
     expect(pickModel({ model: 'gone' }, models)).toBe('qwen/qwen3-coder-30b');
     expect(pickModel({ model: '' }, ['llama-3.2-3b'])).toBe('llama-3.2-3b');
     expect(pickModel({ model: 'manual' }, [])).toBe('manual');
-    expect(readModelList({ data: [{ id: 'a' }, { id: 5 }, null, { id: 'b' }] })).toEqual([
-      'a',
-      'b',
-    ]);
-    expect(readModelList('<html>')).toEqual([]);
+    // Automatic choice: a model that is already in memory comes first.
+    expect(pickModel({ model: '' }, models, ['llama-3.2-3b'])).toBe('llama-3.2-3b');
+    expect(pickModel({ model: '' }, models, ['llama-3.2-3b', 'qwen2.5-7b'])).toBe('qwen2.5-7b');
+    expect(pickModel({ model: 'llama-3.2-3b' }, models, ['qwen2.5-7b'])).toBe('llama-3.2-3b');
+    expect(pickModel({ model: '' }, models, ['not-listed'])).toBe('qwen/qwen3-coder-30b');
   });
 
   it('makes the first saved provider active and never stores a key', async () => {
@@ -118,41 +114,7 @@ describe('AI providers', () => {
   });
 });
 
-describe('AI stream', () => {
-  const event = (content: string): string =>
-    `data: ${JSON.stringify({ choices: [{ delta: { content } }] })}\n\n`;
-
-  it('reassembles text from chunks cut anywhere', () => {
-    const stream = event('Привет') + event(', ') + event('мир') + 'data: [DONE]\n\n';
-    for (const size of [1, 7, 20, 1000]) {
-      const state = newStreamState();
-      let text = '';
-      for (let index = 0; index < stream.length; index += size) {
-        text += readStreamChunk(state, stream.slice(index, index + size)).join('');
-      }
-      expect(text).toBe('Привет, мир');
-      expect(state.done).toBe(true);
-    }
-  });
-
-  it('skips broken events, comments and reasoning deltas', () => {
-    const state = newStreamState();
-    const pieces = readStreamChunk(
-      state,
-      [
-        ': keep-alive',
-        'data: {broken json',
-        `data: ${JSON.stringify({ choices: [{ delta: { reasoning_content: 'thinking…' } }] })}`,
-        `data: ${JSON.stringify({ choices: [{ delta: { content: 'ok' } }] })}`,
-        'event: ping',
-        '',
-      ].join('\n'),
-    );
-    expect(pieces).toEqual(['ok']);
-    expect(readCompletion({ choices: [{ message: { content: 'whole' } }] })).toBe('whole');
-    expect(readCompletion({ error: 'x' })).toBe('');
-  });
-
+describe('AI answers', () => {
   it('hides reasoning and the machine-readable block from the reader', () => {
     expect(visibleAnswer('<think>secret plan</think>Answer.')).toBe('Answer.');
     expect(visibleAnswer('<think>still thinking')).toBe('');

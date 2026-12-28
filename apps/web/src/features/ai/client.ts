@@ -1,17 +1,21 @@
 /**
- * Talking to an OpenAI-compatible server. The API key is kept in this browser's local
- * storage only — it is not part of the database or of backups — and it is sent to
- * nothing but the provider it belongs to. It is never logged.
+ * Talking to AI servers through the ecosystem's shared library (`@system/core/ai-core`).
+ * The API key is kept in this browser's local storage only — it is not part of the
+ * database or of backups — and it is sent to nothing but the provider it belongs to.
+ * It is never logged.
  */
+import { isLocalUrl, pickModel, type AiProvider, type ChatTurn } from '@system/core';
 import {
-  isLocalUrl,
-  newStreamState,
-  readCompletion,
-  readModelList,
-  readStreamChunk,
-  type AiProvider,
-  type ChatTurn,
-} from '@system/core';
+  AiError,
+  connection,
+  fetchTransport,
+  Gateway,
+  type Connection,
+  type ErrorCode,
+  type ModelInfo,
+  type Notice,
+  type Stats,
+} from '@system/core/ai-core';
 
 const keyName = (providerId: string): string => `system.ai-key.${providerId}`;
 
@@ -32,7 +36,24 @@ export function setApiKey(providerId: string, value: string): void {
   }
 }
 
-export type AiErrorKind = 'unreachable' | 'unauthorized' | 'no-model' | 'server' | 'stopped';
+/** What the page has words for. Everything else is shown as a server error with its text. */
+export const AI_ERROR_KINDS = [
+  'unreachable',
+  'timeout',
+  'interrupted',
+  'unauthorized',
+  'no-credits',
+  'rate-limited',
+  'no-model',
+  'no-model-loaded',
+  'out-of-memory',
+  'context-overflow',
+  'bad-address',
+  'empty-response',
+  'server',
+  'stopped',
+] as const;
+export type AiErrorKind = (typeof AI_ERROR_KINDS)[number];
 
 export class AiRequestError extends Error {
   constructor(
@@ -45,117 +66,140 @@ export class AiRequestError extends Error {
   }
 }
 
-function headers(apiKey: string): HeadersInit {
-  return {
-    'Content-Type': 'application/json',
-    ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
-  };
+const RENAMED: Partial<Record<ErrorCode, AiErrorKind>> = {
+  cancelled: 'stopped',
+  'model-not-found': 'no-model',
+  tls: 'unreachable',
+};
+/** For these the server's own words add something to ours. */
+const WITH_DETAIL: readonly AiErrorKind[] = ['server', 'no-model', 'out-of-memory', 'rate-limited'];
+
+function requestError(error: unknown): AiRequestError {
+  if (error instanceof AiRequestError) return error;
+  if (!(error instanceof AiError)) return new AiRequestError('server');
+  const kind =
+    RENAMED[error.code] ?? AI_ERROR_KINDS.find((known) => known === error.code) ?? 'server';
+  return new AiRequestError(kind, WITH_DETAIL.includes(kind) ? error.detail.slice(0, 200) : '');
 }
 
-const requestOptions = (signal: AbortSignal): RequestInit => ({
-  signal,
-  credentials: 'omit',
-  referrerPolicy: 'no-referrer',
-  cache: 'no-store',
-});
+/** One for the whole page: it holds the queue of each server and the sizes it has learned. */
+const gateway = new Gateway(
+  fetchTransport((url, init) =>
+    fetch(url, {
+      ...init,
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      cache: 'no-store',
+    }),
+  ),
+);
 
-async function failure(response: Response): Promise<AiRequestError> {
-  if (response.status === 401 || response.status === 403) return new AiRequestError('unauthorized');
-  let detail = '';
-  try {
-    const body = (await response.json()) as { error?: { message?: unknown } | string };
-    const message = typeof body.error === 'string' ? body.error : body.error?.message;
-    if (typeof message === 'string') detail = message.slice(0, 200);
-  } catch {
-    // The body is not JSON; the status code is all there is.
-  }
-  return new AiRequestError(
-    response.status === 404 ? 'no-model' : 'server',
-    detail || `HTTP ${response.status}`,
-  );
-}
+const connectionOf = (provider: AiProvider): Connection =>
+  connection({
+    kind: provider.kind,
+    id: provider.id,
+    name: provider.name,
+    base_url: provider.baseUrl,
+    model: provider.model,
+    params: { temperature: provider.temperature, max_tokens: provider.maxTokens },
+  });
 
-/** Models the server offers. Used to check the connection too. */
+/** Chat models the server offers, with what it says about them. Checks the connection too. */
 export async function listModels(
   provider: AiProvider,
   apiKey: string,
   signal: AbortSignal,
-): Promise<string[]> {
-  let response: Response;
+): Promise<ModelInfo[]> {
   try {
-    response = await fetch(`${provider.baseUrl}/models`, {
-      ...requestOptions(signal),
-      headers: headers(apiKey),
+    const models = await gateway.models(connectionOf(provider), apiKey, {
+      model: provider.model,
+      signal,
     });
-  } catch {
-    throw new AiRequestError(signal.aborted ? 'stopped' : 'unreachable');
+    return models
+      .filter((model) => model.id.length <= 200 && (model.embeddings !== true || model.text))
+      .slice(0, 500);
+  } catch (error) {
+    throw requestError(error);
   }
-  if (!response.ok) throw await failure(response);
-  return readModelList(await response.json().catch(() => null));
 }
 
+/** The model for a provider that has none chosen: see `pickModel`. */
+export const suggestModel = (models: readonly ModelInfo[]): string =>
+  pickModel(
+    { model: '' },
+    models.map((model) => model.id),
+    models.filter((model) => model.loaded).map((model) => model.id),
+  );
+
 /**
- * Sends a conversation and streams the answer. `onText` receives the whole text so far
- * each time more arrives. Resolves with the full answer.
+ * The model a message goes to and what is known about it. A local server is asked each time:
+ * what is loaded, and with which context, changes there. An outside one is asked only when no
+ * model was chosen.
  */
-export async function streamChat(
+export async function resolveModel(
   provider: AiProvider,
   apiKey: string,
-  model: string,
-  messages: readonly (({ role: 'system' } & { content: string }) | ChatTurn)[],
   signal: AbortSignal,
-  onText: (text: string) => void,
-): Promise<string> {
-  let response: Response;
+): Promise<{ model: string; info?: ModelInfo }> {
+  if (provider.model && !isLocalProvider(provider)) return { model: provider.model };
+  let models: ModelInfo[];
   try {
-    response = await fetch(`${provider.baseUrl}/chat/completions`, {
-      ...requestOptions(signal),
-      method: 'POST',
-      headers: headers(apiKey),
-      body: JSON.stringify({
-        model,
-        messages,
-        temperature: provider.temperature,
-        max_tokens: provider.maxTokens,
-        stream: true,
-      }),
-    });
-  } catch {
-    throw new AiRequestError(signal.aborted ? 'stopped' : 'unreachable');
+    models = await listModels(provider, apiKey, signal);
+  } catch (error) {
+    // The list is a help, not a condition: the chosen model may work without it.
+    if (!provider.model || requestError(error).kind === 'stopped') throw error;
+    return { model: provider.model };
   }
-  if (!response.ok) throw await failure(response);
+  const model = provider.model || suggestModel(models);
+  if (!model) throw new AiRequestError('no-model');
+  const info = models.find((item) => item.id === model);
+  return { model, ...(info ? { info } : {}) };
+}
 
-  // Some servers ignore `stream` and answer in one piece.
-  if (!response.body || (response.headers.get('content-type') ?? '').includes('application/json')) {
-    const text = readCompletion(await response.json().catch(() => null));
-    onText(text);
-    return text;
-  }
+export interface ChatOptions {
+  provider: AiProvider;
+  apiKey: string;
+  model: string;
+  info?: ModelInfo;
+  messages: readonly (({ role: 'system' } & { content: string }) | ChatTurn)[];
+  /** The user agreed to send data outside. Without it nothing leaves for the internet. */
+  consent: boolean;
+  signal: AbortSignal;
+  /** Receives the whole answer so far each time more of it arrives, without the reasoning. */
+  onText: (text: string) => void;
+  onNotice?: (notice: Notice) => void;
+}
 
-  const reader = response.body.getReader();
-  const decoder = new TextDecoder();
-  const state = newStreamState();
+/** Sends a conversation and streams the answer. */
+export async function streamChat(options: ChatOptions): Promise<{ text: string; stats: Stats }> {
+  const { provider, apiKey, model, info, messages, consent, signal, onText, onNotice } = options;
   let text = '';
   try {
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      const pieces = readStreamChunk(state, decoder.decode(value, { stream: true }));
-      if (pieces.length > 0) {
-        text += pieces.join('');
+    for await (const event of gateway.stream({
+      connection: connectionOf(provider),
+      key: apiKey,
+      model,
+      messages,
+      consent,
+      signal,
+      ...(info ? { info } : {}),
+    })) {
+      if (event.kind === 'text') {
+        text += event.text;
         onText(text);
-      }
-      if (state.done) break;
+      } else if (event.kind === 'notice') onNotice?.(event.data);
+      else if (event.kind === 'done') return { text, stats: event.stats };
     }
-  } catch {
-    // Keep what arrived; the caller decides what to do with a partial answer.
-    throw Object.assign(new AiRequestError(signal.aborted ? 'stopped' : 'unreachable'), {
-      partial: text,
-    });
-  } finally {
-    reader.cancel().catch(() => undefined);
+  } catch (error) {
+    throw requestError(error);
   }
-  return text;
+  throw new AiRequestError('interrupted');
+}
+
+/** Local servers that answer at their usual addresses. Asked only when the user wants it. */
+export async function findLocalServers(): Promise<string[]> {
+  const found = await gateway.detectLocal();
+  return found.map((item) => item.connection.kind);
 }
 
 /** Host shown to the user when data is about to leave the device. */

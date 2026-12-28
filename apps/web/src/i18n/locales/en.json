@@ -1362,7 +1362,16 @@
       "unauthorized": "The server rejected the access key.",
       "no-model": "The server has no suitable model.",
       "server": "The server returned an error.",
-      "stopped": "The answer was stopped."
+      "stopped": "The answer was stopped.",
+      "timeout": "The server did not answer in time. A large model may still be loading: wait a little and try again.",
+      "interrupted": "The answer broke off. The part that arrived is kept.",
+      "no-credits": "The provider’s account has run out of credit.",
+      "rate-limited": "The provider limited the number of requests. Try again later.",
+      "no-model-loaded": "The server has no model loaded. Load one and try again.",
+      "out-of-memory": "The model ran out of memory. Close other programs that run models or take a smaller model.",
+      "context-overflow": "The request does not fit into the model’s context. Turn off some data in “What the AI sees” or load the model with a larger context.",
+      "bad-address": "There is no suitable API at this address. Check the server address.",
+      "empty-response": "The model returned an empty answer. Try again or raise the answer length in the provider settings: the model’s reasoning takes space too."
     },
     "quick": {
       "today": {
@@ -1406,10 +1415,15 @@
       "body": "SYSTEM AI talks to an OpenAI-compatible server. The best choice is LM Studio on your computer: the data stays on the device and no internet is needed.",
       "recommended": "recommended",
       "lmstudio": "Local LM Studio server, port 1234. Qwen3-Coder 30B works well.",
+      "magnitude": "Local Magnitude server, port 10100. Qwen4 35B-A3B works well.",
       "ollama": "Local Ollama server, port 11434.",
       "openrouter": "Cloud models with a key. Data goes to an outside server — only after you agree.",
       "custom": "Any other server with an OpenAI-compatible API.",
-      "cors": "A local server has to allow requests from the browser: in LM Studio turn on “Enable CORS” in the server settings; for Ollama set the OLLAMA_ORIGINS variable."
+      "cors": "A local server has to allow requests from the browser: in LM Studio turn on “Enable CORS” in the server settings; for Ollama set the OLLAMA_ORIGINS variable; Magnitude answers only when the app is opened from a localhost address.",
+      "running": "running",
+      "find": "Find on this computer",
+      "findNone": "Nothing found. Check that the program is running, its server is on and it allows requests from the browser.",
+      "findDone": "Found. Choose a server marked “running”."
     },
     "provider": {
       "open": "Provider",
@@ -1421,6 +1435,7 @@
       "name": "Name",
       "kinds": {
         "lmstudio": "LM Studio",
+        "magnitude": "Magnitude",
         "ollama": "Ollama",
         "openrouter": "OpenRouter",
         "custom": "OpenAI-compatible"
@@ -1440,9 +1455,13 @@
       "testOk_one": "Connected. {{count}} model found.",
       "testOk_other": "Connected. {{count}} models found.",
       "model": "Model",
-      "modelHint": "Empty — choose automatically (Qwen3-Coder first, if present).",
+      "modelHint": "Empty: the model that is already loaded, otherwise the first suitable one (Qwen3-Coder first).",
       "temperature": "Temperature",
-      "maxTokens": "Answer length, tokens"
+      "maxTokens": "Answer length, tokens",
+      "loaded": "loaded",
+      "notLoaded": "not loaded",
+      "contextNow": "Context: {{tokens}} tokens",
+      "contextMax": "Context: up to {{tokens}} tokens"
     },
     "context": {
       "open": "What the AI sees",
@@ -1474,6 +1493,17 @@
       "body": "This provider does not run on your computer. The message and the chosen data will go to {{host}}.",
       "parts": "This will be sent:",
       "agree": "I agree, send"
+    },
+    "notice": {
+      "secrets-removed": "The data held something that looks like a password or a key. The model received the text without it.",
+      "context-shortened": "The whole conversation does not fit into the model’s context, so early messages were left out of this request. They stay in the conversation.",
+      "retry": "The server did not answer at once, so the request was sent again.",
+      "fallback": "The backup model answered."
+    },
+    "figures": {
+      "first": "first token after {{seconds}} s",
+      "speed": "{{speed}} tokens/s",
+      "context": "context {{percent}}% full"
     }
   },
   "achievements": {

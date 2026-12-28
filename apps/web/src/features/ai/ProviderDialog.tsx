@@ -1,26 +1,35 @@
 import {
   AI_PROVIDER_KINDS,
   cleanBaseUrl,
-  pickModel,
   PROVIDER_PRESETS,
   providerDraft,
   ProviderUrlError,
   type AiProvider,
   type AiProviderKind,
+  type Language,
 } from '@system/core';
+import { windowOf, type ModelInfo } from '@system/core/ai-core';
 import { PlugZap, Trash2 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useActions } from '@/data/actions';
+import { formatNumber } from '@/data/format';
 import { Button } from '@/ui/Button';
 import { Dialog } from '@/ui/Dialog';
 import { Chip, Field, Input, Select } from '@/ui/Field';
-import { AiRequestError, getApiKey, isLocalProvider, listModels, setApiKey } from './client';
+import {
+  AiRequestError,
+  getApiKey,
+  isLocalProvider,
+  listModels,
+  setApiKey,
+  suggestModel,
+} from './client';
 
 type Check =
   | { state: 'idle' }
   | { state: 'busy' }
-  | { state: 'ok'; models: string[] }
+  | { state: 'ok'; models: ModelInfo[] }
   | { state: 'error'; kind: string; detail: string };
 
 export function ProviderDialog({
@@ -32,7 +41,7 @@ export function ProviderDialog({
   initialKind: AiProviderKind;
   onClose: () => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const actions = useActions();
   const [values, setValues] = useState(() =>
     provider
@@ -79,12 +88,16 @@ export function ProviderDialog({
     }
   })();
 
+  const models = check.state === 'ok' ? check.models : [];
+  const chosen = models.find((model) => model.id === values.model);
+  const context = chosen && (windowOf(chosen) ?? chosen.context_max);
+
   const test = async (): Promise<void> => {
     const baseUrl = cleaned();
     if (!baseUrl) return;
     setCheck({ state: 'busy' });
     const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 15_000);
+    const timer = window.setTimeout(() => controller.abort(), 20_000);
     try {
       const models = await listModels(
         { ...values, baseUrl, id: provider?.id ?? 'draft', createdAt: '', updatedAt: '' },
@@ -93,7 +106,7 @@ export function ProviderDialog({
       );
       setCheck({ state: 'ok', models });
       if (!values.model && models.length > 0) {
-        setValues((current) => ({ ...current, model: pickModel({ model: '' }, models) }));
+        setValues((current) => ({ ...current, model: suggestModel(models) }));
       }
     } catch (error) {
       const failure = error instanceof AiRequestError ? error : new AiRequestError('unreachable');
@@ -274,11 +287,27 @@ export function ProviderDialog({
             }
           />
           <datalist id="provider-models">
-            {(check.state === 'ok' ? check.models : []).map((model) => (
-              <option key={model} value={model} />
+            {models.map((model) => (
+              <option key={model.id} value={model.id} />
             ))}
           </datalist>
         </Field>
+        {chosen && (chosen.loaded !== undefined || context !== undefined) && (
+          <p className="-mt-2 flex flex-wrap items-center gap-2 text-sm" data-testid="model-facts">
+            {chosen.loaded !== undefined && (
+              <Chip tone={chosen.loaded ? 'success' : 'neutral'}>
+                {t(chosen.loaded ? 'ai.provider.loaded' : 'ai.provider.notLoaded')}
+              </Chip>
+            )}
+            {context !== undefined && (
+              <span className="text-muted">
+                {t(windowOf(chosen) ? 'ai.provider.contextNow' : 'ai.provider.contextMax', {
+                  tokens: formatNumber(context, i18n.language as Language),
+                })}
+              </span>
+            )}
+          </p>
+        )}
 
         <div className="grid grid-cols-2 gap-4">
           <Field label={t('ai.provider.temperature')} htmlFor="provider-temperature">

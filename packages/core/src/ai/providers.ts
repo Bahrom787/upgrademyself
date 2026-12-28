@@ -1,6 +1,6 @@
 /**
- * AI providers. Every provider speaks the OpenAI-compatible chat API, so one client
- * serves LM Studio, Ollama, OpenRouter and any other compatible server.
+ * AI providers as the user saves them. How each one is spoken to is the business of the
+ * shared library in `../ai-core`; its kinds include every kind listed here.
  */
 import { aiProviderSchema, type AiProvider, type AiProviderKind } from '../model';
 import type { StorageAdapter } from '../ports';
@@ -11,6 +11,11 @@ export const PROVIDER_PRESETS: Readonly<
   Record<AiProviderKind, { name: string; baseUrl: string; needsKey: boolean }>
 > = {
   lmstudio: { name: 'LM Studio', baseUrl: 'http://localhost:1234/v1', needsKey: false },
+  magnitude: {
+    name: 'Magnitude',
+    baseUrl: 'http://127.0.0.1:10100/inference/v1',
+    needsKey: false,
+  },
   ollama: { name: 'Ollama', baseUrl: 'http://localhost:11434/v1', needsKey: false },
   openrouter: { name: 'OpenRouter', baseUrl: 'https://openrouter.ai/api/v1', needsKey: true },
   custom: { name: 'OpenAI-compatible', baseUrl: 'http://localhost:8080/v1', needsKey: false },
@@ -119,28 +124,23 @@ export async function deleteProvider(
   );
 }
 
-/** The model to use: the chosen one if the server has it, else a preferred family, else the first. */
+/**
+ * The model to use: the chosen one if the server has it; else one that is already in memory
+ * (another one could take minutes to load and push it out); a preferred family goes first.
+ */
 export function pickModel(
   provider: Pick<AiProvider, 'model'>,
   available: readonly string[],
+  loaded: readonly string[] = [],
 ): string {
   if (provider.model && (available.length === 0 || available.includes(provider.model))) {
     return provider.model;
   }
+  const ready = available.filter((model) => loaded.includes(model));
+  const candidates = ready.length > 0 ? ready : available;
   for (const pattern of PREFERRED_MODELS) {
-    const match = available.find((model) => pattern.test(model));
+    const match = candidates.find((model) => pattern.test(model));
     if (match) return match;
   }
-  return available[0] ?? provider.model;
-}
-
-/** Model ids from an OpenAI-style `/models` answer. The answer is untrusted. */
-export function readModelList(payload: unknown): string[] {
-  if (payload === null || typeof payload !== 'object') return [];
-  const data = (payload as { data?: unknown }).data;
-  if (!Array.isArray(data)) return [];
-  return data
-    .map((item) => (item && typeof item === 'object' ? (item as { id?: unknown }).id : null))
-    .filter((id): id is string => typeof id === 'string' && id.length > 0 && id.length <= 200)
-    .slice(0, 500);
+  return candidates[0] ?? provider.model;
 }
