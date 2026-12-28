@@ -122,6 +122,7 @@ export function useActions() {
               credits: earned.reduce((sum, def) => sum + def.credits, 0),
             }),
             durationMs: 7000,
+            background: true,
           });
         } else {
           for (const def of earned) {
@@ -130,6 +131,7 @@ export function useActions() {
               title: t('toast.achievement'),
               body: `${name(def)} — +${def.credits} SC`,
               durationMs: 7000,
+              background: true,
             });
           }
         }

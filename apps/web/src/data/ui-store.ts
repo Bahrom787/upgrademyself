@@ -11,6 +11,11 @@ export interface Toast {
   body?: string;
   action?: { label: string; run: () => void };
   durationMs: number;
+  /**
+   * A by-product of an action (an achievement). It never pushes the result of the action, with
+   * its "Undo", off the screen: when there is no room it waits for a free place.
+   */
+  background?: boolean;
 }
 
 export interface LevelUpEvent {
@@ -51,6 +56,8 @@ interface UiState {
   setPaletteOpen: (open: boolean) => void;
 
   toasts: Toast[];
+  /** Background toasts that found no room yet, oldest first. */
+  waitingToasts: Toast[];
   pushToast: (toast: Omit<Toast, 'id' | 'durationMs'> & { durationMs?: number }) => void;
   dismissToast: (id: string) => void;
   /** While true (a focus session is running) only error toasts appear. */
@@ -102,25 +109,56 @@ interface UiState {
 
 const MAX_TOASTS = 4;
 
+type ToastState = Pick<UiState, 'toasts' | 'waitingToasts'>;
+
+/** Moves waiting toasts onto the screen while there is room. */
+function fillToasts({ toasts, waitingToasts }: ToastState): ToastState {
+  const room = Math.max(0, MAX_TOASTS - toasts.length);
+  return {
+    toasts: [...toasts, ...waitingToasts.slice(0, room)],
+    waitingToasts: waitingToasts.slice(room),
+  };
+}
+
+function addToast({ toasts, waitingToasts }: ToastState, toast: Toast): ToastState {
+  if (toast.background) {
+    return fillToasts({ toasts, waitingToasts: [...waitingToasts, toast] });
+  }
+  if (toasts.length < MAX_TOASTS) return { toasts: [...toasts, toast], waitingToasts };
+  // Full: a background toast steps back into the queue; without one, the oldest toast leaves.
+  const displaced = toasts.findLast((item) => item.background);
+  return displaced
+    ? {
+        toasts: [...toasts.filter((item) => item !== displaced), toast],
+        waitingToasts: [displaced, ...waitingToasts],
+      }
+    : { toasts: [...toasts, toast].slice(-MAX_TOASTS), waitingToasts };
+}
+
 export const useUi = create<UiState>((set) => ({
   paletteOpen: false,
   setPaletteOpen: (paletteOpen) => set({ paletteOpen }),
 
   toasts: [],
+  waitingToasts: [],
   quiet: false,
-  setQuiet: (quiet) => set({ quiet }),
+  setQuiet: (quiet) => set((state) => ({ quiet, ...(quiet ? {} : fillToasts(state)) })),
   pushToast: (toast) =>
-    set((state) => ({
+    set((state) =>
       // During a focus session only problems are shown.
-      toasts: (state.quiet && toast.kind !== 'error'
-        ? state.toasts
-        : [
-            ...state.toasts,
-            { ...toast, id: crypto.randomUUID(), durationMs: toast.durationMs ?? 6000 },
-          ]
-      ).slice(-MAX_TOASTS),
-    })),
-  dismissToast: (id) => set((state) => ({ toasts: state.toasts.filter((item) => item.id !== id) })),
+      state.quiet && toast.kind !== 'error'
+        ? {}
+        : addToast(state, {
+            ...toast,
+            id: crypto.randomUUID(),
+            durationMs: toast.durationMs ?? 6000,
+          }),
+    ),
+  dismissToast: (id) =>
+    set((state) => {
+      const toasts = state.toasts.filter((item) => item.id !== id);
+      return state.quiet ? { toasts } : fillToasts({ ...state, toasts });
+    }),
 
   levelUp: null,
   showLevelUp: (event) => set({ levelUp: event }),
