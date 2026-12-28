@@ -270,7 +270,6 @@ test('a database created by version 0.1.0 is upgraded in place', async ({ page }
           timeZone: 'Asia/Tashkent',
           themeId: 'aurora',
           motion: 'off',
-          sound: { enabled: false, volume: 0.4 },
           sidebar: { collapsed: false, order: [], hidden: [] },
           progression: { xpBase: 1000, xpExponent: 1.35, skillPointsPerLevel: 1 },
           updatedAt: iso,

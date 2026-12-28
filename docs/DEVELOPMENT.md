@@ -39,7 +39,7 @@ packages/storage/src
 
 apps/web/src
   app/                App, маршруты, реестр разделов, сервисы
-  data/               queries (чтение), actions (изменения), ui-store, sound, format
+  data/               queries (чтение), actions (изменения), ui-store, format
   features/           dashboard · profile · quests · settings · onboarding · locked
   shell/              Sidebar, MobileNav, Shell
   theme/              темы

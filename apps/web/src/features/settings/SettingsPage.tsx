@@ -385,7 +385,7 @@ export function SettingsPage() {
       </Panel>
 
       <Panel className="p-5">
-        <PanelTitle>{t('settings.motionAndSound')}</PanelTitle>
+        <PanelTitle>{t('settings.motionTitle')}</PanelTitle>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field
             label={t('settings.motion.label')}
@@ -429,39 +429,6 @@ export function SettingsPage() {
               ))}
             </Select>
           </Field>
-          <div className="flex flex-col gap-3">
-            <label className="flex min-h-11 cursor-pointer items-center gap-3">
-              <input
-                type="checkbox"
-                className="h-5 w-5 accent-[var(--sys-primary)]"
-                checked={settings.sound.enabled}
-                onChange={(event) =>
-                  void actions.saveSettings((current) => ({
-                    sound: { ...current.sound, enabled: event.target.checked },
-                  }))
-                }
-              />
-              <span>{t('settings.sound.enabled')}</span>
-            </label>
-            <label className="flex flex-col gap-1.5 text-sm text-muted" htmlFor="settings-volume">
-              {t('settings.sound.volume')}
-              <input
-                id="settings-volume"
-                type="range"
-                min={0}
-                max={1}
-                step={0.05}
-                className="h-6 w-full max-w-xs accent-[var(--sys-primary)]"
-                disabled={!settings.sound.enabled}
-                value={settings.sound.volume}
-                onChange={(event) =>
-                  void actions.saveSettings((current) => ({
-                    sound: { ...current.sound, volume: Number(event.target.value) },
-                  }))
-                }
-              />
-            </label>
-          </div>
           {fullscreenSupported() && (
             <div>
               <Button onClick={() => void toggleFullscreen()}>

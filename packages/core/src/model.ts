@@ -1008,7 +1008,8 @@ export const appSettingsSchema = z.object({
   timeZone: z.string().min(1),
   themeId: z.string().min(1),
   motion: z.enum(MOTION_MODES),
-  sound: z.object({ enabled: z.boolean(), volume: z.number().min(0).max(1) }),
+  // `sound` (removed in December 2026): the app makes no sounds. Old saved settings and backups that still
+  // carry the field load fine: unknown keys are dropped when parsed.
   sidebar: z.object({
     collapsed: z.boolean(),
     /** Section ids in display order. Unknown ids are ignored, missing ones appended. */

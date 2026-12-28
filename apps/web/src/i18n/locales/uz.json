@@ -343,17 +343,13 @@
     "timeZone": "Vaqt mintaqasi",
     "timeZoneHint": "Kundalik kvestlar uchun yangi kun qachon boshlanishini belgilaydi.",
     "theme": "Mavzu",
-    "motionAndSound": "Animatsiya va ovoz",
+    "motionTitle": "Animatsiyalar",
     "motion": {
       "label": "Animatsiyalar",
       "hint": "Tizimda harakatni kamaytirish yoqilgan boʻlsa, animatsiyalar avtomatik qisqaradi.",
       "full": "Toʻliq",
       "reduced": "Qisqartirilgan",
       "off": "Oʻchirilgan"
-    },
-    "sound": {
-      "enabled": "Ovoz effektlari",
-      "volume": "Ovoz balandligi"
     },
     "progression": {
       "title": "Tajriba formulasi",
@@ -1703,8 +1699,6 @@
     "newHabit": "Yangi odat",
     "newGoal": "Yangi maqsad",
     "newEvent": "Taqvimga yangi voqea",
-    "soundOff": "Ovozni oʻchirish",
-    "soundOn": "Ovozni yoqish",
     "fullscreen": "Toʻliq ekran: yoqish yoki chiqish",
     "theme": "Mavzu: {{name}}"
   },
