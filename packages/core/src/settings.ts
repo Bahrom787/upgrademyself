@@ -20,7 +20,6 @@ export function defaultSettings(now: Date): AppSettings {
     timeZone: systemTimeZone(),
     themeId: 'system-blue',
     motion: 'full',
-    sound: { enabled: true, volume: 0.4 },
     sidebar: { collapsed: false, order: [], hidden: [] },
     progression: {
       xpBase: DEFAULT_XP_FORMULA.base,

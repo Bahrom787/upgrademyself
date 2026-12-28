@@ -1,6 +1,6 @@
 /**
  * Every user action that changes data goes through here: call the core engine,
- * refresh the queries, then give feedback (toast, sound, level-up window).
+ * refresh the queries, then give feedback (toast, level-up window). The app makes no sounds.
  */
 import * as core from '@system/core';
 import type {
@@ -47,7 +47,6 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useServices } from '@/app/services';
 import { queryKeys } from './queries';
-import { playSound, type SoundName } from './sound';
 import { useUi } from './ui-store';
 
 export function downloadJson(filename: string, data: unknown): void {
@@ -83,11 +82,6 @@ export function useActions() {
     const ui = () => useUi.getState();
     const refresh = () => queryClient.invalidateQueries();
     const settings = () => queryClient.getQueryData<AppSettings>(queryKeys.settings);
-
-    const sound = (name: SoundName): void => {
-      const current = settings();
-      if (current?.sound.enabled) playSound(name, current.sound.volume);
-    };
 
     /** Runs an action; on failure shows an error toast and returns undefined. */
     async function attempt<T>(action: () => Promise<T>): Promise<T | undefined> {
@@ -128,6 +122,7 @@ export function useActions() {
               credits: earned.reduce((sum, def) => sum + def.credits, 0),
             }),
             durationMs: 7000,
+            background: true,
           });
         } else {
           for (const def of earned) {
@@ -136,6 +131,7 @@ export function useActions() {
               title: t('toast.achievement'),
               body: `${name(def)} — +${def.credits} SC`,
               durationMs: 7000,
+              background: true,
             });
           }
         }
@@ -149,7 +145,6 @@ export function useActions() {
     async function undoCompletion(completionId: string): Promise<void> {
       const result = await attempt(() => core.undoCompletion(storage, completionId, new Date()));
       if (result?.outcome !== 'undone') return;
-      sound('undo');
       ui().pushToast({
         kind: 'info',
         title: t('toast.completionUndone'),
@@ -191,7 +186,7 @@ export function useActions() {
       celebrate(result.xp);
     }
 
-    /** Level-up window when a reward crossed a level, otherwise the completion sound. */
+    /** Level-up window when a reward crossed a level. */
     function celebrate(xp: core.XpChange | null): void {
       if (xp && xp.levelDelta > 0) {
         void core
@@ -205,7 +200,6 @@ export function useActions() {
             new Date(),
           )
           .then(refresh, () => undefined);
-        sound('levelUp');
         ui().showLevelUp({
           from: xp.before.level,
           to: xp.after.level,
@@ -213,8 +207,6 @@ export function useActions() {
           rankFrom: xp.rankBefore.id,
           rankTo: xp.rankAfter.id,
         });
-      } else {
-        sound('complete');
       }
     }
 
@@ -343,7 +335,6 @@ export function useActions() {
       async reopenGoal(id: string): Promise<void> {
         const result = await attempt(() => core.reopenGoal(storage, id, new Date()));
         if (result?.outcome === 'reopened') {
-          sound('undo');
           ui().pushToast({
             kind: 'info',
             title: t('goals.reopened'),
@@ -431,7 +422,6 @@ export function useActions() {
       async reopenCampaign(id: string): Promise<void> {
         const result = await attempt(() => core.reopenCampaign(storage, id, new Date()));
         if (result?.outcome === 'reopened') {
-          sound('undo');
           ui().pushToast({
             kind: 'info',
             title: t('campaigns.reopened'),
@@ -520,7 +510,6 @@ export function useActions() {
       async buyShopItem(item: core.ShopItem): Promise<void> {
         const bought = await attempt(() => core.buyShopItem(storage, item.id, new Date()));
         if (bought) {
-          sound('complete');
           ui().pushToast({
             kind: 'success',
             title: t('toast.rewardBought'),
@@ -598,7 +587,6 @@ export function useActions() {
       async purchaseUpgrade(upgrade: Upgrade): Promise<void> {
         const result = await attempt(() => core.purchaseUpgrade(storage, upgrade.id, new Date()));
         if (result?.outcome === 'purchased') {
-          sound('complete');
           ui().pushToast({
             kind: 'success',
             title: t('upgrades.unlocked'),
@@ -679,8 +667,7 @@ export function useActions() {
         return true;
       },
       async undoReading(book: Book): Promise<void> {
-        const result = await attempt(() => core.undoLastReading(storage, book.id, new Date()));
-        if (result) sound('undo');
+        await attempt(() => core.undoLastReading(storage, book.id, new Date()));
       },
 
       // ── Knowledge base ──
@@ -843,7 +830,6 @@ export function useActions() {
           core.releaseProject(storage, project.id, release, new Date()),
         );
         if (done) {
-          sound('complete');
           ui().pushToast({
             kind: 'success',
             title: t('projects.released'),
@@ -914,10 +900,7 @@ export function useActions() {
         }
       },
       async undoHabit(completionId: string): Promise<void> {
-        const result = await attempt(() =>
-          core.undoHabitCompletion(storage, completionId, new Date()),
-        );
-        if (result?.outcome === 'undone') sound('undo');
+        await attempt(() => core.undoHabitCompletion(storage, completionId, new Date()));
       },
       async completeHabit(habit: Habit, partial = false): Promise<void> {
         const result = await attempt(() =>

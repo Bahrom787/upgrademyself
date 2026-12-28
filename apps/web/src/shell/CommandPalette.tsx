@@ -6,7 +6,6 @@ import {
   Plus,
   ScrollText,
   Search,
-  Volume2,
   type LucideIcon,
 } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
@@ -59,16 +58,6 @@ function useCommands(): Command[] {
         label: t('palette.newEvent'),
         icon: CalendarPlus,
         run: () => ui().openEventEditor(),
-      },
-      {
-        id: 'do-sound',
-        group: 'do',
-        label: t(settings.sound.enabled ? 'palette.soundOff' : 'palette.soundOn'),
-        icon: Volume2,
-        run: () =>
-          void actions.saveSettings((current) => ({
-            sound: { ...current.sound, enabled: !current.sound.enabled },
-          })),
       },
     ];
     if (fullscreenSupported()) {

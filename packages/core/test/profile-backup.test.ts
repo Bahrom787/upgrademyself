@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   addCustomClass,
+  appSettingsSchema,
   BUILT_IN_CLASSES,
   builtInClassId,
   checksumOf,
@@ -104,7 +105,11 @@ describe('settings', () => {
     const storage = new MemoryStorage();
     await expect(saveSettings(storage, { timeZone: 'Nowhere/Land' }, T0)).rejects.toThrow();
     await expect(
-      saveSettings(storage, { sound: { enabled: true, volume: 7 } }, T0),
+      saveSettings(
+        storage,
+        { progression: { xpBase: 0, xpExponent: 1, skillPointsPerLevel: 1 } },
+        T0,
+      ),
     ).rejects.toThrow();
   });
 });
@@ -194,5 +199,15 @@ describe('backup', () => {
     expect(stableStringify({ b: 1, a: [{ d: 1, c: 2 }] })).toBe(
       stableStringify({ a: [{ c: 2, d: 1 }], b: 1 }),
     );
+  });
+});
+
+describe('sound settings are gone', () => {
+  it('defaults have no sound, and settings saved by older versions with sound still load', async () => {
+    const storage = new MemoryStorage();
+    const saved = await saveSettings(storage, {}, T0);
+    expect('sound' in saved).toBe(false);
+    const legacy = appSettingsSchema.parse({ ...saved, sound: { enabled: true, volume: 0.4 } });
+    expect('sound' in legacy).toBe(false);
   });
 });

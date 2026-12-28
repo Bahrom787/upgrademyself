@@ -343,17 +343,13 @@
     "timeZone": "Time zone",
     "timeZoneHint": "Decides when a new day starts for daily quests.",
     "theme": "Theme",
-    "motionAndSound": "Animation and sound",
+    "motionTitle": "Motion",
     "motion": {
       "label": "Animation",
       "hint": "If your system asks for reduced motion, animations are shortened automatically.",
       "full": "Full",
       "reduced": "Reduced",
       "off": "Off"
-    },
-    "sound": {
-      "enabled": "Sound effects",
-      "volume": "Volume"
     },
     "progression": {
       "title": "XP formula",
@@ -1703,8 +1699,6 @@
     "newHabit": "New habit",
     "newGoal": "New goal",
     "newEvent": "New calendar event",
-    "soundOff": "Turn sound off",
-    "soundOn": "Turn sound on",
     "fullscreen": "Fullscreen: enter or exit",
     "theme": "Theme: {{name}}"
   },

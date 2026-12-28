@@ -147,6 +147,11 @@ test('one SAT quest raises XP, the skill and the campaign together', async ({ pa
   await expect(page.getByTestId('toast').filter({ hasText: 'STAGE CLEARED' })).toContainText(
     'ROAD TO CHINA — Подготовиться к SAT',
   );
+  // Two achievements are earned at the same moment. That is more than fits on the screen, and
+  // the result of the quest with its "Undo" must not be the one that disappears.
+  const completed = page.getByTestId('toast').filter({ hasText: 'QUEST COMPLETED' });
+  await expect(page.getByTestId('toast').filter({ hasText: 'Первый квест' })).toBeVisible();
+  await expect(completed.getByRole('button', { name: 'Отменить' })).toBeVisible();
   await expect(stage).toHaveAttribute('data-passed', 'true');
   await expect(page.getByTestId('campaign-progress')).toHaveText('Этапов пройдено: 1 из 12');
 
